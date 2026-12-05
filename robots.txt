@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://m45236155-boop.github.io/lazurit-sarhadi-web/sitemap.xml
