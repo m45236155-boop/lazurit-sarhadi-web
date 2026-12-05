@@ -24,6 +24,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mpsel{padding:8px;border-radius:8px;border:1px solid var(--edge);background:#0e1317;color:var(--ink);font:500 13px Inter,sans-serif}.mpbox{margin-top:16px;padding:12px 14px;border:1px solid var(--edge);border-radius:10px;background:#141a20}.mprow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}#mpCode{width:96px;padding:9px;border-radius:8px;border:1px solid var(--edge);background:#0e1317;color:var(--ink);font:600 16px "Chakra Petch",sans-serif;text-transform:uppercase}.mpcode{font:700 22px "Chakra Petch",sans-serif;color:var(--you);letter-spacing:3px}
 #tut{position:fixed;left:12px;top:calc(56px + env(safe-area-inset-top));z-index:58;width:min(340px,calc(100vw - 24px));padding:12px 14px 10px;border-radius:14px;background:rgba(12,18,24,.92);border:1px solid rgba(110,240,210,.35);box-shadow:0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#dfe9ee;font-size:13.5px;line-height:1.45}#tut .th{display:flex;align-items:center;gap:8px}#tut .th b{flex:1;color:#7ff0d2;font-size:14.5px}#tut .tn{font-size:11px;padding:2px 7px;border-radius:9px;background:rgba(127,240,210,.14);color:#9ff}#tut #tutSkip{background:none;border:0;color:#8a9aa6;font-size:11px;cursor:pointer;padding:2px}#tut p{margin:7px 0 6px}#tut b{color:#fff}#tut .tsub{color:#9fb2bd;font-size:12px}#tut .go{width:100%;margin:4px 0 6px;padding:9px;font-size:13px}#tut .tbar{height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}#tut .tbar i{display:block;height:100%;background:linear-gradient(90deg,#3fe0c0,#59a8ff);transition:width .4s}.tuthi{outline:3px solid #ffd257!important;outline-offset:1px;animation:tutp 1s ease-in-out infinite;position:relative;z-index:6}@keyframes tutp{50%{outline-color:rgba(255,210,87,.3);box-shadow:0 0 22px rgba(255,210,87,.8)}}#ov .go.gotut{margin:4px 0 10px;width:100%;display:flex!important;flex-direction:column;align-items:center;gap:4px;background:rgba(127,240,210,.08);color:#bff;border:1px solid rgba(127,240,210,.45);box-shadow:none}#ov .go.gotut.new{animation:tutp 1.6s ease-in-out infinite}#ov .go.gotut small{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:none;opacity:.75}#mpWait{position:fixed;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:60;padding:9px 16px;border-radius:12px;background:rgba(14,20,26,.88);border:1px solid rgba(255,190,90,.45);color:#ffd9a0;font:600 13px/1.3 inherit;box-shadow:0 6px 24px rgba(0,0,0,.4);backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap}#mpWait b{color:#fff;margin-left:6px}#ov .go.gores{margin:4px 0 14px;width:100%;display:flex!important;flex-direction:column;align-items:center;gap:4px}#ov .go.gores small{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:none;opacity:.75}
+#crcap{font:600 11px "Chakra Petch",sans-serif;color:#8fa3b6;margin-left:3px;align-self:flex-end;padding-bottom:3px}#crcap.full{color:#ff8a5a}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
 #side{background:#0b0f13;padding:6px;overflow:hidden;display:flex}
 .frame{flex:1;display:flex;flex-direction:column;gap:7px;padding:9px;border-radius:14px;overflow-y:auto;
@@ -152,7 +153,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-
 <div id="app">
  <div id="view"><canvas id="gl"></canvas><canvas id="cv"></canvas><div id="toast"></div></div>
  <aside id="side"><div class="frame">
-  <div class="cred"><span id="who">Kredit</span><b id="cr">0</b></div>
+  <div class="cred"><span id="who">Kredit</span><b id="cr">0</b><small id="crcap"></small></div>
   <div class="radar"><canvas id="mm" width="192" height="192"></canvas></div>
   <div class="tools">
    <button class="tool" id="tRep" title="Ta'mirlash (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 6.3a5.5 5.5 0 0 1-7.3 5.2l-8 8a2.1 2.1 0 0 1-3-3l8-8A5.5 5.5 0 0 1 17.7 2.3l-3.2 3.2.8 3.2 3.2.8z" fill="currentColor"/></svg><span>Ta'mir</span></button>
@@ -201,6 +202,8 @@ const B={
  sat:{n:'Sputnik uchirish stansiyasi',w:3,h:3,hp:1400,cost:12000,pw:-100,t:160,sight:8,req:['rad','avb'],z:40},
  bal:{n:'Ballistik raketa majmuasi',w:2,h:2,hp:1100,cost:8000,pw:-80,t:100,sight:6,req:['rad','fac'],z:20},
  oil:{n:'Neft stansiyasi',w:2,h:2,hp:900,cost:1000,pw:0,t:1,sight:5,req:['zz_never'],z:2,oil:1},
+ pow2:{n:'Katta elektrostansiya',w:3,h:3,hp:1300,cost:900,pw:320,t:16,sight:6,req:['ref'],z:34},
+ omb:{n:'Ombor',w:2,h:2,hp:900,cost:700,pw:-10,t:9,sight:4,req:['ref'],z:22},
  afd:{n:'Katta aerodrom',w:4,h:3,hp:1600,cost:2500,pw:-60,t:30,sight:8,req:['avb'],z:20},
  abm:{n:'Raketaga qarshi mudofaa',w:2,h:2,hp:1000,cost:3000,pw:-60,t:30,sight:9,req:['rad'],z:24},
  ewr:{n:"Elektron to'siq stansiyasi",w:2,h:2,hp:800,cost:2500,pw:-70,t:28,sight:6,req:['rad'],z:26},
@@ -227,6 +230,8 @@ const U={
  atv:{n:'PTUR mashinasi',hp:260,cost:900,t:9,from:'fac',spd:80,armor:'heavy',sight:8,r:10,wpn:{dmg:55,range:7.5,rof:2.4,kind:'rocket',gnd:1}},
  rdog:{n:'Robot it',hp:200,cost:550,t:7,from:'fac',spd:88,armor:'heavy',sight:8,r:7,wpn:{dmg:14,range:3.5,rof:.35,kind:'bullet',gnd:1,air:1}},
  cgo:{n:'Yuk samolyoti',hp:1100,cost:0,t:1,from:'afd',spd:115,armor:'air',sight:6,r:26,fly:1,cargo:1},
+ thf:{n:"O'g'ri",hp:55,cost:500,t:6,from:'bar',spd:60,armor:'light',sight:6,r:5,req:['ref'],thief:1},
+ sap:{n:'Portlovchilar',hp:90,cost:400,t:7,from:'bar',spd:42,armor:'light',sight:6,r:6,sapper:1},
  oxv:{n:'Neft qidiruvchi',hp:420,cost:800,t:10,from:'fac',spd:62,armor:'heavy',sight:7,r:11,oilx:1},
  spd:{n:"O'rgimchak robot",hp:80,cost:600,t:7,from:'fac',spd:125,armor:'light',sight:7,r:7,spider:1,wpn:{dmg:420,range:.4,rof:1,kind:'spider',gnd:1,splash:.8}},
  grd:{n:"Qo'riqchi",hp:300,cost:550,t:7,from:'fac',spd:96,armor:'heavy',sight:8,r:9,guard:1,wpn:{dmg:16,range:6.5,rof:.18,kind:'bullet',gnd:1}},
@@ -314,13 +319,13 @@ function addU(team,k,tx,ty){const d=U[k],hp=Math.round(d.hp*hpMul(team,k)),e={id
 function freeNear(tx,ty,R){for(let r=0;r<=R;r++)for(let y=ty-r;y<=ty+r;y++)for(let x=tx-r;x<=tx+r;x++){if(Math.max(Math.abs(x-tx),Math.abs(y-ty))!==r)continue;if(pass(x,y)&&!ents.some(u=>u.kind==='u'&&!isAir(u)&&tOf(u.x)===x&&tOf(u.y)===y))return[x,y]}return null}
 function calcPower(t){let m=0,u=0;for(const e of ents)if(e.kind==='b'&&e.team===t&&!e.dead){const p=B[e.type].pw;p>0?m+=p:u-=p}P[t].pm=m;P[t].pu=u}
 const lowPow=t=>P[t].pu>P[t].pm;
-const has=(t,k)=>ents.some(e=>e.kind==='b'&&e.team===t&&e.type===k&&!e.dead);
+const has=(t,k)=>ents.some(e=>e.kind==='b'&&e.team===t&&(e.type===k||k==='pow'&&e.type==='pow2')&&!e.dead);
 const count=(t,k)=>ents.filter(e=>e.team===t&&e.type===k&&!e.dead).length;
 function avail(t,k){const d=B[k]||U[k];if(B[k]&&!has(t,'hq'))return false;if(U[k]&&!has(t,d.from))return false;return(d.req||[]).every(r=>has(t,r))}
 function missing(t,k){const d=B[k]||U[k];const need=[];if(B[k]&&!has(t,'hq'))need.push('Shtab');if(U[k]&&!has(t,d.from))need.push(nm(t,d.from));for(const r of d.req||[])if(!has(t,r))need.push(nm(t,r));return need.join(', ')}
 function kill(e){if(e.dead)return;if(e.kind==='b'&&B[e.type].mine){e.dead=true;e.hp=0;boom(e.x,e.y,.5);sel=sel.filter(s=>s!==e);return}e.dead=true;e.hp=0;if(e.kind==='u'&&BLOOD.has(e.type)){fx.push({t:'blood',x:e.x,y:e.y,life:14,max:14,r:4+Math.random()*3,a:Math.random()*6.3});snd('die',e.x,e.y)}else boom(e.x,e.y-alt(e),e.kind==='b'?2.2:U[e.type].r>8?1.3:.6);
  if(e.kind==='b'){for(let y=e.ty;y<e.ty+e.h;y++)for(let x=e.tx;x<e.tx+e.w;x++)occ[y*MW+x]=0;calcPower(e.team);for(let i=0;i<4;i++)boom(e.x+(Math.random()-.5)*e.w*T,e.y+(Math.random()-.5)*e.h*T,1)}
- else if(U[e.type].armor==='heavy'||isAir(e))fx.push({t:'wreck',x:e.x,y:e.y,a:e.ang,r:U[e.type].r,life:32,max:32});
+ else if(U[e.type].armor==='heavy')fx.push({t:'wreck',x:e.x,y:e.y,a:e.ang,r:U[e.type].r,life:32,max:32});
  sel=sel.filter(s=>s!==e)}
 function hurt(e,dmg,kind,src){if(e.dead)return;const arm=e.kind==='b'?'struct':U[e.type].armor;const m=MULT[kind][arm];if(!m)return;if(src&&src.lvl)dmg*=1+.12*src.lvl;if(src&&src.type==='grd'&&e.type==='spd')dmg*=2.5;{const dd=Math.min(Math.max(e.hp,0),dmg*m);if(src&&src.kind==='u'&&!src.dead&&foe(src.team,e.team)){src.xp=(src.xp||0)+dd*(e.kind==='b'?.4:1);vetChk(src)}if(e.kind==='u'&&src&&foe(src.team,e.team)){e.xp=(e.xp||0)+dd*.25;vetChk(e)}}if(e.type==='hv'&&src)e.atk=src.id;e.hp-=dmg*m;
  if(src&&!src.dead){const w=e.kind==='u'&&U[e.type].wpn;if(w&&!e.tgt&&e.order!=='move'&&canHit(w,src))e.tgt=src.id;
@@ -354,6 +359,7 @@ function order(list,wx,wy,am,T_=0,tg){if(MP.g&&T_===0){const t0=entAt(wx,wy);mpC
  for(const u of units){const w=U[u.type].wpn;
   if(U[u.type].guard){if(tgt&&tgt.team===T_&&tgt.type==='hv'){u.order='escort';u.esc=tgt.id;u.tgt=null;u.path=null;u.autoE=0;if(!T_)toast("Qo'riqchi kombaynga biriktirildi");continue}u.autoE=0;u.esc=0}
   if(u.type==='hv'){if(tgt&&tgt.team===T_&&tgt.type==='ref'){u.order='harvest';u.hs='ret';u.path=null}else if(oreHit){u.order='harvest';u.hs='go';u.oreT=ty*MW+tx;moveTo(u,wx,wy)}else{u.order='move';moveTo(u,wx,wy)}continue}
+  if(U[u.type].thief&&tgt&&foe(tgt.team,T_)&&STEAL.has(tgt.type)){u.order='steal';u.tgt=tgt.id;u.path=null;continue}
   if(tgt&&foe(tgt.team,T_)&&w&&canHit(w,tgt)&&(!U[u.type].spider||ECO.has(tgt.type))){u.order='attack';u.tgt=tgt.id;u.path=null;continue}
   const ox=(i%cols-(cols-1)/2)*T*.9,oy=((i/cols|0)-(cols-1)/2)*T*.9;i++;
   u.tgt=null;u.order=am?'amove':'move';moveTo(u,wx+ox,wy+oy)}
@@ -361,8 +367,9 @@ function order(list,wx,wy,am,T_=0,tg){if(MP.g&&T_===0){const t0=entAt(wx,wy);mpC
 function mark(x,y,c){fx.push({t:'mark',x,y,c,life:.5,max:.5})}
 
 /* ---------- update ---------- */
-function findEnemy(u,R,w){let best=null,bd=R;for(const e of ents){if(!foe(e.team,u.team)||e.dead||!canHit(w,e)||(e.kind==='b'&&B[e.type].mine))continue;if(U[u.type]&&U[u.type].spider&&!ECO.has(e.type))continue;const d=edgeDist(u,e);
- if(best&&best.kind==='u'&&e.kind==='b')continue;if(d<bd||(best&&best.kind==='b'&&e.kind==='u'&&d<R)){bd=d;best=e}}return best}
+function findEnemy(u,R,w){let best=null,bd=R,bw=null,bwd=R,wok=-1;for(const e of ents){if(!foe(e.team,u.team)||e.dead||!canHit(w,e)||(e.kind==='b'&&B[e.type].mine))continue;if(U[u.type]&&U[u.type].spider&&!ECO.has(e.type))continue;const d=edgeDist(u,e);
+ if(e.type==='wall'&&u.kind==='u'){if(d<bwd){if(wok<0)wok=wallOK(u)?1:0;if(wok){bwd=d;bw=e}}continue}
+ if(best&&best.kind==='u'&&e.kind==='b')continue;if(d<bd||(best&&best.kind==='b'&&e.kind==='u'&&d<R)){bd=d;best=e}}if(best&&bw&&best.kind==='b'&&!canReach(u,best)&&edgeDist(u,best)>w.range*T)return bw;return best||bw}
 function vetChk(u){const d=U[u.type];if(!d||d.cap||d.kami||d.spider)return;const L=u.lvl||0;if(L>=5)return;const need=Math.max(100,d.cost*.35)*[1,2.2,3.8,6,9][L];if((u.xp||0)<need)return;u.lvl=L+1;const inc=Math.round(u.max*.1);u.max+=inc;u.hp=Math.min(u.max,u.hp+inc+u.max*.15);fx.push({t:'heal',x:u.x,y:u.y-10,life:.8,max:.8});if(u.team===0){if(time-(P[0].vetT||-99)>4){P[0].vetT=time;toast(nm(0,u.type)+': '+u.lvl+'-daraja! Tajriba oshdi')}snd('ready')}}
 function fire(u,t,w){u.cd=w.rof*(1-.06*(u.lvl||0));if(w.kind==='laser'||w.kind==='tesla'){hurt(t,w.dmg,w.kind,u);if(w.kind==='tesla')for(const o of ents)if(o!==t&&o.kind==='u'&&foe(o.team,u.team)&&!o.dead&&!isAir(o)&&dist(o.x,o.y,t.x,t.y)<1.6*T)hurt(o,w.dmg*.5,'tesla',u);const L=w.kind==='laser'?.22:.3;fx.push({t:w.kind==='laser'?'beam':'zap',x:u.x,y:u.y,x2:t.x,y2:t.y,src:u.id,life:L,max:L});snd(w.kind,u.x,u.y);return}if(w.kind==='bite')snd('bite',u.x,u.y);if(w.kind==='bite'){hurt(t,w.dmg,'bite',u);fx.push({t:'spark',x:t.x,y:t.y,life:.15,max:.15});return}const a=Math.atan2(t.y-u.y,t.x-u.x),rr=u.kind==='b'?14:U[u.type].r,bx=u.x+Math.cos(a)*rr,by=u.y-alt(u)+Math.sin(a)*rr;
  const sp={bullet:900,cannon:800,shell:460,rocket:300,art:240,missile:520,hrocket:420,snipe:1500,bomb:160}[w.kind];
@@ -378,10 +385,12 @@ function updUnit(u,dt){const d=U[u.type];u.cd=Math.max(0,u.cd-dt);
  if(d.scout){scoutUpd(u,dt);return}
  if(d.cargo){liftUpd(u,dt);return}
  if(d.oilx){if(!oxvUpd(u,dt)){step(u,dt);if(u.order==='move'&&(!u.path||!u.path.length))u.order='idle'}return}
+ if(d.thief){thiefUpd(u,dt);return}if(d.sapper){sapUpd(u,dt);return}
  if(d.guard&&guardUpd(u,dt))return;
  if(d.spider&&!u.tgt&&u.order!=='move'&&(u.hunt=(u.hunt||0)-dt)<=0){u.hunt=1;let best=null,bd=1e9;for(const e of ents){if(e.dead||!foe(e.team,u.team)||(!ECO.has(e.type)))continue;const dd=dist(u.x,u.y,e.x,e.y)*(e.type==='hv'||e.type==='oxv'?.8:e.type==='oil'?.7:1);if(dd<bd){bd=dd;best=e}}if(best){u.tgt=best.id;u.order='attack'}}
  let t=u.tgt&&byId.get(u.tgt);if(t&&(t.dead||!canHit(d.wpn,t))){t=u.tgt=null;if(u.order==='attack'){u.order='idle';u.path=null}}
  if(!t&&u.order!=='move'&&(u.scan-=dt)<=0){u.scan=.35;const e=findEnemy(u,Math.max(d.sight,d.wpn.range)*T,d.wpn);if(e){u.tgt=e.id;t=e;u.path=null}}
+ if(t&&!d.fly&&(u.wchk=(u.wchk||0)-dt)<=0){u.wchk=.5;t=wallLogic(u,t,d)}
  if(t){const r=d.wpn.range*T,ed=edgeDist(u,t);
   if(u.order==='idle'&&u.home&&dist(u.x,u.y,u.home[0],u.home[1])>9*T&&ed>r){u.tgt=null;moveTo(u,u.home[0],u.home[1]);u.order='move'}
   else if((d.kami||d.spider)&&ed<=r+6){splashAt(u.x,u.y,u.team,d.wpn.dmg,d.spider?'spider':'bomb',d.wpn.splash,u);kill(u);return}
@@ -390,7 +399,7 @@ function updUnit(u,dt){const d=U[u.type];u.cd=Math.max(0,u.cd-dt);
  else if(u.order==='idle'){if(!u.home)u.home=[u.x,u.y]}
  step(u,dt);
  if(u.order==='move'&&(!u.path||!u.path.length)){u.order='idle';u.home=[u.x,u.y]}
- if(u.order==='amove'&&!t&&(!u.path||!u.path.length)){u.order='idle';u.home=[u.x,u.y]}
+ if(u.order==='amove'&&!t&&(!u.path||!u.path.length)){if(u.dest&&dist(u.x,u.y,u.dest[0],u.dest[1])>2*T&&(u.rpn||0)<8){if((u.rpt=(u.rpt||0)-dt)<=0){u.rpt=1;u.rpn=(u.rpn||0)+1;u.scan=0;moveTo(u,u.dest[0],u.dest[1])}}else{u.order='idle';u.home=[u.x,u.y];u.rpn=0}}
  if(d.jet&&(!u.path||!u.path.length)&&!(t&&edgeDist(u,t)<=d.wpn.range*T))orbit(u,dt)}
 const LIFT={cr1000:['1000 kr',1000],cr2500:['2500 kr',2500],mbt:['Tank',0],ifv:['BMP',0],sam:['PVO',0],hv:['Kombayn',0]};
 function liftPrice(t,k){return LIFT[k][1]||cost(t,k)}
@@ -403,7 +412,7 @@ function airlift(b,k,to,quiet){const t=b.team,p=P[t];if(!b||b.dead||b.type!=='af
 function liftUpd(u,dt){step(u,dt);if(!u.path||!u.path.length||dist(u.x,u.y,(u.drop?u.home:u.dest2)[0],(u.drop?u.home:u.dest2)[1])<T*.6){
   if(!u.drop){u.drop=1;const c=u.cargo;DROPS.push({x:u.x,y:u.y,to:c.to,k:c.k,at:time+3.5});fx.push({t:'chute',x:u.x,y:u.y,life:3.5,max:3.5});moveTo(u,u.home[0],u.home[1])}
   else{u.dead=true}}}
-function dropsTick(){for(let i=DROPS.length-1;i>=0;i--){const d=DROPS[i];if(time<d.at)continue;DROPS.splice(i,1);if(!ents.some(e=>e.team===d.to&&!e.dead))continue;
+function dropsTick(){for(let i=DROPS.length-1;i>=0;i--){const d=DROPS[i];if(time<d.at)continue;DROPS.splice(i,1);if(d.k==='para'){paraLand(d);continue}if(!ents.some(e=>e.team===d.to&&!e.dead))continue;
   if(d.k.startsWith('cr')){P[d.to].cr+=LIFT[d.k][1];if(d.to===0)toast('Parashutda yetkazildi: +'+LIFT[d.k][1]+' kr')}
   else{const s=freeNear(tOf(d.x),tOf(d.y),6);if(s){addU(d.to,d.k,s[0],s[1]);if(d.to===0)toast('Parashutda yetkazildi: '+nm(0,d.k))}}
   fx.push({t:'smoke',x:d.x,y:d.y,life:1.2,max:1.2,r:8});snd('place',d.x,d.y)}}
@@ -442,7 +451,7 @@ function harv(u,dt){if(u.order!=='harvest')return;const team=u.team;
  else if(u.hs==='mine'){const k=u.oreT;if(!ore[k]){u.hs=u.load>=U.hv.cap*.8?'ret':'seek';return}u.ht+=dt;u.tang+=dt*3;if(Math.random()<.3)fx.push({t:'dust',x:u.x+Math.cos(u.ang)*14,y:u.y+Math.sin(u.ang)*14,life:.6,max:.6,r:4});if(u.ht>=.3){u.ht=0;const n=Math.min(25,ore[k],U.hv.cap-u.load);ore[k]-=n;u.load+=n;u.gv=(u.gv||0)+n*GEMV[OT[k]];if(u.load>=U.hv.cap)u.hs='ret'}}
  else if(u.hs==='ret'){const refs=ents.filter(e=>e.team===team&&e.type==='ref'&&!e.dead);if(!refs.length){u.order='idle';return}let r=refs[0];for(const e of refs)if(dist(u.x,u.y,e.x,e.y)<dist(u.x,u.y,r.x,r.y))r=e;u.ref=r.id;const[dx,dy]=refDock(r);moveTo(u,dx,dy);u.hs='back'}
  else if(u.hs==='back'){const r=byId.get(u.ref);if(!r||r.dead){u.hs='ret';return}const[dx,dy]=refDock(r);if(dist(u.x,u.y,dx,dy)<T*1.2){u.hs='dump';u.path=null}else if(!u.path||!u.path.length){if((u.ht+=dt)>2){u.ht=0;moveTo(u,dx,dy)}}}
- else if(u.hs==='dump'){u.ht+=dt;u.ang+=(-Math.PI/2-u.ang)*Math.min(1,dt*3);if(u.ht>=.12){u.ht=0;const n=Math.min(40,u.load);u.load-=n;P[team].cr+=Math.round(n*(isAI(team)?DIFF[diff].inc:1)*(nat[team]==='uz'?1.15:1));if(u.load<=0){if(u.gv){const g=Math.round(u.gv*(isAI(team)?DIFF[diff].inc:1));P[team].cr+=g;if(team===0&&g>=50)toast('Qimmatbaho tosh: +'+g+' kr');u.gv=0}u.hs='seek'}}}}
+ else if(u.hs==='dump'){u.ht+=dt;u.ang+=(-Math.PI/2-u.ang)*Math.min(1,dt*3);if(u.ht>=.12){u.ht=0;const n=Math.min(40,u.load);u.load-=n;earn(team,Math.round(n*(isAI(team)?DIFF[diff].inc:1)*(nat[team]==='uz'?1.15:1)));if(u.load<=0){if(u.gv){const g=earn(team,Math.round(u.gv*(isAI(team)?DIFF[diff].inc:1)));if(team===0&&g>=50)toast('Qimmatbaho tosh: +'+g+' kr');u.gv=0}u.hs='seek'}}}}
 function repairs(dt){for(const b of ents){if(b.kind!=='b'||b.dead||!b.rep)continue;if(b.hp>=b.max){b.rep=false;continue}b.rt=(b.rt||0)+dt;if(b.rt>=.5){b.rt=0;const c=Math.max(3,Math.round((B[b.type].cost||1500)*.015));if(P[b.team].cr>=c){P[b.team].cr-=c;b.hp=Math.min(b.max,b.hp+b.max*.03);fx.push({t:'spark',x:b.x+(Math.random()-.5)*b.w*T,y:b.y-B[b.type].z*.6,life:.2,max:.2})}}}
  for(const d of ents){if(d.type!=='dep'||d.dead)continue;for(const u of ents){if(u.kind!=='u'||u.team!==d.team||u.dead||u.hp>=u.max||U[u.type].armor==='light')continue;if(dist(u.x,u.y,d.x,d.y)<T*2.1&&(!u.path||!u.path.length)){u.rt=(u.rt||0)+dt;if(u.rt>=.4){u.rt=0;const c=Math.max(2,Math.round(U[u.type].cost*.015));if(P[d.team].cr>=c){P[d.team].cr-=c;u.hp=Math.min(u.max,u.hp+u.max*.04);fx.push({t:'spark',x:u.x+(Math.random()-.5)*10,y:u.y-alt(u),life:.2,max:.2})}}}}}}
 function updTurret(b,dt){const w=B[b.type].wpn;b.cd=Math.max(0,b.cd-dt);if(lowPow(b.team))return;let t=b.tgt&&byId.get(b.tgt);if(!t||t.dead||edgeDist(b,t)>w.range*T){t=null;b.tgt=null;if((b.scan=(b.scan||0)-dt)<=0){b.scan=.3;const e=findEnemy(b,w.range*T,w);if(e){b.tgt=e.id;t=e}}}
@@ -492,11 +501,11 @@ const PLAN=['pow','ref','bar','pow','fac','tur','bnk','pow','ref','aa','atgt','d
 function aiSpot(k,me){const hq=ents.find(e=>e.team===me&&e.kind==='b'&&!e.dead);if(!hq)return null;let cx0=hq.tx+1,cy0=hq.ty+1;if(k==='tur'||k==='aa'){const sx=Math.sign(MW/2-hq.x)||1,sy=Math.sign(MH/2-hq.y)||1;cx0+=sx*(4+Math.floor(Math.random()*4));cy0+=sy*(4+Math.floor(Math.random()*4))}
  const opts=[];for(let r=1;r<16;r++){for(let y=cy0-r;y<=cy0+r;y++)for(let x=cx0-r;x<=cx0+r;x++)if(Math.max(Math.abs(x-cx0),Math.abs(y-cy0))===r&&canPlace(me,k,x,y,1))opts.push([x,y]);if(opts.length)return opts[Math.floor(Math.random()*opts.length)]}return null}
 function pick(o){let s=0;for(const k in o)s+=o[k];let r=Math.random()*s;for(const k in o){r-=o[k];if(r<=0)return k}return Object.keys(o)[0]}
-function aiTick(T1=1){const p=P[T1],ai=AI[T1],me=ents.filter(e=>e.team===T1&&!e.dead);if(!me.length)return;
+function aiTick(T1=1){const p=P[T1],ai=AI[T1],me=ents.filter(e=>e.team===T1&&!e.dead);if(!me.length)return;resAI(T1);
  if(p.ready){const s=aiSpot(p.ready,T1);if(s){addB(T1,p.ready,s[0],s[1]);p.ready=null}else{p.cr+=cost(T1,p.ready);p.ready=null}}
  if(!p.qb&&!p.ready){const cnt={};let want=null;for(const k of PLAN){cnt[k]=(cnt[k]||0)+1;if(count(T1,k)<cnt[k]){want=k;break}}
   if(!want&&p.pu>p.pm-20)want='pow';else if(!want&&Math.random()<.06&&p.cr>1500&&count(T1,'tur')+count(T1,'lsr')+count(T1,'tsl')<10)want=pick({tur:2,aa:1,bnk:1,atgt:1,lsr:1,tsl:1});
-  if(!want&&!has(T1,'afd')&&p.cr>3200&&liftAllies(T1).length&&Math.random()<.3)want='afd';if(p.pu>p.pm&&want!=='pow')want='pow';if(want&&!avail(T1,want))want=null;if(want&&p.cr>=cost(T1,want))queueB(T1,want,1);else if(want&&!B[want].wpn)ai.saving=cost(T1,want)}
+  if(!want&&!has(T1,'afd')&&p.cr>3200&&liftAllies(T1).length&&Math.random()<.3)want='afd';if(p.pu>p.pm&&want!=='pow')want='pow';if(want==='pow'&&p.pu>p.pm-60&&count(T1,'pow')>=2&&avail(T1,'pow2')&&p.cr>=cost(T1,'pow2')+300)want='pow2';if(want&&!avail(T1,want))want=null;if(want&&p.cr>=cost(T1,want))queueB(T1,want,1);else if(want&&!B[want].wpn)ai.saving=cost(T1,want)}
  if(time>(ai.mineT||90)){ai.mineT=time+20+Math.random()*25;const k=Math.random()<.5?'apm':'atm',hq=me.find(e=>e.type==='hq');
   if(hq&&avail(T1,k)&&p.cr>cost(T1,k)+700&&count(T1,'apm')+count(T1,'atm')<18)for(let tr=0;tr<14;tr++){const a=Math.atan2(MH/2-hq.ty,MW/2-hq.tx)+(Math.random()-.5)*1.8,r=7+Math.random()*8,tx=Math.round(hq.tx+1+Math.cos(a)*r),ty=Math.round(hq.ty+1+Math.sin(a)*r);if(canPlace(T1,k,tx,ty,0)){p.cr-=cost(T1,k);addB(T1,k,tx,ty,1);break}}}
  {const af=me.find(e=>e.type==='afd'&&e.rise>=1);if(af&&time>(ai.liftT||0)){ai.liftT=time+50+Math.random()*40;const al=liftAllies(T1).sort((a,b)=>P[a].cr-P[b].cr)[0];if(al!=null){const poor=P[al].cr<800;if(p.cr>(poor?1800:4500))airlift(af,HUM[al]&&Math.random()<.4&&p.cr>3000?'mbt':(p.cr>6000?'cr2500':'cr1000'),al,1)}}}
@@ -745,13 +754,13 @@ function mkIcon_old(k){const c=document.createElement('canvas');c.width=192;c.he
 
 /* ---------- UI ---------- */
 const btns={};
-const TABS=[{"id": "bld", "n": "Binolar", "k": ["pow", "ref", "bar", "fac", "avb", "dep", "rad", "ewr", "sat", "bal", "afd"], "d": "M3 11 12 4l9 7v9h-6v-6H9v6H3z"}, {"id": "def", "n": "Mudofaa", "k": ["wall", "apm", "atm", "bnk", "tur", "atgt", "lsr", "tsl", "aa", "saml", "abm"], "d": "M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"}, {"id": "inf", "n": "Piyoda", "k": ["inf", "atg", "snp", "mnp", "dog", "med"], "d": "M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-5 18v-5a5 5 0 0 1 10 0v5z"}, {"id": "veh", "n": "Texnika", "k": ["rec", "rdog", "spd", "grd", "ifv", "mbt", "atv", "arty", "mlrs", "sam", "hv", "oxv"], "d": "M3 15h18v4H3zM5 11h11l2 4H4zM9 8h5v3H9zM14 8.8h7v1.5h-7z"}, {"id": "air", "n": "Havo", "k": ["sdr", "idr", "drone", "kami", "heli", "ftr", "bmb"], "d": "M3 5h18v1.5H3zM11 6.5h2v2h-2zM5 11c0-1.2 2.5-2.5 6-2.5h3c3 0 5 1.8 5 3.6S17 15.5 14 15.5h-3c-3.5 0-6-1.2-6-2.5zM19 11.5h3v1h-3zM8 17h10v1.4H8z"}];let tab='bld';
-const DESC={"oxv": "Neft qidiruvchi: xaritani o'zi kezib neft qidiradi. Topsa, o'sha yerni burg'ulab neft stansiyasi quradi. Neft joylari kam, ular uchun jang bo'ladi.", "oil": "Neft stansiyasi: har soniyada kredit beradi. Dushman uni yo'q qilsa, joy yana bo'shaydi.", "inf": "Asosiy piyoda askar. Arzon, ko'p bo'lsa kuchli. Piyoda va dronlarga qarshi yaxshi.", "atg": "Tankga qarshi raketa (PTUR) jamoasi. Zirhli texnikani tez yo'q qiladi.", "snp": "Uzoqdan piyodani bitta o'q bilan o'ldiradi. Texnikaga deyarli ta'sir qilmaydi.", "mnp": "Yelkadan otiladigan PVO. Vertolyot, samolyot va dronlarni urib tushiradi.", "dog": "Tez yuguradigan jangovar it. Piyodaga hujum qiladi.", "med": "Sanitar. Yaqin atrofdagi yarador piyodalarni davolaydi.", "rec": "Tezkor razvedka mashinasi. Uzoqni ko'radi, pulemyoti bor.", "rdog": "Robot it. Piyoda va dronlarga qarshi pulemyot, zirhi mustahkam.", "spd": "Juda tez kamikadze o'rgimchak robot. Faqat dushman kombaynlari va qayta ishlash zavodlarini ovlaydi va portlaydi.", "grd": "Qo'riqchi. Kombaynga biriktiring (tanlab kombaynni bosing): uni kuzatib yuradi va kim hujum qilsa, unga zarba beradi. O'rgimchak robotlarga qarshi juda samarali.", "ifv": "Piyoda jangovar mashinasi (BMP). Avtomatik to'pi piyoda va havoga qarshi ishlaydi.", "mbt": "Asosiy jangovar tank. Kuchli zirh va to'p, texnika va binolarga qarshi.", "atv": "PTUR mashinasi. Uzoqdan tanklarni raketa bilan uradi.", "arty": "Gaubitsa. Juda uzoqqa otadi, maydon bo'ylab zarar beradi.", "mlrs": "Reaktiv yaylov otish tizimi (RSZO). Katta maydonni raketalar bilan qoplaydi.", "sam": "Ko'chma PVO. Havo nishonlarini uzoqdan urib tushiradi.", "hv": "Kombayn. Lazurit kristallarini yig'ib, zavodga olib boradi va kredit keltiradi.", "sdr": "Razvedka droni. Xaritani o'zi kezib chiqadi. U ochgan joylar 40 soniyadan keyin yana qorong'ilashadi.", "idr": "Ovchi dron. Dushman dronlarini havoda yo'q qiladi.", "drone": "Hujumchi dron. Yerdagi nishonlarga raketa otadi.", "kami": "Kamikadze dron. Nishonga urilib portlaydi.", "heli": "Hujumchi vertolyot. Yerdagi texnika va piyodaga qarshi kuchli.", "ftr": "Qiruvchi samolyot. Havodagi nishonlarni yo'q qiladi.", "bmb": "Strategik bombardimonchi. Binolarni gilam bombardimon bilan yo'q qiladi.", "hq": "Shtab. Barcha binolar shu yerdan quriladi.", "pow": "Elektrostansiya. Binolarga quvvat beradi.", "ref": "Qayta ishlash zavodi. Kristallarni kreditga aylantiradi, bepul kombayn beradi.", "bar": "Kazarma. Piyoda askarlarni tayyorlaydi.", "fac": "Tank zavodi. Barcha yerdagi texnikani ishlab chiqaradi.", "avb": "Aviabaza. Dron, vertolyot va samolyotlar.", "afd": "Katta aerodrom. Ittifoqchiga yuk samolyoti bilan kredit va texnika yuboradi: yuk parashutda tashlanadi. Dushman PVOsi samolyotni urib tushirishi mumkin.", "cgo": "Yuk samolyoti.", "dep": "Ta'mirlash ustaxonasi. Shikastlangan texnikani tuzatadi.", "rad": "Radar. Minikartani yoqadi, uzoqdagi dushmanni ko'rsatadi.", "ewr": "Elektron to'siq. 13 katak radiusda bazangizni dushman sputnigi va dronlaridan yashiradi.", "sat": "Sputnik. Butun xaritani ochadi.", "bal": "Ballistik raketa. 3 katak radiusda hammasini vayron qiladi.", "abm": "Raketaga qarshi mudofaa. 13 katak radiusda dushman ballistik raketasini havoda urib tushiradi.", "wall": "Beton devor. Dushman yo'lini to'sadi.", "apm": "Piyodaga qarshi mina. Dushmanga ko'rinmaydi, piyoda bossa portlaydi.", "atm": "Tankga qarshi mina. Dushmanga ko'rinmaydi, texnika bossa portlaydi.", "bnk": "Pulemyot bunkeri. Piyodaga qarshi mudofaa.", "tur": "Zambarak minora. Texnikaga qarshi mudofaa.", "atgt": "PTUR minorasi. Tanklarni uzoqdan uradi.", "lsr": "Lazer to'p. Bir zumda texnikani kuydiradi.", "tsl": "Tesla g'altagi. Chaqmoq bir nechta nishonga sakraydi.", "aa": "PVO majmuasi. Havo nishonlariga qarshi.", "saml": "Uzoq masofali PVO. Juda uzoqdan samolyot va raketalarni uradi."};
+const TABS=[{"id": "bld", "n": "Binolar", "k": ["pow", "pow2", "ref", "omb", "bar", "fac", "avb", "dep", "rad", "ewr", "sat", "bal", "afd"], "d": "M3 11 12 4l9 7v9h-6v-6H9v6H3z"}, {"id": "def", "n": "Mudofaa", "k": ["wall", "apm", "atm", "bnk", "tur", "atgt", "lsr", "tsl", "aa", "saml", "abm"], "d": "M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"}, {"id": "inf", "n": "Piyoda", "k": ["inf", "atg", "snp", "mnp", "dog", "med", "thf", "sap"], "d": "M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-5 18v-5a5 5 0 0 1 10 0v5z"}, {"id": "veh", "n": "Texnika", "k": ["rec", "rdog", "spd", "grd", "ifv", "mbt", "atv", "arty", "mlrs", "sam", "hv", "oxv"], "d": "M3 15h18v4H3zM5 11h11l2 4H4zM9 8h5v3H9zM14 8.8h7v1.5h-7z"}, {"id": "air", "n": "Havo", "k": ["sdr", "idr", "drone", "kami", "heli", "ftr", "bmb"], "d": "M3 5h18v1.5H3zM11 6.5h2v2h-2zM5 11c0-1.2 2.5-2.5 6-2.5h3c3 0 5 1.8 5 3.6S17 15.5 14 15.5h-3c-3.5 0-6-1.2-6-2.5zM19 11.5h3v1h-3zM8 17h10v1.4H8z"}];let tab='bld';
+const DESC={"pow2": "Katta elektrostansiya: oddiysidan 3 baravar ko'p quvvat beradi (320), joyni tejaydi. Qayta ishlash zavodi kerak. Dushman uni birinchi nishonga oladi.", "omb": "Ombor: kreditlarni saqlaydi. Har bir ombor sig'imni 5000 ga oshiradi. Omborlar to'lsa, ortiqcha kredit yo'qoladi.", "thf": "O'g'ri: dushmanning ombori, qayta ishlash zavodi yoki shtabiga kirib, kreditining yarmini (4000 gacha) o'g'irlaydi. Itlardan ehtiyot bo'ling.", "sap": "Portlovchilar: xaritada paydo bo'ladigan qimmatbaho konni portlatadi. Kon portlaganda atrofga oltin va brilliant sochiladi. O'zi konga boradi.", "oxv": "Neft qidiruvchi: xaritani o'zi kezib neft qidiradi. Topsa, o'sha yerni burg'ulab neft stansiyasi quradi. Neft joylari kam, ular uchun jang bo'ladi.", "oil": "Neft stansiyasi: har soniyada kredit beradi. Dushman uni yo'q qilsa, joy yana bo'shaydi.", "inf": "Asosiy piyoda askar. Arzon, ko'p bo'lsa kuchli. Piyoda va dronlarga qarshi yaxshi.", "atg": "Tankga qarshi raketa (PTUR) jamoasi. Zirhli texnikani tez yo'q qiladi.", "snp": "Uzoqdan piyodani bitta o'q bilan o'ldiradi. Texnikaga deyarli ta'sir qilmaydi.", "mnp": "Yelkadan otiladigan PVO. Vertolyot, samolyot va dronlarni urib tushiradi.", "dog": "Tez yuguradigan jangovar it. Piyodaga hujum qiladi.", "med": "Sanitar. Yaqin atrofdagi yarador piyodalarni davolaydi.", "rec": "Tezkor razvedka mashinasi. Uzoqni ko'radi, pulemyoti bor.", "rdog": "Robot it. Piyoda va dronlarga qarshi pulemyot, zirhi mustahkam.", "spd": "Juda tez kamikadze o'rgimchak robot. Faqat dushman kombaynlari va qayta ishlash zavodlarini ovlaydi va portlaydi.", "grd": "Qo'riqchi. Kombaynga biriktiring (tanlab kombaynni bosing): uni kuzatib yuradi va kim hujum qilsa, unga zarba beradi. O'rgimchak robotlarga qarshi juda samarali.", "ifv": "Piyoda jangovar mashinasi (BMP). Avtomatik to'pi piyoda va havoga qarshi ishlaydi.", "mbt": "Asosiy jangovar tank. Kuchli zirh va to'p, texnika va binolarga qarshi.", "atv": "PTUR mashinasi. Uzoqdan tanklarni raketa bilan uradi.", "arty": "Gaubitsa. Juda uzoqqa otadi, maydon bo'ylab zarar beradi.", "mlrs": "Reaktiv yaylov otish tizimi (RSZO). Katta maydonni raketalar bilan qoplaydi.", "sam": "Ko'chma PVO. Havo nishonlarini uzoqdan urib tushiradi.", "hv": "Kombayn. Lazurit kristallarini yig'ib, zavodga olib boradi va kredit keltiradi.", "sdr": "Razvedka droni. Xaritani o'zi kezib chiqadi. U ochgan joylar 40 soniyadan keyin yana qorong'ilashadi.", "idr": "Ovchi dron. Dushman dronlarini havoda yo'q qiladi.", "drone": "Hujumchi dron. Yerdagi nishonlarga raketa otadi.", "kami": "Kamikadze dron. Nishonga urilib portlaydi.", "heli": "Hujumchi vertolyot. Yerdagi texnika va piyodaga qarshi kuchli.", "ftr": "Qiruvchi samolyot. Havodagi nishonlarni yo'q qiladi.", "bmb": "Strategik bombardimonchi. Binolarni gilam bombardimon bilan yo'q qiladi.", "hq": "Shtab. Barcha binolar shu yerdan quriladi.", "pow": "Elektrostansiya. Binolarga quvvat beradi.", "ref": "Qayta ishlash zavodi. Kristallarni kreditga aylantiradi, bepul kombayn beradi.", "bar": "Kazarma. Piyoda askarlarni tayyorlaydi.", "fac": "Tank zavodi. Barcha yerdagi texnikani ishlab chiqaradi.", "avb": "Aviabaza. Dron, vertolyot va samolyotlar.", "afd": "Katta aerodrom. Ittifoqchiga yuk samolyoti bilan kredit va texnika yuboradi: yuk parashutda tashlanadi. Dushman PVOsi samolyotni urib tushirishi mumkin.", "cgo": "Yuk samolyoti.", "dep": "Ta'mirlash ustaxonasi. Shikastlangan texnikani tuzatadi.", "rad": "Radar. Minikartani yoqadi, uzoqdagi dushmanni ko'rsatadi.", "ewr": "Elektron to'siq. 13 katak radiusda bazangizni dushman sputnigi va dronlaridan yashiradi.", "sat": "Sputnik. Butun xaritani ochadi.", "bal": "Ballistik raketa. 3 katak radiusda hammasini vayron qiladi.", "abm": "Raketaga qarshi mudofaa. 13 katak radiusda dushman ballistik raketasini havoda urib tushiradi.", "wall": "Beton devor. Dushman yo'lini to'sadi.", "apm": "Piyodaga qarshi mina. Dushmanga ko'rinmaydi, piyoda bossa portlaydi.", "atm": "Tankga qarshi mina. Dushmanga ko'rinmaydi, texnika bossa portlaydi.", "bnk": "Pulemyot bunkeri. Piyodaga qarshi mudofaa.", "tur": "Zambarak minora. Texnikaga qarshi mudofaa.", "atgt": "PTUR minorasi. Tanklarni uzoqdan uradi.", "lsr": "Lazer to'p. Bir zumda texnikani kuydiradi.", "tsl": "Tesla g'altagi. Chaqmoq bir nechta nishonga sakraydi.", "aa": "PVO majmuasi. Havo nishonlariga qarshi.", "saml": "Uzoq masofali PVO. Juda uzoqdan samolyot va raketalarni uradi."};
 function effRows(w){const M=MULT[w.kind]||{};return[['Piyoda / yengil',w.gnd?M.light:0],['Zirhli texnika',w.gnd?M.heavy:0],['Binolar',w.gnd?M.struct:0],['Havo nishonlari',w.air?M.air:0]].map(([n,v])=>{v=v||0;const c=v>=1?'#46e08a':v>=.6?'#c8e04a':v>0?'#e0a040':'#56616a',l=v>=1?'Samarali':v>=.6?"O'rtacha":v>0?'Kuchsiz':"Ta'sir qilmaydi";return`<div class="ir"><span>${n}</span><i><b style="width:${Math.min(100,v/1.3*100)}%;background:${c}"></b></i><em style="color:${c}">${l}</em></div>`}).join('')}
 function infoCard(k,t,mini){const d=U[k]||B[k];if(!d)return'';const w=d.wpn,st=[['Jon (zirh)',d.hp,U[k]?900:2000]];if(U[k])st.push(['Tezlik',d.spd,190]);if(w){st.push(['Zarba kuchi',Math.round(w.dmg/Math.max(.2,w.rof)),130]);st.push(['Masofa',w.range,14])}
  const bars=st.map(([n,v,mx])=>`<div class="ir"><span>${n}</span><i><b style="width:${Math.min(100,v/mx*100)}%;background:#4fb8ff"></b></i><em>${v}</em></div>`).join('');
  return`<div class="ic">${mini?'':`<div class="ict"><b>${nm(t,k)}</b><span>${cost(t,k)} kr</span></div>`}<p>${DESC[k]||''}</p>${mini?'':bars}${w?'<div class="ih">Kimga qarshi:</div>'+effRows(w):''}</div>`}
-function liftPanel(b){const al=liftAllies(0);if(!al.length)return'<div class="lift"><b>Ittifoqchi yo\'q.</b> Yuk yuborish uchun ittifoqchi kerak (onlayn ittifoq yoki "Menga ittifoqchi kompyuter").</div>';if(!al.includes(P[0].liftTo))P[0].liftTo=al[0];const to=P[0].liftTo,cd=Math.max(0,Math.ceil((b.lift||0)-time));
+function liftPanel0(b){const al=liftAllies(0);if(!al.length)return'<div class="lift"><b>Ittifoqchi yo\'q.</b> Yuk yuborish uchun ittifoqchi kerak (onlayn ittifoq yoki "Menga ittifoqchi kompyuter").</div>';if(!al.includes(P[0].liftTo))P[0].liftTo=al[0];const to=P[0].liftTo,cd=Math.max(0,Math.ceil((b.lift||0)-time));
  return`<div class="lift"><div>Yuk samolyoti: <b>${NAT[nat[to]].n}</b>ga ${al.length>1?'<button class="btn" data-liftto="1">Boshqasi</button>':''}${cd?` · qaytishiga ${cd} s`:''}</div><div class="row">${Object.entries(LIFT).map(([k,[n]])=>`<button class="btn" data-lift="${k}"${cd||P[0].cr<liftPrice(0,k)?' disabled':''}>${n}<small>${k.startsWith('cr')?'kredit':liftPrice(0,k)+' kr'}</small></button>`).join('')}</div></div>`}
 function doLift(k){const b=sel[0];if(!b||b.type!=='afd')return;if(MP.g){mpCmd({c:'lift',id:b.id,k,to:sw(P[0].liftTo)});return}airlift(b,k,P[0].liftTo)}
 $('sel').addEventListener('pointerdown',ev=>{const t=ev.target.closest('[data-lift]');if(t&&!t.disabled){ev.preventDefault();doLift(t.dataset.lift);return}if(ev.target.closest('[data-liftto]')){ev.preventDefault();const al=liftAllies(0);P[0].liftTo=al[(al.indexOf(P[0].liftTo)+1)%al.length]}});
@@ -765,7 +774,7 @@ function mkBtns(){const tb=$('tabs');tb.innerHTML=TABS.map(t=>`<button class="ta
 function btnClick(k){snd('click');if(over||!started)return;const p=P[0];if(isWL(k)){if(!avail(0,k)){toast('Kerak: '+missing(0,k));return}if(P[0].cr<cost(0,k)){toast('Kredit yetarli emas');return}placing=k;setTool(null);toast((k==='wall'?'Devor: bosib torting, har bir blok ':B[k].n+': bosing yoki torting, har biri ')+cost(0,k)+" kr (chiqish: o'ng tugma)");return}if(B[k]){if(p.ready===k){placing=k;amode=false;toast('Joyni tanlang (bekor: o\'ng tugma / Esc)');return}queueB(0,k)}else queueU(0,k)}
 function cancel(k,T_=0){if(!started)return;if(MP.g&&!T_)mpCmd({c:'cn',k});const p=P[T_];if(isWL(k)){if(placing===k)placing=null;return}if(B[k]){if(p.ready===k){p.cr+=cost(0,k);p.ready=null;if(!T_)placing=null}else if(p.qb&&p.qb.k===k){p.cr+=p.qb.paid??p.qb.c;p.qb=null}}else{const q=p[U[k].from];for(let i=q.length-1;i>=0;i--)if(q[i].k===k){p.cr+=q[i].paid??q[i].c;q.splice(i,1);break}}}
 let prodSig='';
-function ui(){const p=P[0];$('cr').textContent=Math.floor(p.cr);const pw=$('pw');pw.classList.toggle('low',lowPow(0));pw.firstChild.style.height='calc('+Math.min(100,p.pm?p.pu/p.pm*100:100)+'% - 4px)';$('pwtxt').textContent=p.pu+' / '+p.pm;
+function ui(){const p=P[0];$('cr').textContent=Math.floor(p.cr);{const c=capOf(0),el=$('crcap');el.textContent='/'+c;el.classList.toggle('full',p.cr>=c)}const pw=$('pw');pw.classList.toggle('low',lowPow(0));pw.firstChild.style.height='calc('+Math.min(100,p.pm?p.pu/p.pm*100:100)+'% - 4px)';$('pwtxt').textContent=p.pu+' / '+p.pm;
  for(const k in btns){const b=btns[k],d=B[k]||U[k],ok=avail(0,k);b.disabled=!ok;let prog=0,st='';
   b.title=nm(0,k)+' · '+cost(0,k)+' kr'+(ok?'':' · Kerak: '+missing(0,k));if(isWL(k)){b.classList.toggle('ready',placing===k);}if(B[k]){b.classList.toggle('ready',p.ready===k);if(p.ready===k){st='TAYYOR';prog=1}else if(p.qb&&p.qb.k===k){prog=p.qb.prog;st=(p.qb.wait?'⏸ ':'')+Math.floor(prog*100)+'%'}}
   else{const q=p[d.from],n=q.filter(x=>x.k===k).length;if(n){st=n>1?'×'+n:'';if(q[0].k===k)prog=q[0].prog;if(!st)st=Math.floor(prog*100)+'%'}}
@@ -811,7 +820,7 @@ cv.addEventListener('pointerdown',e=>{if(!started||over)return;cv.setPointerCapt
  if(e.pointerType!=='mouse'){drag={x0:mouse.x,y0:mouse.y,cx:camX,cy:camY,touch:1,moved:0};return}
  if(e.button===2){if(placing){placing=null;return}if(amode){amode=false;return}if(tool){setTool(null);return}drag={x0:mouse.x,y0:mouse.y,cx:camX,cy:camY,rpan:1,moved:0};return}
  if(e.button===1){e.preventDefault();drag={x0:mouse.x,y0:mouse.y,cx:camX,cy:camY,pan:1};return}
- if(e.button===0){if(placing){place();if(isWL(placing))wallDrag=true;return}if(amode){if(sel.length)order(sel,mouse.wx,mouse.wy,true);amode=false;return}drag={x0:mouse.x,y0:mouse.y,box:0}}});
+ if(e.button===0){if(paraMode){doPara(mouse.wx,mouse.wy);return}if(placing){place();if(isWL(placing))wallDrag=true;return}if(amode){if(sel.length)order(sel,mouse.wx,mouse.wy,true);amode=false;return}drag={x0:mouse.x,y0:mouse.y,box:0}}});
 cv.addEventListener('pointermove',e=>{setMouse(e);if(wallDrag&&isWL(placing))place(1);mouse.in=e.pointerType==='mouse';hov=started?entAt(mouse.wx,mouse.wy):null;if(!drag)return;
  if(drag.pan||drag.rpan){if(Math.hypot(mouse.x-drag.x0,mouse.y-drag.y0)>12&&!drag.moved){drag.moved=1;cv.style.cursor='grabbing'}if(drag.pan||drag.moved){panBy(drag,mouse.x-drag.x0,mouse.y-drag.y0)}return}
  if(drag.touch){const dx=mouse.x-drag.x0,dy=mouse.y-drag.y0;if(Math.hypot(dx,dy)>16)drag.moved=1;if(drag.moved&&!placing){panBy(drag,dx,dy)}}
@@ -870,7 +879,7 @@ const FLAG={},FLAGC={};function mkFlag(n){const c=document.createElement('canvas
  else if(n==='mod'){g.fillStyle='#1d5a3c';g.fillRect(0,0,90,60);g.strokeStyle='#d9b54a';g.lineWidth=2;g.strokeRect(3,3,84,54);g.fillStyle='#e6c25a';g.textAlign='center';g.font='bold 9px sans-serif';g.fillText("O'ZBEKISTON",45,24);g.fillText('RESPUBLIKASI',45,35);g.font='bold 8px sans-serif';g.fillText('QUROLLI KUCHLARI',45,47);g.textAlign='start'}
  FLAGC[n]=c;return FLAG[n]=c.toDataURL()}
 function showStart(resume){const o=$('ov');o.classList.remove('off');
- $('card').innerHTML=`<div class="kick"><i></i>Zamonaviy urush strategiyasi</div><h1>Lazurit Sarhadi<span class="vbadge">v1.8.1</span></h1><p class="newbox"><b>Yangi:</b> oltin va brilliant konlari (kombayn ko'proq kredit keltiradi). Neft qidiruvchi texnika neftni topib, o'sha joyda neft stansiyasi quradi: xaritada atigi 6 ta neft joyi bor, ular uchun urush boring. O'rgimchak endi neft stansiyalariga ham hujum qiladi. Askarlar va itlar haqiqiyroq va jonliroq: itlar chopadi va dum likillatadi, askarlar nafas oladi va atrofga qaraydi, tanklar o'q uzganda silkinadi.</p>${!resume?`<button class="go gotut${localStorage.getItem('lz_tut_done')?'':' new'}" id="goTut">O'rganish<small>Yangi o'yinchilar uchun: asoslar 3 daqiqada</small></button>`:''}${!resume&&saveInfo()?`<button class="go gores" id="goRes">Jangni davom ettirish<small>${saveInfo()}</small></button>`:''}<p>Sarhaddagi lazurit konlari uchun zamonaviy urush. Davlatingizni tanlang: baza quring, kristall yig'ing, piyoda, tank, artilleriya, PVO, dron va samolyotlardan armiya tuzing va raqib bazasini yo'q qiling.</p>
+ $('card').innerHTML=`<div class="kick"><i></i>Zamonaviy urush strategiyasi</div><h1>Lazurit Sarhadi<span class="vbadge">v1.9.0</span></h1><p class="newbox"><b>Yangi:</b> resurs uchun urush! Xaritada har safar boshqa joyda qimmatbaho kon chiqadi: Portlovchilar uni portlatsa, oltin va brilliant sochiladi. Ombor kreditni saqlaydi, O'g'ri dushman kreditini o'g'irlaydi. Katta aerodromdan raqib hududiga hujum desanti. Dushman devor ortidagi nishonga uradi. Samolyotlar portlaganda parchalanib qulaydi.</p>${!resume?`<button class="go gotut${localStorage.getItem('lz_tut_done')?'':' new'}" id="goTut">O'rganish<small>Yangi o'yinchilar uchun: asoslar 3 daqiqada</small></button>`:''}${!resume&&saveInfo()?`<button class="go gores" id="goRes">Jangni davom ettirish<small>${saveInfo()}</small></button>`:''}<p>Sarhaddagi lazurit konlari uchun zamonaviy urush. Davlatingizni tanlang: baza quring, kristall yig'ing, piyoda, tank, artilleriya, PVO, dron va samolyotlardan armiya tuzing va raqib bazasini yo'q qiling.</p>
  ${resume?'':`<div class="nats">${Object.entries(NAT).map(([k,N])=>`<button class="nat${k===natPick?' on':''}" data-n="${k}"><span class="fl"><img alt="" src="${FLAG[k]||mkFlag(k)}">${k==='uz'?`<img alt="Turon" src="${FLAG.turon||mkFlag('turon')}"><img alt="Amir Temur bayrog'i" src="${FLAG.temur||mkFlag('temur')}"><img alt="Qurolli Kuchlar bayrog'i" src="${FLAG.mod||mkFlag('mod')}">`:''}</span><b>${N.n}</b><small>${N.bonus}</small><small class="eq">${N.u.mbt} · ${N.u.heli} · ${N.u.bmb}</small></button>`).join('')}</div>`}
  <div class="roster">${['mbt','ifv','arty','mlrs','sam','drone','heli','ftr','bmb'].map(k=>`<img alt="" title="${U[k].n}" src="${ICON[k]}">`).join('')}</div>
  ${resume?'':`<div class="diff">${Object.entries(DIFF).map(([k,d])=>`<button class="btn${k===diff?' on':''}" data-d="${k}">${d.n}</button>`).join('')}</div>`}
@@ -887,7 +896,7 @@ function showStart(resume){const o=$('ov');o.classList.remove('off');
 function tick(dt){if(MP.g){mpGuestTick(dt);return}time+=dt;
  for(const e of ents){if(e.dead)continue;if(e.kind==='u')updUnit(e,dt);else{if(e.rise<1)e.rise=Math.min(1,e.rise+dt*1.5);if(B[e.type].wpn)updTurret(e,dt);if(B[e.type].mine&&e.rise>=1)mineUpd(e);if(e.team===0&&e.rise>=1&&!e.ann&&(e.type==='rad'||e.type==='sat'||e.type==='ewr'||e.type==='abm')){e.ann=1;toast({rad:'Radar ishga tushdi',sat:'Sputnik orbitaga chiqdi: butun karta ochiq',ewr:"Elektron to'siq yoqildi: bazamiz yashirin",abm:'Raketaga qarshi mudofaa tayyor'}[e.type])}
  if(e.type==='bal'&&e.rise>=1&&!lowPow(e.team)&&(e.chg||0)<1){e.chg=Math.min(1,(e.chg||0)+dt/240);if(e.chg>=1&&e.team===0){toast('Ballistik raketa tayyor! Majmuani tanlab nishonni bosing');snd('ready')}}}}
- separate();updShots(dt);dropsTick();ecoTick(dt);for(let t=0;t<NT;t++)prod(t,dt);repairs(dt);
+ separate();updShots(dt);dropsTick();ecoTick(dt);wallTick(dt);resTick(dt);for(let t=0;t<NT;t++)prod(t,dt);repairs(dt);
  ents=ents.filter(e=>{if(e.dead){byId.delete(e.id);return false}return true});
  for(const f of fx)f.life-=dt;fx=fx.filter(f=>f.life>0);if(fx.length>900)fx.splice(0,fx.length-900);
  if((ai.t-=dt)<=0){ai.t=1;for(let t=1;t<NT;t++)if(isAI(t)&&ents.some(e=>e.team===t))aiTick(t);if(auto0)aiTick(0);checkEnd()}
@@ -1178,7 +1187,7 @@ function U3(k){const b=MB(),t=MB();let tp=[0,0,0],T2=true,ex={};
   b.box('m',.12,.24,.62,.66,.25,0,0x4a4c48);for(let i=0;i<5;i++)b.box('m',.14,.03,.62,.68,.15+i*.05,0,0x6a6c66);
   b.box('c',.74,.34,.6,-.18,.51,0);b.box('m',.76,.03,.62,-.18,.69,0,0x3d3f3c);b.box('t',.3,.02,.61,-.18,.6,0);
   b.cyl('m',.03,.03,.25,.25,.8,.18,DK);T2=false;ex.bin=1;break}
- case 'inf':case 'atg':case 'snp':case 'mnp':case 'med':{const sk=[0xc89a74,0xb5845f,0xd1a582,0x9c6c4c][(k.charCodeAt(0)+k.length)%4],L=MB(),V=0x4b513c,V2=0x3c4131,BT=0x2a2622,PI2=Math.PI/2;
+ case 'inf':case 'atg':case 'snp':case 'mnp':case 'med':case 'thf':case 'sap':{const sk=[0xc89a74,0xb5845f,0xd1a582,0x9c6c4c][(k.charCodeAt(0)+k.length)%4],L=MB(),V=0x4b513c,V2=0x3c4131,BT=0x2a2622,PI2=Math.PI/2;
   // hips, torso (camo), plate carrier with pouches
   b.cap('c',.036,.05,0,.205,0,0xcfcfcf,{rx:PI2,sx:.95});
   b.cap('c',.047,.075,0,.295,0,0xe0e0e0,{sz:1.32,sx:.86});
@@ -1206,6 +1215,8 @@ function U3(k){const b=MB(),t=MB();let tp=[0,0,0],T2=true,ex={};
   if(k==='atg'){b.cyl('m',.03,.03,.4,.0,.385,.075,0x4a5640,{rz:PI2,seg:12});b.cyl('m',.036,.036,.05,.2,.385,.075,0x3a4432,{rz:PI2,seg:12});b.box('m',.06,.05,.04,.03,.35,.075,DK);b.box('m',.03,.03,.02,.06,.41,.1,0x222222)}
   if(k==='mnp'){b.cyl('m',.028,.024,.38,.02,.4,.075,0x58634e,{rz:Math.PI/2.3,seg:12});b.box('m',.05,.08,.03,.06,.42,.12,0x2e2e2e);b.sph('m',.02,.2,.47,.075,0x333a2e,{seg:8,seg2:6})}
   if(k==='med'){b.box('m',.06,.1,.1,-.075,.31,0,0xe8e8e0);b.box('l',.004,.06,.016,-.106,.315,0,0xff2020);b.box('l',.004,.016,.06,-.106,.315,0,0xff2020);b.box('m',.004,.03,.03,.012,.36,.062,0xeeeeee);b.box('l',.003,.02,.006,.013,.36,.064,0xff2020);b.box('l',.003,.006,.02,.013,.36,.064,0xff2020);b.box('m',.12,.012,.012,.1,.3,.03,0x1d1e1e)}
+  if(k==='thf'){b.box('m',.075,.11,.1,-.07,.3,0,0x6b5638,{});b.sph('m',.055,-.09,.355,0,0x7a6342,{seg:10,seg2:8,sy:.8});b.box('m',.012,.03,.03,-.09,.405,0,0x3a2c1c);b.box('m',.16,.01,.01,.09,.29,.035,0x9a9fa2,{rz:-.5});b.box('m',.03,.012,.06,.04,.36,0,0x1b1c1d)}
+  if(k==='sap'){b.box('m',.06,.1,.09,-.068,.31,0,0x4d5238);for(let i=0;i<3;i++){b.cyl('m',.014,.014,.09,-.072,.31,-.03+i*.03,0xb54a2a,{seg:8})}b.box('l',.012,.012,.012,-.035,.36,.03,0xff3020);b.box('m',.05,.035,.03,.1,.3,.03,0x2b2c2a);b.box('m',.004,.04,.004,.11,.33,.03,0x888888);b.box('m',.03,.03,.11,.0,.25,0,0x3c4131)}
   T2=false;ex.inf=1;break}
  case 'spd':{const g=0x3a3f44,L=MB();b.sph('m',.1,0,.16,0,g,{seg:14,seg2:10,sy:.55});b.sph('m',.075,-.06,.19,0,0x2c3034,{seg:12,seg2:8,sy:.7});b.cyl('t',.07,.07,.012,.0,.212,0,null,{seg:14});
   b.box('m',.06,.04,.08,-.1,.18,0,0x8a6d1e);b.box('l',.008,.012,.06,-.1,.205,0,0xff3020);b.sph('l',.018,.095,.17,.03,0xff2a1a,{seg:8,seg2:6});b.sph('l',.018,.095,.17,-.03,0xff2a1a,{seg:8,seg2:6});b.cyl('m',.004,.004,.08,-.04,.25,.02,0x1a1a1a);
@@ -1418,6 +1429,23 @@ function B3n(k){const b=MB(),t=MB(),d=B[k];if(!d)return null;const W=d.w,H=d.h;l
   // ore conveyor and unloading bay
   b.box('m',1.0,.06,.14,.15,.42,.38,0x494b48,{rz:-.42});for(const x of[-.2,.2,.55])b.box('m',.03,.3,.03,x,.2,.38,0x3b3d3a);
   b.box('k',1.1,.03,.55,.5,.04,.65,0x6f6c64);K.hazard(.5,.06,.93,1.0);K.pipe(-.1,.25,-.15,.2,-.38,.03);K.lamp(1.38,.85);break}
+ case 'pow2':{pad(0x8b887f);
+  // big plant: two hyperbolic cooling towers, reactor-style turbine hall, switchyard
+  const tw=[[.55,0],[.5,.3],[.37,.8],[.35,1.0],[.4,1.38],[.42,1.39],[.38,1.39],[.33,1.0],[.35,.8],[.48,.3],[.53,0]];
+  for(const[x,z]of[[-.75,-.75],[.2,-.85]]){b.lathe('k',tw,x,.05,z,0xbdb9ad,{seg:36});for(let i=0;i<12;i++){const a=i/12*6.283;b.box('k',.05,.12,.05,x+Math.cos(a)*.52,.1,z+Math.sin(a)*.52,CONC2)}b.cyl('t',.375,.375,.035,x,1.1,z,0,{open:1,seg:28})}
+  K.block(1.5,.5,.75,.55,.55,0xc0bcb0,{noPar:1});K.pitch(1.52,.79,.16,.55,.6,.55);K.band(1.4,.92,.08,.55,.1);b.box('t',1.52,.03,.03,.55,.55,.93);
+  b.cyl('m',.05,.06,.75,1.15,.8,.3,0x7d8285,{seg:10});b.cyl('m',.05,.05,.02,1.15,1.18,.3,0x2a2c2c,{seg:10});b.cyl('m',.05,.06,.75,.95,.8,.3,0x7d8285,{seg:10});
+  for(let i=0;i<3;i++){const x=-1.1+i*.42;b.box('m',.26,.24,.2,x,.17,.75,0x5c615c);for(let j=0;j<3;j++){b.cyl('m',.015,.02,.16,x-.08+j*.08,.37,.75,0xb39b6a,{seg:6});for(let s=0;s<3;s++)b.cyl('m',.03,.03,.012,x-.08+j*.08,.32+s*.035,.75,0x8b6f45,{seg:8})}}
+  for(let i=0;i<8;i++)b.box('m',.012,.2,.012,-1.35+i*.16,.15,1.1,STEEL);b.box('m',1.15,.008,.008,-.8,.22,1.1,STEEL);
+  K.pipe(-.3,.3,-.75,.2,-.85,.04);K.lamp(1.35,-1.3);K.lamp(-1.35,.3);ex.steam=[-.75,1.42,-.75];ex.steam2=[.2,1.42,-.85];break}
+ case 'omb':{pad(0x8a8780);
+  // armoured credit vault with a round steel door, two strong-room silos and a guard post
+  K.block(1.3,.5,.9,-.2,-.25,0xb9b5a9,{noPar:1});b.box('k',1.34,.06,.94,-.2,.53,-.25,0x9a978e);b.box('t',1.32,.035,.03,-.2,.47,.21);
+  b.cyl('m',.2,.2,.04,-.2,.27,.215,0x8d9296,{rx:Math.PI/2,seg:24});b.cyl('m',.16,.16,.05,-.2,.27,.22,0x6b7074,{rx:Math.PI/2,seg:24});
+  for(let i=0;i<6;i++){const a=i/6*6.283;b.box('m',.02,.02,.06,-.2+Math.cos(a)*.11,.27+Math.sin(a)*.11,.24,0xc9ccce)}b.box('m',.2,.03,.03,-.2,.27,.25,0xd6b85a);
+  for(const x of[.55,.8]){b.cyl('m',.14,.14,.6,x,.35,-.5,0xc5c7c4,{seg:20});b.sph('m',.14,x,.65,-.5,0xc5c7c4,{half:1,seg:18});b.cyl('gold',.145,.145,.06,x,.45,-.5,0xffffff,{seg:20,open:1})}
+  b.box('k',.3,.3,.3,.7,.15,.45,0xaaa69a);b.box('g',.22,.08,.02,.7,.22,.605);b.box('t',.32,.03,.32,.7,.315,.45);
+  K.hazard(-.2,.06,.55,.9);K.lamp(-.85,.75);K.bags(.25,.75,4,0,1);break}
  case 'bar':{pad(0x8a877e);
   K.block(1.6,.4,.85,0,-.3,0xb3ae98,{noPar:1});K.pitch(1.62,.9,.2,0,.44,-.3,OLIVE);K.band(1.4,.3,.125,0,.09,8);b.box('t',1.62,.035,.03,0,.42,.13);K.door(.24,.28,0,.125);
   // sandbag fighting position and a watchtower
@@ -1511,7 +1539,7 @@ function sync3(dt){frameN++;let nTR=0;if(!TRG.parent)terrG.add(TRG);
  for(const e of ents){if(e.dead)continue;let o=OBJ.get(e.id);if(!o){o=mkObj(e);OBJ.set(e.id,o);SC.add(o.root)}o.f=frameN;
   const sv=seenE(e);o.root.visible=!!sv;if(!sv)continue;const R=o.root;
   if(e.kind==='b'){R.position.set(e.x/T,0,e.y/T);R.scale.set(1,Math.max(.03,e.rise),1);if(o.tur){if(e.type==='rad'||e.type==='sat'||e.type==='ewr')o.tur.rotation.y=time*(e.type==='rad'?1.4:e.type==='ewr'?.9:.4)+e.id;else if(e.type==='abm')o.tur.rotation.y=Math.sin(time*.3+e.id)*.6;else if(e.type==='oil')o.tur.rotation.z=e.rise>=1?Math.sin(time*2.2+e.id)*.32:0;else if(e.type==='bal')o.tur.rotation.z=(e.chg||0)>=1?.95:(e.chg||0)*.3;else o.tur.rotation.y=-e.tang}if(o.flags)for(let i=0;i<o.flags.length;i++)o.flags[i].rotation.y=Math.sin(time*2.3+e.id+i)*.35-.2;if(o.radar)o.radar.rotation.y+=dt*2.2;
-   const ex=o.P.ex;if(ex.steam&&e.rise>=1&&Math.random()<dt*7)fx.push({t:'steam3',x:e.x+ex.steam[0]*T,y:e.y+ex.steam[2]*T,h:ex.steam[1],life:2.6,max:2.6,r:.35});
+   const ex=o.P.ex;if(ex.steam&&e.rise>=1&&Math.random()<dt*7)fx.push({t:'steam3',x:e.x+ex.steam[0]*T,y:e.y+ex.steam[2]*T,h:ex.steam[1],life:2.6,max:2.6,r:.35});if(ex.steam2&&e.rise>=1&&Math.random()<dt*7)fx.push({t:'steam3',x:e.x+ex.steam2[0]*T,y:e.y+ex.steam2[2]*T,h:ex.steam2[1],life:2.6,max:2.6,r:.35});
    const f=e.hp/e.max;if(f<.55&&Math.random()<dt*(f<.3?9:4))fx.push({t:'smoke3',x:e.x+(Math.random()-.5)*e.w*T*.6,y:e.y+(Math.random()-.5)*e.h*T*.6,h:o.P.hgt*.5,life:2.4,max:2.4,r:.35});
    if(f<.3&&Math.random()<dt*6)fx.push({t:'fire3',x:e.x+(Math.random()-.5)*e.w*T*.5,y:e.y+(Math.random()-.5)*e.h*T*.5,h:o.P.hgt*.35,life:.5,max:.5})}
   else{const d=U[e.type],mv=Math.hypot(e.x-o.px,e.y-o.py)/Math.max(dt,1e-3);let h=0;
@@ -1539,13 +1567,22 @@ function sync3(dt){frameN++;let nTR=0;if(!TRG.parent)terrG.add(TRG);
    if(d.jet&&Math.random()<dt*14)fx.push({t:'trail3',x:e.x-Math.cos(e.ang)*d.r,y:e.y-Math.sin(e.ang)*d.r,h,life:.7,max:.7,r:.12})}
   if(e.kind==='u'&&!U[e.type].fly&&nTR<600){const R_=U[e.type].r/T*.75+.1;_m4.compose(_v4.set(e.x/T,.025,e.y/T),_q4.identity(),_s4.set(R_,1,R_));TRG.setMatrixAt(nTR,_m4);TRG.setColorAt(nTR++,_c3.set(TEAM[e.team].c))}
   o.px=e.x;o.py=e.y;o.pa=e.ang||0}
- vetDraw();drawRings();chuteDraw();oilDraw();
+ vetDraw();drawRings();chuteDraw();oilDraw();konDraw();
  TRG.count=nTR;TRG.instanceMatrix.needsUpdate=true;if(TRG.instanceColor)TRG.instanceColor.needsUpdate=true;
  for(const[id,o]of OBJ)if(o.f!==frameN){OBJ.delete(id);if(!deathFx(o))SC.remove(o.root)}
  updDeb(dt)}
 /* ---- death physics: tank turrets blown off, soldiers fall ---- */
 const DEB=[];let CHARM=null;
-function deathFx(o){if(o.kind!=='u'||!o.root.visible||DEB.length>60)return false;const d=U[o.type];if(!d||d.fly)return false;
+const AIRG=new THREE.BoxGeometry(1,1,1);let AIRM2=null;
+// aircraft break apart: the charred airframe tumbles down and panels fly off, all smoking, then crash and burn
+function airDeath(o){if(!CHARM)CHARM=patch(new THREE.MeshStandardMaterial({color:0x1b1917,roughness:.95,map:TX.grime}));if(!AIRM2)AIRM2=patch(new THREE.MeshStandardMaterial({color:0x4f5458,roughness:.6,metalness:.5,map:TX.grime}));
+ const R=o.root,a=-R.rotation.y,sp=o.type==='heli'?1.2:o.type==='ftr'?5:o.type==='bmb'?3.5:2.5,big=['heli','ftr','bmb','cgo'].includes(o.type),sz=big?(o.type==='bmb'||o.type==='cgo'?.5:.32):.14;
+ const main=R.clone();main.traverse(m=>{if(m.isMesh){m.material=CHARM;m.castShadow=true}});main.scale.multiplyScalar(.92);SC.add(main);
+ DEB.push({k:'air',g:main,t:0,vx:Math.cos(a)*sp,vz:Math.sin(a)*sp,vy:.6,wx:(Math.random()-.5)*5,wy:(Math.random()-.5)*4,wz:(Math.random()-.5)*5,land:0,big:1});
+ const n=big?6:3;for(let i=0;i<n;i++){const m=new THREE.Mesh(AIRG,i%2?CHARM:AIRM2);m.castShadow=true;const k=sz*(.5+Math.random()*.7);m.scale.set(k*(1+Math.random()*1.4),k*.12+.01,k*(.5+Math.random()*.6));m.position.copy(R.position);m.position.y+=(Math.random()-.3)*.15;SC.add(m);
+  const b=Math.random()*6.283,hs=1.5+Math.random()*2.5;DEB.push({k:'air',g:m,t:0,vx:Math.cos(a)*sp*.6+Math.cos(b)*hs,vz:Math.sin(a)*sp*.6+Math.sin(b)*hs,vy:1+Math.random()*2.5,wx:(Math.random()-.5)*14,wy:(Math.random()-.5)*10,wz:(Math.random()-.5)*14,land:0,small:1})}
+ fx.push({t:'boom',x:R.position.x*T,y:R.position.z*T,s:big?1:.6,life:.6,max:.6})}
+function deathFx(o){if(o.kind!=='u'||!o.root.visible||DEB.length>60)return false;const d=U[o.type];if(!d)return false;if(d.fly){airDeath(o);return false}
  if(o.P.ex.inf){DEB.push({k:'fall',g:o.root,t:0,s:Math.random()<.5?1:-1,y0:o.root.position.y});return true}
  if(o.tur&&d.armor==='heavy'){if(!CHARM)CHARM=patch(new THREE.MeshStandardMaterial({color:0x1b1917,roughness:.95,map:TX.grime}));
   o.root.updateMatrixWorld(true);const g=o.tur.clone();g.traverse(m=>{if(m.isMesh){m.material=CHARM;m.castShadow=true}});o.tur.getWorldPosition(g.position);o.tur.getWorldQuaternion(g.quaternion);SC.add(g);
@@ -1554,11 +1591,13 @@ function deathFx(o){if(o.kind!=='u'||!o.root.visible||DEB.length>60)return false
 function updDeb(dt){for(let i=DEB.length-1;i>=0;i--){const D=DEB[i],g=D.g;D.t+=dt;
   if(D.k==='fall'){const p=Math.min(1,D.t/.45);g.rotation.z=D.s*1.5*p*p;g.position.y=D.y0+.035*p;if(D.t>9)g.position.y-=(D.t-9)*.06;if(D.t>11){SC.remove(g);DEB.splice(i,1)}continue}
   if(!D.land){D.vy-=9.8*dt;g.position.x+=D.vx*dt;g.position.y+=D.vy*dt;g.position.z+=D.vz*dt;g.rotation.x+=D.wx*dt;g.rotation.y+=D.wy*dt;g.rotation.z+=D.wz*dt;
-   if(Math.random()<dt*30)fx.push({t:'smoke3',x:g.position.x*T,y:g.position.z*T,h:g.position.y,life:1.8,max:1.8,r:.3});if(Math.random()<dt*25)fx.push({t:'fire3',x:g.position.x*T,y:g.position.z*T,h:g.position.y,life:.35,max:.35});
-   if(g.position.y<.06&&D.vy<0){if(D.bounced){D.land=1;g.position.y=.05;g.rotation.x=Math.round(g.rotation.x/Math.PI)*Math.PI*.0+(Math.random()-.5)*.5;g.rotation.z=(Math.random()-.5)*.5;fx.push({t:'dust3',x:g.position.x*T,y:g.position.z*T,h:.05,life:1.2,max:1.2,r:.4})}
+   if(Math.random()<dt*(D.small?12:30))fx.push({t:'smoke3',x:g.position.x*T,y:g.position.z*T,h:g.position.y,life:1.8,max:1.8,r:.3});if(Math.random()<dt*25)fx.push({t:'fire3',x:g.position.x*T,y:g.position.z*T,h:g.position.y,life:.35,max:.35});
+   if(g.position.y<.06&&D.vy<0){if(D.big&&!D.boomed){D.boomed=1;boom(g.position.x*T,g.position.z*T,1.1);fx.push({t:'crater',x:g.position.x*T,y:g.position.z*T,r:14,life:30,max:30})}if(D.bounced){D.land=1;g.position.y=.05;g.rotation.x=Math.round(g.rotation.x/Math.PI)*Math.PI*.0+(Math.random()-.5)*.5;g.rotation.z=(Math.random()-.5)*.5;fx.push({t:'dust3',x:g.position.x*T,y:g.position.z*T,h:.05,life:1.2,max:1.2,r:.4})}
     else{D.bounced=1;D.vy=-D.vy*.28;D.vx*=.5;D.vz*=.5;D.wx*=.3;D.wy*=.3;D.wz*=.3;g.position.y=.06;fx.push({t:'dust3',x:g.position.x*T,y:g.position.z*T,h:.05,life:1.2,max:1.2,r:.5})}}}
   else if(D.t<20&&Math.random()<dt*3)fx.push({t:'smoke3',x:g.position.x*T,y:g.position.z*T,h:.15,life:2.2,max:2.2,r:.3});
-  if(D.t>30){SC.remove(g);DEB.splice(i,1)}}}
+  else if(D.k==='air'&&D.t<9&&Math.random()<dt*(D.small?3:8))fx.push({t:'fire3',x:g.position.x*T,y:g.position.z*T,h:.12,life:.5,max:.5});
+  if(D.k==='air'&&D.land&&D.t>16)g.position.y-=dt*.03;
+  if(D.t>(D.k==='air'?20:30)){SC.remove(g);DEB.splice(i,1)}}}
 
 /* ---- effects ---- */
 const F3={};
@@ -1680,7 +1719,7 @@ function entAt(){const mx=mouse.x,my=mouse.y,k=ppu();let best=null,bd=1e9;
  return null}
 function boxSel(add,drag){const x0=Math.min(drag.x0,mouse.x),x1=Math.max(drag.x0,mouse.x),y0=Math.min(drag.y0,mouse.y),y1=Math.max(drag.y0,mouse.y);
  const got=ents.filter(e=>{if(e.kind!=='u'||e.team!==0||e.dead)return false;const[x,y]=w2s(e.x,e.y,hOf(e));return x>=x0&&x<=x1&&y>=y0&&y<=y1});if(!got.length){const own=sel.filter(s=>s.team===0&&!s.dead);if(Math.hypot(drag.x0-mouse.x,drag.y0-mouse.y)<28&&own.length){order(own,mouse.wx,mouse.wy,amode);amode=false}return}const army=got.filter(e=>e.type!=='hv');const pk=army.length?army:got;if(add)sel=[...new Set([...sel,...pk])];else sel=pk}
-function miniView(){const s=mm.width/MW/T,c=[[0,0],[vw,0],[vw,vh],[0,vh]].map(([a,b])=>s2w(a,b));mx.strokeStyle='#fff';mx.lineWidth=1;mx.beginPath();c.forEach(([a,b],i)=>i?mx.lineTo(a*s,b*s):mx.moveTo(a*s,b*s));mx.closePath();mx.stroke()}
+function miniView(){konMini();const s=mm.width/MW/T,c=[[0,0],[vw,0],[vw,vh],[0,vh]].map(([a,b])=>s2w(a,b));mx.strokeStyle='#fff';mx.lineWidth=1;mx.beginPath();c.forEach(([a,b],i)=>i?mx.lineTo(a*s,b*s):mx.moveTo(a*s,b*s));mx.closePath();mx.stroke()}
 
 /* ---- frame ---- */
 let lastR=performance.now(),oreT=0;
@@ -1862,9 +1901,9 @@ function mpHostTick(dt){if(!MP.tr||(mpT-=dt)>0)return;mpT=.15;const q=++MP.seq;
  const S=[];for(const s of shots){if(s.delay>0||s.tx===undefined)continue;if(!s.id)s.id=++MP.sid;S.push([s.id,s.x|0,s.y|0,s.tx|0,s.ty|0,SK.indexOf(s.kind),s.sp,s.src||0,s.t||0,s.fixed?1:0,s.tot|0])}
  ch(S.slice(0,140),3500).forEach((c,i)=>MP.tr.send('ss',{q,i,s:c}));
  const F=[];for(const f of fx){if(mpSentFx.has(f))continue;mpSentFx.add(f);const i=FK.indexOf(f.t);if(i<0)continue;F.push(f.t==='blood'?[i,f.x|0,f.y|0,+f.r.toFixed(1),+f.a.toFixed(2)]:f.t==='beam'||f.t==='zap'?[i,f.x|0,f.y|0,f.x2|0,f.y2|0]:[i,f.x|0,f.y|0,f.t==='boom'?+f.s.toFixed(2):f.t==='wreck'?+f.a.toFixed(2):f.t==='crater'?f.r|0:+(f.s||0),f.t==='wreck'?f.r:0])}
- const O=[];if((mpOreT-=.15)<=0){mpOreT=1.5;for(let i=0;i<N&&O.length<400;i++)if(ore[i]!==mpOre[i]){O.push(i,ore[i]);mpOre[i]=ore[i]}}
+ const O=[];if((mpOreT-=.15)<=0){mpOreT=1.5;for(let i=0;i<N&&O.length<400;i++)if(ore[i]!==mpOre[i]){O.push(i,ore[i]+OT[i]*65536);mpOre[i]=ore[i]}}
  const Pm=P.map(p=>({cr:p.cr|0,pm:p.pm,pu:p.pu,qb:p.qb?[p.qb.k,+p.qb.prog.toFixed(3)]:0,rd:p.ready||0,q:SRC.map(s=>p[s].map(x=>[x.k,+x.prog.toFixed(2)]))}));
- MP.tr.send('sx',{q,p:Pm,f:F.slice(0,45),o:O,t:+time.toFixed(1),oil:OIL.map(s=>s.d)})}
+ MP.tr.send('sx',{q,p:Pm,f:F.slice(0,45),o:O,t:+time.toFixed(1),oil:OIL.map(s=>s.d),kon:KON.filter(k=>!k.gone).map(k=>[k.x,k.y,+(k.pl||0).toFixed(1)])})}
 function hostCmd(d){const T_=1,P1=P[T_];
  switch(d.c){
  case 'o':{const list=(d.ids||[]).map(i=>byId.get(i)).filter(e=>e&&e.team===T_&&!e.dead);if(!list.length)break;const tg=d.t?byId.get(d.t)||null:null;order(list,+d.x,+d.y,!!d.a,T_,tg);break}
@@ -1879,6 +1918,7 @@ function hostCmd(d){const T_=1,P1=P[T_];
   const deps=ents.filter(x=>x.team===T_&&x.type==='dep'&&!x.dead);if(!deps.length)break;let i=0;
   for(const u of (d.ids||[d.id]).map(i=>byId.get(i)).filter(u=>u&&u.kind==='u'&&u.team===T_&&U[u.type].armor!=='light'&&!u.dead)){let dp=deps[0];for(const q of deps)if(dist(u.x,u.y,q.x,q.y)<dist(u.x,u.y,dp.x,dp.y))dp=q;const sp=[[0,1.6],[1.6,0],[-1.6,0],[0,-1.6]][i++%4];u.order='move';u.tgt=null;moveTo(u,dp.x+sp[0]*T,dp.y+sp[1]*T)}break}
  case 'lift':{const b=byId.get(d.id);if(b&&b.team===T_)airlift(b,d.k,d.to);break}
+ case 'para':{const b=byId.get(d.id);if(b&&b.team===T_)paraDrop(b,+d.x,+d.y,1);break}
  case 'stop':for(const i of d.ids||[]){const u=byId.get(i);if(u&&u.team===T_&&u.kind==='u'){u.path=null;u.tgt=null;u.order='idle';u.home=[u.x,u.y]}}break}}
 
 /* ---- guest: apply host state, show it from its own side ---- */
@@ -1901,7 +1941,7 @@ function gApplyX(d){MP.rx=performance.now();const oldRd=P[0]&&P[0].ready;
  if(placing&&!isWL(placing)&&P[0].ready!==placing)placing=null;
  for(const[i,x,y,a,b]of d.f||[]){const t=FK[i];if(t==='boom')boom(x,y,a);else if(t==='blood'){fx.push({t,x,y,r:a,a:b,life:14,max:14});snd('die',x,y)}else if(t==='beam'||t==='zap'){fx.push({t,x,y,x2:a,y2:b,life:.25,max:.25});snd(t==='beam'?'laser':'tesla',x,y)}else if(t==='chute')fx.push({t,x,y,life:3.5,max:3.5});else if(t==='crater')fx.push({t,x,y,r:a,life:20,max:20});else if(t==='wreck')fx.push({t,x,y,a,r:b,life:32,max:32});
   else if(t==='heal')fx.push({t,x,y,life:.6,max:.6});else{fx.push({t,x,y,s:a||1,life:t==='flash'?.08:.12,max:t==='flash'?.08:.12});if(t==='flash')snd(a>1.2?'cannon':'bullet',x,y)}}
- if(d.oil)d.oil.forEach((m,i)=>{if(!OIL[i])return;let v=0;for(let t=0;t<4;t++)if(m&(1<<t))v|=1<<sw(t);OIL[i].d=v});const o=d.o||[];for(let i=0;i+1<o.length;i+=2)ore[o[i]]=o[i+1];if(typeof d.t==='number')time=d.t}
+ if(d.oil)d.oil.forEach((m,i)=>{if(!OIL[i])return;let v=0;for(let t=0;t<4;t++)if(m&(1<<t))v|=1<<sw(t);OIL[i].d=v});const o=d.o||[];for(let i=0;i+1<o.length;i+=2){ore[o[i]]=o[i+1]%65536;OT[o[i]]=Math.floor(o[i+1]/65536)}if(d.kon){if(KON.length&&!d.kon.length)toast('Kon portlatildi! Oltin va brilliantlar sochildi');else if(!KON.length&&d.kon.length)toast("Xaritada qimmatbaho kon paydo bo'ldi!");KON=d.kon.map(a=>({x:a[0],y:a[1],pl:a[2]}))}if(typeof d.t==='number')time=d.t}
 function mpGuestTick(dt){time+=dt;const k=Math.min(1,dt*10),nw=performance.now();
  for(const e of ents){if(e.dead)continue;if(e.kind==='u'&&e._nx!==undefined){const ag=Math.min(.35,(nw-(e._t||nw))/1000),px=e._nx+(e._vx||0)*ag,py=e._ny+(e._vy||0)*ag;if(Math.hypot(px-e.x,py-e.y)>T*3){e.x=px;e.y=py}else{e.x+=(px-e.x)*k;e.y+=(py-e.y)*k}}}
  for(const s of shots){const dx=s.tx-s.x,dy=s.ty-s.y,L=Math.hypot(dx,dy),m=s.sp*dt;if(L<=m+2){s.done=1;mpDone.add(s.id)}else{s.x+=dx/L*m;s.y+=dy/L*m}}shots=shots.filter(s=>!s.done);
@@ -1994,7 +2034,7 @@ function enc(v,dep){if(v==null)return v;const ty=typeof v;if(ty==='function')ret
 function dec(v){if(v==null||typeof v!=='object')return v;if(Array.isArray(v))return v.map(dec);if(v.__e!==undefined)return byId.get(v.__e)||null;const o={};for(const k in v)o[k]=dec(v[k]);return o}
 function saveGame(){if(!started||over||MP.on||TUT||!ents||!ents.length)return;try{
  const S={v:1,at:Date.now(),seed:MAPSEED,diff,nOpp,oa:oppAllied,ma:myAlly,nat:nat.slice(0,NT),NT,HUM:HUM.slice(),SIDE:SIDE.slice(),time,nid,
-  P:enc(P,1),AI:enc(AI,1),drops:enc(DROPS,1),e:ents.filter(e=>!e.dead).map(e=>enc(e,0)),ore:b64(new Uint8Array(ore.buffer,ore.byteOffset,ore.byteLength)),exp:b64(exp),oil:OIL.map(s=>s.d)};
+  P:enc(P,1),AI:enc(AI,1),drops:enc(DROPS,1),e:ents.filter(e=>!e.dead).map(e=>enc(e,0)),ore:b64(new Uint8Array(ore.buffer,ore.byteOffset,ore.byteLength)),exp:b64(exp),oil:OIL.map(s=>s.d),ot:b64(OT),kon:KON,konT,konN,ORE0};
  localStorage.setItem(SAVEK,JSON.stringify(S))}catch(err){console.warn('save',err)}}
 function loadSave(){try{const S=JSON.parse(localStorage.getItem(SAVEK)||'null');return S&&S.v===1&&S.e&&S.e.some(e=>e.team===0)?S:null}catch(e){return null}}
 function saveInfo(){const S=loadSave();if(!S)return'';return`${NAT[S.nat[0]]?NAT[S.nat[0]].n:''} · ${Math.floor(S.time/60)} daq jang`}
@@ -2004,7 +2044,7 @@ function resumeGame(){const S=loadSave();if(!S)return;mpLeave();diff=S.diff;nOpp
  for(const e of ents)for(const k in e)if(e[k]&&typeof e[k]==='object')e[k]=dec(e[k]);
  for(const e of ents)if(e.kind==='b'&&B[e.type]&&!B[e.type].mine)for(let y=e.ty;y<e.ty+e.h;y++)for(let x=e.tx;x<e.tx+e.w;x++)if(inb(x,y))occ[y*MW+x]=e.id;
  P=dec(S.P);AI=dec(S.AI);ai=AI[1];DROPS=dec(S.drops)||[];nid=S.nid;time=S.time;
- ore.set(new Uint16Array(unb64(S.ore).buffer));if(S.oil)S.oil.forEach((d,i)=>{if(OIL[i])OIL[i].d=d});exp.set(unb64(S.exp));
+ ore.set(new Uint16Array(unb64(S.ore).buffer));if(S.oil)S.oil.forEach((d,i)=>{if(OIL[i])OIL[i].d=d});exp.set(unb64(S.exp));if(S.ot)OT.set(unb64(S.ot));if(S.kon){KON=S.kon;konT=S.konT||0;konN=S.konN||0;ORE0=S.ORE0||0}
  for(let t=0;t<NT;t++)calcPower(t);fog();fow3();prodSig='x';
  const hq=ents.find(e=>e.team===0&&e.type==='hq')||ents.find(e=>e.team===0);if(hq)center(hq.x,hq.y);toast('Saqlangan jang davom etmoqda');saveT=15}
 setInterval(()=>{if((saveT-=1)<=0){saveT=15;saveGame()}},1000);
@@ -2068,12 +2108,119 @@ function oxvUpd(u,dt){const t=u.team,tx=u.x/T,ty=u.y/T;
    else g=[8+Math.random()*(MW-16),8+Math.random()*(MH-16)];u.order='oil';moveTo(u,Math.max(1,Math.min(MW-2,g[0]))*T,Math.max(1,Math.min(MH-2,g[1]))*T)}}
  return false}
 function occFree(s){for(let y=s.y;y<s.y+2;y++)for(let x=s.x;x<s.x+2;x++){const o=occ[y*MW+x];if(o&&byId.get(o)&&!byId.get(o).dead)return false}return true}
-function ecoTick(dt){if((ecoT+=dt)>=1){ecoT-=1;for(const e of ents)if(e.type==='oil'&&!e.dead&&e.rise>=1){P[e.team].cr+=Math.round(OILINC*(isAI(e.team)?(MP.on?1:DIFF[diff].inc):1))}}
+function ecoTick(dt){if((ecoT+=dt)>=1){ecoT-=1;for(const e of ents)if(e.type==='oil'&&!e.dead&&e.rise>=1){earn(e.team,Math.round(OILINC*(isAI(e.team)?(MP.on?1:DIFF[diff].inc):1)))}}
  if((ecoAI+=dt)>=6){ecoAI=0;for(let t=1;t<NT;t++){if(HUM[t]||!P[t]||P[t].dead)continue;const free=OIL.some(s=>!oilStation(s));const mine=ents.filter(e=>e.team===t&&!e.dead&&e.type==='oil').length;
   const pros=ents.filter(e=>e.team===t&&!e.dead&&e.type==='oxv').length+P[t].fac.filter(x=>x.k==='oxv').length;
   if(free&&mine<3&&pros<1&&has(t,'fac')&&P[t].cr>=cost(t,'oxv')+600&&time>140)queueU(t,'oxv',1);
   const sp=ents.filter(e=>e.team===t&&!e.dead&&e.type==='spd').length+P[t].fac.filter(x=>x.k==='spd').length;
   if(sp<1&&has(t,'fac')&&P[t].cr>=1800&&time>300&&Math.random()<.25)queueU(t,'spd',1)}}}
+
+/* ---- walls: units go for the real target behind walls; they only break walls when the way in is closed ---- */
+let REG=new Int32Array(N),regSig=-1,regT=0;
+function regUpd(){let s=0;for(const e of ents)if(e.kind==='b'&&!e.dead)s=(s*31+e.id*7+e.tx*3+e.ty)%1000000007;if(s===regSig)return;regSig=s;
+ REG.fill(0);let lab=0;const q=new Int32Array(N);
+ for(let i=0;i<N;i++){if(REG[i]||!pass(i%MW,(i/MW)|0))continue;lab++;let h=0,t=0;q[t++]=i;REG[i]=lab;
+  while(h<t){const c=q[h++],x=c%MW,y=(c/MW)|0;for(let k=0;k<4;k++){const nx=x+(k===0?1:k===1?-1:0),ny=y+(k===2?1:k===3?-1:0);if(!inb(nx,ny))continue;const n=ny*MW+nx;if(REG[n]||!pass(nx,ny))continue;REG[n]=lab;q[t++]=n}}}}
+function regAt(x,y,r){const tx=tOf(x),ty=tOf(y);for(let d=0;d<=(r||1);d++)for(let yy=ty-d;yy<=ty+d;yy++)for(let xx=tx-d;xx<=tx+d;xx++){if(Math.max(Math.abs(xx-tx),Math.abs(yy-ty))!==d||!inb(xx,yy))continue;const g=REG[yy*MW+xx];if(g)return g}return 0}
+// labels of passable tiles touching a target (or around a point)
+function canReach(u,e){const L=regAt(u.x,u.y,2);if(!L)return true;
+ if(e.kind==='b'){for(let y=e.ty-1;y<=e.ty+e.h;y++)for(let x=e.tx-1;x<=e.tx+e.w;x++)if(inb(x,y)&&REG[y*MW+x]===L)return true;return false}
+ const tx=tOf(e.x),ty=tOf(e.y);for(let y=ty-1;y<=ty+1;y++)for(let x=tx-1;x<=tx+1;x++)if(inb(x,y)&&REG[y*MW+x]===L)return true;return false}
+function reachPt(u,x,y){const L=regAt(u.x,u.y,2);if(!L)return true;const tx=tOf(x),ty=tOf(y);let any=0;
+ for(let r=0;r<=4;r++){for(let yy=ty-r;yy<=ty+r;yy++)for(let xx=tx-r;xx<=tx+r;xx++){if(Math.max(Math.abs(xx-tx),Math.abs(yy-ty))!==r||!inb(xx,yy))continue;const g=REG[yy*MW+xx];if(!g)continue;if(g===L)return true;any=1}if(any&&r>=2)return false}return !any}
+const wallFree=d=>!!(d.fly||(d.wpn&&d.wpn.kind==='art'));
+// may this unit pick a wall as an automatic target?
+function wallOK(u){const d=U[u.type];if(!d||wallFree(d))return false;const g=u.goal&&byId.get(u.goal);if(g&&!g.dead)return !canReach(u,g);
+ if(u.dest&&(u.order==='amove'||u.order==='attack'))return !reachPt(u,u.dest[0],u.dest[1]);return false}
+function nearWall(u,R){let best=null,bd=R*T;for(const e of ents){if(e.dead||e.type!=='wall'||!foe(e.team,u.team))continue;const dd=edgeDist(u,e);if(dd<bd){bd=dd;best=e}}return best}
+// called a few times per second for ground units that have a target
+function wallLogic(u,t,d){if(d.fly||u.order==='attack'&&t.type==='wall'&&!u.goal)return t;
+ if(t.type==='wall'){const g=u.goal&&byId.get(u.goal);
+  if(g&&!g.dead&&canReach(u,g)){u.tgt=g.id;u.goal=0;u.path=null;return g}
+  if(!g||g.dead){u.goal=0;if(!wallOK(u)){const e=findEnemy(u,Math.max(d.sight,d.wpn.range)*T,d.wpn);u.tgt=e?e.id:null;u.path=null;if(!e&&u.dest){moveTo(u,u.dest[0],u.dest[1])}return e}}
+  return t}
+ if(wallFree(d))return t;
+ const r=d.wpn.range*T;if(edgeDist(u,t)<=r||canReach(u,t))return t;
+ // target is closed in: if we are stuck at the wall line, open a way in
+ if(!u.path||u.path.length<=2){const w=nearWall(u,Math.max(3,d.wpn.range+1));if(w){u.goal=t.id;u.tgt=w.id;u.path=null;return w}}
+ return t}
+function wallTick(dt){if((regT-=dt)<=0){regT=.5;regUpd()}}
+
+/* ---- resource war: storage cap, thieves, sappers and the treasure deposit ---- */
+const STEAL=new Set(['ref','omb','hq']);let KON=[],konT=0,ORE0=0,capT=-99,konN=0;
+function capOf(t){let c=4000;for(const e of ents)if(e.team===t&&!e.dead&&e.kind==='b'&&e.rise>=1){if(e.type==='ref')c+=2000;else if(e.type==='omb')c+=5000}return c}
+// income goes through here: what does not fit into storage is lost
+function earn(t,n){const p=P[t];const room=Math.max(0,capOf(t)-p.cr),a=Math.max(0,Math.min(n,room));p.cr+=a;
+ if(a<n&&t===0&&time-capT>12){capT=time;toast("Omborlar to'la! Ortiqcha kredit yo'qolyapti: Ombor quring");say("Omborlar to'la",1)}return a}
+function thiefUpd(u,dt){const t=u.tgt&&byId.get(u.tgt);
+ if(u.order==='steal'&&t&&!t.dead&&foe(t.team,u.team)){if(edgeDist(u,t)<.55*T){const v=P[t.team],take=Math.min(Math.round(v.cr*.5),4000);v.cr-=take;const got=earn(u.team,take);
+   fx.push({t:'heal',x:t.x,y:t.y-12,life:.8,max:.8});if(t.team===0){toast("Dushman o'g'risi "+take+" kredit o'g'irladi!");say("Kredit o'g'irlandi",1)}else if(u.team===0){toast("O'g'irlandi: +"+got+' kr'+(got<take?" (omborga sig'madi)":''));snd('ready')}
+   u.dead=true;u.hp=0;sel=sel.filter(s=>s!==u);return}
+  if((u.repath-=dt)<=0||!u.path||!u.path.length){moveTo(u,t.x,t.y);u.repath=1}step(u,dt);return}
+ if(u.order==='steal'){u.order='idle';u.tgt=null}
+ step(u,dt);if(u.order==='move'&&(!u.path||!u.path.length))u.order='idle'}
+function konActive(){return KON.find(k=>!k.gone)}
+function sapUpd(u,dt){const k=konActive();
+ if(u.order==='move'&&u.path&&u.path.length){u.pl=0;step(u,dt);return}
+ if(u.order==='move')u.order='idle';
+ if(k){const d=dist(u.x,u.y,(k.x+.5)*T,(k.y+.5)*T);
+  if(d<1.6*T){u.path=null;u.pl=(u.pl||0)+dt;k.pl=Math.max(k.pl||0,u.pl);u.ang+=(Math.atan2((k.y+.5)*T-u.y,(k.x+.5)*T-u.x)-u.ang)*Math.min(1,dt*4);
+   if(u.pl>=5){konBlow(k,u);return}}
+  else{u.pl=0;if((u.repath-=dt)<=0||!u.path||!u.path.length){moveTo(u,(k.x+.5)*T,(k.y+.5)*T);u.repath=1.2}}}
+ step(u,dt)}
+function konBlow(k,u){k.gone=1;k.pl=0;konT=time+110;const cx=k.x,cy=k.y;let n=0;
+ for(let y=cy-6;y<=cy+6;y++)for(let x=cx-6;x<=cx+6;x++){if(!inb(x,y)||ground[y*MW+x]!==0||occ[y*MW+x])continue;const r=Math.hypot(x-cx,y-cy);if(r>6||Math.random()>.85-r*.07)continue;const i=y*MW+x;
+  ore[i]=Math.max(ore[i],Math.round(160+Math.random()*220));OT[i]=Math.random()<.38?2:1;n++}
+ splashAt((cx+.5)*T,(cy+.5)*T,-1,120,'bomb',2.2,u);boom((cx+.5)*T,(cy+.5)*T,2.2);for(let i=0;i<6;i++)fx.push({t:'smoke3',x:(cx+.5)*T+(Math.random()-.5)*60,y:(cy+.5)*T+(Math.random()-.5)*60,h:.3,life:3,max:3,r:.6});
+ if(u){u.dead=true;u.hp=0;sel=sel.filter(s=>s!==u)}
+ toast(u&&u.team===0?"Kon portlatildi! Oltin va brilliantlar sochildi: kombaynlarni yuboring":"Kon portlatildi! Oltin va brilliantlar sochildi: tezroq yeting");say('Kon portlatildi',1);KON=KON.filter(q=>q===k||!q.gone)}
+function konSpot(){const hqs=ents.filter(e=>e.type==='hq'&&!e.dead);const last=KON[KON.length-1];
+ for(let tr=0;tr<400;tr++){const x=6+Math.floor(Math.random()*(MW-12)),y=6+Math.floor(Math.random()*(MH-12));let ok=1;
+  for(let yy=y-1;yy<=y+1&&ok;yy++)for(let xx=x-1;xx<=x+1&&ok;xx++)if(!pass(xx,yy)||ore[yy*MW+xx])ok=0;if(!ok)continue;
+  if(hqs.some(h=>Math.hypot(h.tx-x,h.ty-y)<22))continue;if(last&&Math.hypot(last.x-x,last.y-y)<25)continue;return[x,y]}return null}
+function konTick(dt){if(MP.g)return;if(!ORE0){let s=0;for(let i=0;i<N;i++)s+=ore[i];ORE0=s||1}
+ if(konActive()||time<konT)return;
+ if(!konN){if(time<240)return;let s=0;for(let i=0;i<N;i++)s+=ore[i];if(s>ORE0*.6&&time<480)return}
+ const sp=konSpot();if(!sp){konT=time+20;return}KON.push({x:sp[0],y:sp[1],pl:0,id:++konN});
+ toast('Xaritada qimmatbaho kon paydo bo\'ldi! Portlovchilarni yuboring');say('Yangi kon paydo bo\'ldi',1);snd('ready')}
+// computer players: sappers to the deposit, thieves at rich enemies, storage when full
+function resAI(T1){const p=P[T1],ai=AI[T1];if(!ai)return;paraAI(T1);const k=konActive();
+ if(k&&has(T1,'bar')&&count(T1,'sap')<2&&!p.bar.some(q=>q.k==='sap')&&p.cr>=cost(T1,'sap')+200)queueU(T1,'sap',1);
+ if(k&&time>(ai.konG||0)){ai.konG=time+25;const army=ents.filter(e=>e.team===T1&&!e.dead&&e.kind==='u'&&U[e.type].wpn&&!U[e.type].fly&&!U[e.type].spider&&e.order==='idle');const n=Math.min(4,army.length>>1);
+  for(let i=0;i<n;i++){const u=army[i];u.order='amove';u.tgt=null;u.home=null;moveTo(u,(k.x+.5+(Math.random()-.5)*4)*T,(k.y+.5+(Math.random()-.5)*4)*T)}}
+ if(avail(T1,'omb')&&!p.qb&&!p.ready&&p.cr>capOf(T1)*.8&&count(T1,'omb')<5)queueB(T1,'omb',1);
+ if(time>420&&has(T1,'bar')&&avail(T1,'thf')&&time>(ai.thfT||0)){ai.thfT=time+90+Math.random()*90;if(p.cr>=cost(T1,'thf')+400&&count(T1,'thf')<2)queueU(T1,'thf',1)}
+ for(const u of ents)if(u.team===T1&&!u.dead&&u.type==='thf'&&u.order!=='steal'){let best=null,bv=0;for(const e of ents){if(e.dead||!foe(e.team,T1)||!STEAL.has(e.type))continue;const v=P[e.team].cr/(1+dist(u.x,u.y,e.x,e.y)/(T*30));if(v>bv){bv=v;best=e}}if(best&&P[best.team].cr>600){u.order='steal';u.tgt=best.id;u.path=null}}}
+function resTick(dt){konTick(dt)}
+// 3D: the deposit is a rocky outcrop with gold and diamond crystals
+let KONG=null;
+function konMesh(){const b=MB();const R=[[0,0,.55],[.5,.2,.4],[-.45,.3,.42],[.2,-.5,.38],[-.3,-.45,.33]];
+ for(const[x,z,r]of R)b.put('k',new THREE.DodecahedronGeometry(r,0),0x7b7468,x,r*.45,z,{sy:.75,ry:x*3});
+ for(let i=0;i<9;i++){const a=i*2.3,r=.25+(i%3)*.18;b.cone(i%3?'gold':'dia',.07+(i%2)*.03,.32+(i%4)*.08,Math.cos(a)*r,.42+(i%3)*.08,Math.sin(a)*r,0xffffff,{seg:5,rz:Math.cos(a)*.5,rx:Math.sin(a)*.5})}
+ b.box('l',.06,.04,.06,0,.75,0,0xff3020);return mesh(b.P,0)}
+function konDraw(){if(!KONG){KONG=new THREE.Group();SC.add(KONG)}const want=KON.filter(k=>!k.gone);
+ while(KONG.children.length>want.length)KONG.remove(KONG.children[KONG.children.length-1]);
+ while(KONG.children.length<want.length)KONG.add(konMesh());
+ want.forEach((k,i)=>{const g=KONG.children[i];g.position.set(k.x+.5,0,k.y+.5);g.scale.setScalar(1.05+Math.sin(time*3)*.02);const l=g.children.find(c=>c.userData.key==='l');if(l)l.visible=(k.pl||0)>0&&Math.sin(time*(6+(k.pl||0)*3))>0})}
+function konMini(){const s=mm.width/MW;for(const k of KON){if(k.gone)continue;const x=(k.x+.5)*s,y=(k.y+.5)*s,r=3+Math.sin(time*5)*1.2;mx.fillStyle='#ffd34a';mx.beginPath();mx.moveTo(x,y-r-1);mx.lineTo(x+r,y);mx.lineTo(x,y+r+1);mx.lineTo(x-r,y);mx.closePath();mx.fill();mx.strokeStyle='rgba(255,211,74,.6)';mx.beginPath();mx.arc(x,y,r+4+Math.sin(time*5)*2,0,7);mx.stroke()}}
+// paratroop assault from the big airfield: the cargo plane drops a squad anywhere on the map
+const PARA_COST=1500,PARA_SQ=['inf','inf','inf','inf','atg','atg'];let paraMode=0;
+function paraDrop(b,wx,wy,quiet){const t=b&&b.team;if(!b||b.dead||b.type!=='afd'||b.rise<1)return false;const p=P[t];
+ if(time<(b.lift||0)){if(!quiet&&t===0)toast('Samolyot hali qaytmadi: '+Math.ceil(b.lift-time)+' s');return false}
+ if(p.cr<PARA_COST){if(!quiet&&t===0)toast('Kredit yetarli emas');return false}
+ wx=Math.max(T*2,Math.min(MW*T-T*2,wx));wy=Math.max(T*2,Math.min(MH*T-T*2,wy));p.cr-=PARA_COST;b.lift=time+60;
+ const u=addU(t,'cgo',b.tx+2,b.ty+1);u.cargo={k:'para',to:t};u.order='lift';u.home=[b.x,b.y];u.dest2=[wx,wy];moveTo(u,wx,wy);
+ if(t===0){toast('Desant samolyoti uchdi');snd('ready')}return true}
+function paraLand(d){let n=0;for(const k of PARA_SQ){const s=freeNear(tOf(d.x),tOf(d.y),5);if(!s)continue;const u=addU(d.to,k,s[0],s[1]);u.order='amove';u.dest=[d.x,d.y];u.home=null;u.path=[];n++}
+ fx.push({t:'smoke',x:d.x,y:d.y,life:1.2,max:1.2,r:8});snd('place',d.x,d.y);if(d.to===0)toast('Desant tushdi: '+n+' askar jangga kirdi');else if(foe(d.to,0)&&vis[tOf(d.y)*MW+tOf(d.x)])toast('Dushman desant tushirdi!')}
+function paraPanel(b){const cd=Math.max(0,Math.ceil((b.lift||0)-time));return`<div class="lift"><div>Hujum desanti: 4 askar va 2 PTUR, raqib hududiga ham${cd?` · qaytishiga ${cd} s`:''}</div><div class="row"><button class="btn" data-para="1"${cd||P[0].cr<PARA_COST?' disabled':''}>Desant tashlash<small>${PARA_COST} kr</small></button></div></div>`}
+function liftPanel(b){return paraPanel(b)+liftPanel0(b)}
+function doPara(x,y){const b=byId.get(paraMode);paraMode=0;if(!b||b.dead)return;mark(x,y,'#ff5a4f');if(MP.g){mpCmd({c:'para',id:b.id,x:x|0,y:y|0});return}paraDrop(b,x,y)}
+$('sel').addEventListener('pointerdown',ev=>{const t=ev.target.closest('[data-para]');if(t&&!t.disabled){ev.preventDefault();ev.stopPropagation();const b=sel[0];if(b&&b.type==='afd'){paraMode=b.id;toast("Desant tushadigan joyni xaritada bosing")}}});
+function paraAI(T1){const ai=AI[T1],p=P[T1];if(time<360||time<(ai.paraT||0))return;ai.paraT=time+110+Math.random()*70;
+ const af=ents.find(e=>e.team===T1&&!e.dead&&e.type==='afd'&&e.rise>=1);if(!af||p.cr<PARA_COST+1200)return;
+ const tg=ents.filter(e=>foe(e.team,T1)&&!e.dead&&['ref','pow','omb','oil','hv'].includes(e.type));if(!tg.length)return;const g=tg[Math.random()*tg.length|0];
+ paraDrop(af,g.x+(Math.random()-.5)*4*T,g.y+(Math.random()-.5)*4*T,1)}
 
 teamMats();
 P=[{pm:0,pu:0},{pm:0,pu:0}];mkCrystals();for(const k in B)if(k!=='hq')mkIcon(k);for(const k in U)mkIcon(k);mkBtns();fx=[];showStart(false);requestAnimationFrame(loop);
