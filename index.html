@@ -23,6 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-
 #view{position:relative;overflow:hidden;background:#000;touch-action:none}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mpsel{padding:8px;border-radius:8px;border:1px solid var(--edge);background:#0e1317;color:var(--ink);font:500 13px Inter,sans-serif}.mpbox{margin-top:16px;padding:12px 14px;border:1px solid var(--edge);border-radius:10px;background:#141a20}.mprow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}#mpCode{width:96px;padding:9px;border-radius:8px;border:1px solid var(--edge);background:#0e1317;color:var(--ink);font:600 16px "Chakra Petch",sans-serif;text-transform:uppercase}.mpcode{font:700 22px "Chakra Petch",sans-serif;color:var(--you);letter-spacing:3px}
+#mpWait{position:fixed;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:60;padding:9px 16px;border-radius:12px;background:rgba(14,20,26,.88);border:1px solid rgba(255,190,90,.45);color:#ffd9a0;font:600 13px/1.3 inherit;box-shadow:0 6px 24px rgba(0,0,0,.4);backdrop-filter:blur(6px);pointer-events:none;white-space:nowrap}#mpWait b{color:#fff;margin-left:6px}#ov .go.gores{margin:4px 0 14px;width:100%;display:flex!important;flex-direction:column;align-items:center;gap:4px}#ov .go.gores small{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:none;opacity:.75}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
 #side{background:#0b0f13;padding:6px;overflow:hidden;display:flex}
 .frame{flex:1;display:flex;flex-direction:column;gap:7px;padding:9px;border-radius:14px;overflow-y:auto;
@@ -264,7 +265,7 @@ const canHit=(w,e)=>!!w&&(isAir(e)?!!w.air:!!w.gnd)&&MULT[w.kind][e.kind==='b'?'
 /* ---------- map ---------- */
 function blob(cx0,cy0,r,fn){for(let y=Math.floor(cy0-r-2);y<=cy0+r+2;y++)for(let x=Math.floor(cx0-r-2);x<=cx0+r+2;x++){if(!inb(x,y))continue;const d=Math.hypot(x-cx0,y-cy0)+rnd()*1.6;if(d<r)fn(y*MW+x,d)}}
 function genMap(){
- seed=MP.on?MP.seed:Math.floor(Math.random()*1e6)+1;
+ seed=RESTORE?RESTORE.seed:MP.on?MP.seed:Math.floor(Math.random()*1e6)+1;MAPSEED=seed;
  ground=new Uint8Array(N);ore=new Uint16Array(N);occ=new Int32Array(N);
  const K=MW/64,b0=[7,MH-9],b1=[MW-8,8],b2=[MW-8,MH-9],b3=[7,8],bases=[b0,b1,b2,b3],far=(x,y,R)=>bases.every(b=>Math.hypot(x-b[0],y-b[1])>(R||12));
  for(let i=0;i<16*K*K;i++){const x=Math.floor(rnd()*MW),y=Math.floor(rnd()*MH);if(far(x,y))blob(x,y,1.5+rnd()*3,k=>ground[k]=1)}
@@ -838,12 +839,12 @@ let edgeOn=false;$('bEdge').onclick=()=>{edgeOn=!edgeOn;$('bEdge').textContent='
 addEventListener('resize',resize);setTimeout(()=>{const QN=['Past','O\'rta','Yuqori'],bq=$('bQ'),lb=()=>bq.textContent='Grafika: '+QN[QUAL];lb();bq.onclick=()=>{try{localStorage.setItem('lz_qm','1')}catch(e){}setQual((QUAL+1)%3);lb();toast('Grafika sifati: '+QN[QUAL])};const bd=$('bDay'),ld=()=>bd.textContent=DAYCYC?'Kun va tun: aylanadi':'Kun va tun: doim kun';ld();bd.onclick=()=>{DAYCYC=!DAYCYC;try{localStorage.setItem('lz_day',DAYCYC?'1':'0')}catch(e){}ld()}},0);$('bSnd').onclick=()=>{SND.on=!SND.on;$('bSnd').textContent='Ovoz: '+(SND.on?'yoq':'o\'ch');sndInit();if(SND.ctx&&SND.ctx.state==='suspended')SND.ctx.resume()};
 $('tRep').onclick=()=>{if(started)setTool(tool==='rep'?null:'rep')};$('tSell').onclick=()=>{if(started)setTool(tool==='sell'?null:'sell')};
 $('bArmy').onclick=()=>{if(!started)return;sel=ents.filter(e=>e.kind==='u'&&e.team===0&&e.type!=='hv');toast(sel.length+' birlik tanlandi')};
-$('bPause').onclick=()=>togglePause();document.addEventListener('click',ev=>{if(ev.target&&ev.target.id==='exitG'){try{if(MP.tr)MP.tr.close()}catch(_){}location.reload()}});$('bHelp').onclick=()=>{if(started){if(!MP.on)paused=true;showStart(true)}};
+$('bPause').onclick=()=>togglePause();document.addEventListener('click',ev=>{if(ev.target&&ev.target.id==='exitG')exitGame()});$('bHelp').onclick=()=>{if(started){if(!MP.on)paused=true;showStart(true)}};
 function togglePause(){if(over||!started||MP.on)return;paused=!paused;$('bPause').classList.toggle('on',paused)}
 
 /* ---------- game flow ---------- */
 let DROPS=[];
-function newGame(){DROPS=[];if(!MP.on){if(myAlly&&nOpp>2)nOpp=2;NT=1+nOpp+(myAlly?1:0);HUM=[true,false,false,false];SIDE=[0,1,oppAllied?1:2,oppAllied?1:3];if(myAlly)SIDE[NT-1]=0;nat=pickNats(natPick,NT);for(let i=1;i<=nOpp;i++)if(oppNat[i-1])nat[i]=oppNat[i-1]}else nat=MP.g?[0,1,2,3].slice(0,NT).map(t=>MP.nats[sw(t)]):MP.nats.slice();for(let t=0;t<NT;t++){const c=NAT[nat[t]].camo;TEAM[t].l=c[0];TEAM[t].b=c[1];TEAM[t].d=c[2]}teamMats();clearTpl();for(const k in B)if(k!=='hq')mkIcon(k);for(const k in U)mkIcon(k);mkBtns();nid=1;ents=[];byId=new Map();fx=[];shots=[];sel=[];groups={};time=0;paused=false;over=false;placing=null;amode=false;toastT=0;uiT=0;fogT=0;prodSig='x';
+function newGame(){DROPS=[];if(!MP.on){if(myAlly&&nOpp>2)nOpp=2;NT=1+nOpp+(myAlly?1:0);HUM=[true,false,false,false];SIDE=[0,1,oppAllied?1:2,oppAllied?1:3];if(myAlly)SIDE[NT-1]=0;nat=pickNats(natPick,NT);for(let i=1;i<=nOpp;i++)if(oppNat[i-1])nat[i]=oppNat[i-1];if(RESTORE){nat=RESTORE.nat.slice();NT=RESTORE.NT;HUM=RESTORE.HUM.slice();SIDE=RESTORE.SIDE.slice()}else try{localStorage.removeItem('lz_save')}catch(e){}}else nat=MP.g?[0,1,2,3].slice(0,NT).map(t=>MP.nats[sw(t)]):MP.nats.slice();for(let t=0;t<NT;t++){const c=NAT[nat[t]].camo;TEAM[t].l=c[0];TEAM[t].b=c[1];TEAM[t].d=c[2]}teamMats();clearTpl();for(const k in B)if(k!=='hq')mkIcon(k);for(const k in U)mkIcon(k);mkBtns();nid=1;ents=[];byId=new Map();fx=[];shots=[];sel=[];groups={};time=0;paused=false;over=false;placing=null;amode=false;toastT=0;uiT=0;fogT=0;prodSig='x';
  P=Array.from({length:NT},()=>({cr:3000,pm:0,pu:0,qb:null,ready:null,bar:[],fac:[],avb:[]}));
  AI=Array.from({length:NT},(_,t)=>({next:t?DIFF[diff].first+(t-1)*30:120,wave:0,threat:null,t:0}));ai=AI[1];genMap();vis=new Uint8Array(N);exp=new Uint8Array(N);build3dMap();
  for(let t=0;t<NT;t++){const[bx,by]=BASES()[t],sx=Math.sign(MW/2-bx),sy=Math.sign(MH/2-by);addB(t,'hq',bx,by,1);for(const[a,c]of[[4,-1],[4,0],[5,0]])addU(t,'inf',bx+1+sx*a,by+1+sy*(3+c))}
@@ -851,7 +852,7 @@ function newGame(){DROPS=[];if(!MP.on){if(myAlly&&nOpp>2)nOpp=2;NT=1+nOpp+(myAll
 function checkEnd(){const alive=t=>ents.some(e=>e.team===t&&!e.dead&&!(e.kind==='b'&&B[e.type].mine));const sides=new Set();for(let t=0;t<NT;t++)if(alive(t))sides.add(SIDE[t]);
  if(!alive(0)&&!P[0].dead){P[0].dead=1;if(sides.has(SIDE[0])&&sides.size>1)toast("Bazangiz yo'q qilindi: ittifoqchingiz jangni davom ettirmoqda")}
  if(sides.size<=1){over=true;const ws=[...sides][0];if(MP.h&&MP.tr)for(let r=0;r<3;r++)setTimeout(()=>MP.tr&&MP.tr.send('end',{side:ws}),r*400);showEnd(ws===SIDE[0])}}
-function showEnd(win){say(win?"G'alaba! Raqib bazasi yo'q qilindi":"Mag'lubiyat. Bazamiz qulab tushdi",1);const o=$('ov');o.classList.remove('off');$('card').innerHTML=`<div class="res" style="color:${win?'var(--you)':'var(--foe)'}">${win?'G\'alaba!':'Mag\'lubiyat'}</div><p>${win?NAT[nat[1]].n+' bazasi to\'liq yo\'q qilindi. Lazurit konlari endi sizniki.':'Bazangiz qulab tushdi. '+NAT[nat[1]].n+' sarhadni egalladi.'}</p><p class="note">Vaqt: ${Math.floor(time/60)} daq ${Math.floor(time%60)} s · Qiyinlik: ${DIFF[diff].n}</p><div style="margin-top:18px"><button class="go" id="again">Yana o'ynash</button></div>`;$('again').onclick=()=>showStart(false)}
+function showEnd(win){try{localStorage.removeItem('lz_save')}catch(e){}say(win?"G'alaba! Raqib bazasi yo'q qilindi":"Mag'lubiyat. Bazamiz qulab tushdi",1);const o=$('ov');o.classList.remove('off');$('card').innerHTML=`<div class="res" style="color:${win?'var(--you)':'var(--foe)'}">${win?'G\'alaba!':'Mag\'lubiyat'}</div><p>${win?NAT[nat[1]].n+' bazasi to\'liq yo\'q qilindi. Lazurit konlari endi sizniki.':'Bazangiz qulab tushdi. '+NAT[nat[1]].n+' sarhadni egalladi.'}</p><p class="note">Vaqt: ${Math.floor(time/60)} daq ${Math.floor(time%60)} s · Qiyinlik: ${DIFF[diff].n}</p><div style="margin-top:18px"><button class="go" id="again">Yana o'ynash</button></div>`;$('again').onclick=()=>showStart(false)}
 function star(g,x,y,r,a0){g.beginPath();for(let i=0;i<10;i++){const a=a0-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()}
 const FLAG={},FLAGC={};function mkFlag(n){const c=document.createElement('canvas');c.width=90;c.height=60;const g=c.getContext('2d');
  if(n==='us'){for(let i=0;i<13;i++){g.fillStyle=i%2?'#fff':'#b22234';g.fillRect(0,i*60/13,90,60/13+.5)}g.fillStyle='#3c3b6e';g.fillRect(0,0,38,32.3);g.fillStyle='#fff';for(let i=0;i<5;i++)for(let j=0;j<4;j++){g.beginPath();g.arc(4+i*7.5,4+j*7.8,1.3,0,7);g.fill()}}
@@ -865,7 +866,7 @@ const FLAG={},FLAGC={};function mkFlag(n){const c=document.createElement('canvas
  else if(n==='mod'){g.fillStyle='#1d5a3c';g.fillRect(0,0,90,60);g.strokeStyle='#d9b54a';g.lineWidth=2;g.strokeRect(3,3,84,54);g.fillStyle='#e6c25a';g.textAlign='center';g.font='bold 9px sans-serif';g.fillText("O'ZBEKISTON",45,24);g.fillText('RESPUBLIKASI',45,35);g.font='bold 8px sans-serif';g.fillText('QUROLLI KUCHLARI',45,47);g.textAlign='start'}
  FLAGC[n]=c;return FLAG[n]=c.toDataURL()}
 function showStart(resume){const o=$('ov');o.classList.remove('off');
- $('card').innerHTML=`<div class="kick"><i></i>Zamonaviy urush strategiyasi</div><h1>Lazurit Sarhadi<span class="vbadge">v1.6.1</span></h1><p class="newbox"><b>Yangi:</b> Katta aerodrom: ittifoqchiga yuk samolyoti bilan kredit va texnika, parashutda. "Menga ittifoqchi kompyuter" rejimi. Tajriba darajalari (★), o'rgimchak robot va Qo'riqchi, har bir texnika uchun infografika ("i"), mudofaa va raketa zarbasi doiralari, razvedka droni ochgan joy qayta qorong'ilashadi.</p><p>Sarhaddagi lazurit konlari uchun zamonaviy urush. Davlatingizni tanlang: baza quring, kristall yig'ing, piyoda, tank, artilleriya, PVO, dron va samolyotlardan armiya tuzing va raqib bazasini yo'q qiling.</p>
+ $('card').innerHTML=`<div class="kick"><i></i>Zamonaviy urush strategiyasi</div><h1>Lazurit Sarhadi<span class="vbadge">v1.6.2</span></h1><p class="newbox"><b>Yangi:</b> Jang avtomatik saqlanadi: telefon qo'ng'irog'idan keyin "Davom ettirish". Onlayn o'yinda sherigingiz chiqib qolsa 2 daqiqa kutiladi. Mudofaa doiralari nafisroq. Katta aerodrom: ittifoqchiga yuk samolyoti bilan kredit va texnika, parashutda. "Menga ittifoqchi kompyuter" rejimi. Tajriba darajalari (★), o'rgimchak robot va Qo'riqchi, har bir texnika uchun infografika ("i"), mudofaa va raketa zarbasi doiralari, razvedka droni ochgan joy qayta qorong'ilashadi.</p>${!resume&&saveInfo()?`<button class="go gores" id="goRes">Jangni davom ettirish<small>${saveInfo()}</small></button>`:''}<p>Sarhaddagi lazurit konlari uchun zamonaviy urush. Davlatingizni tanlang: baza quring, kristall yig'ing, piyoda, tank, artilleriya, PVO, dron va samolyotlardan armiya tuzing va raqib bazasini yo'q qiling.</p>
  ${resume?'':`<div class="nats">${Object.entries(NAT).map(([k,N])=>`<button class="nat${k===natPick?' on':''}" data-n="${k}"><span class="fl"><img alt="" src="${FLAG[k]||mkFlag(k)}">${k==='uz'?`<img alt="Turon" src="${FLAG.turon||mkFlag('turon')}"><img alt="Amir Temur bayrog'i" src="${FLAG.temur||mkFlag('temur')}"><img alt="Qurolli Kuchlar bayrog'i" src="${FLAG.mod||mkFlag('mod')}">`:''}</span><b>${N.n}</b><small>${N.bonus}</small><small class="eq">${N.u.mbt} · ${N.u.heli} · ${N.u.bmb}</small></button>`).join('')}</div>`}
  <div class="roster">${['mbt','ifv','arty','mlrs','sam','drone','heli','ftr','bmb'].map(k=>`<img alt="" title="${U[k].n}" src="${ICON[k]}">`).join('')}</div>
  ${resume?'':`<div class="diff">${Object.entries(DIFF).map(([k,d])=>`<button class="btn${k===diff?' on':''}" data-d="${k}">${d.n}</button>`).join('')}</div>`}
@@ -877,6 +878,7 @@ function showStart(resume){const o=$('ov');o.classList.remove('off');
  o.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{nOpp=+b.dataset.o;o.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('on',x===b))});const oa=$('oppAl');if(oa)oa.onchange=()=>{oppAllied=oa.checked};const ma=$('myAl');if(ma)ma.onchange=()=>{myAlly=ma.checked;if(myAlly&&nOpp>2){nOpp=2;o.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('on',+x.dataset.o===2));drawON()}};const drawON=()=>{const w=$('oppNats');if(!w)return;w.innerHTML=Array.from({length:nOpp},(_,i)=>`<label>${i+1}-raqib <select class="mpsel" data-on="${i}"><option value="">Tasodifiy</option>${Object.keys(NAT).map(k=>`<option value="${k}"${oppNat[i]===k?' selected':''}>${NAT[k].n}</option>`).join('')}</select></label>`).join('');w.querySelectorAll('[data-on]').forEach(s=>s.onchange=()=>{oppNat[+s.dataset.on]=s.value})};drawON();
  o.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',drawON));
  o.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{diff=b.dataset.d;o.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b))});
+ {const gr=$('goRes');if(gr)gr.onclick=()=>resumeGame()}
  $('go').onclick=()=>{if(resume){o.classList.add('off');paused=false;$('bPause').classList.remove('on')}else{mpLeave();newGame()}};mpUI(resume)}
 function tick(dt){if(MP.g){mpGuestTick(dt);return}time+=dt;
  for(const e of ents){if(e.dead)continue;if(e.kind==='u')updUnit(e,dt);else{if(e.rise<1)e.rise=Math.min(1,e.rise+dt*1.5);if(B[e.type].wpn)updTurret(e,dt);if(B[e.type].mine&&e.rise>=1)mineUpd(e);if(e.team===0&&e.rise>=1&&!e.ann&&(e.type==='rad'||e.type==='sat'||e.type==='ewr'||e.type==='abm')){e.ann=1;toast({rad:'Radar ishga tushdi',sat:'Sputnik orbitaga chiqdi: butun karta ochiq',ewr:"Elektron to'siq yoqildi: bazamiz yashirin",abm:'Raketaga qarshi mudofaa tayyor'}[e.type])}
@@ -887,7 +889,7 @@ function tick(dt){if(MP.g){mpGuestTick(dt);return}time+=dt;
  if((ai.t-=dt)<=0){ai.t=1;for(let t=1;t<NT;t++)if(isAI(t)&&ents.some(e=>e.team===t))aiTick(t);if(auto0)aiTick(0);checkEnd()}
  if((fogT-=dt)<=0){fogT=.2;fog();fow3();if(MP.h)mpHostTick(.2)}}
 let last=performance.now();
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+function loop(now){lzLast=performance.now();const dt=Math.min(.05,(now-last)/1000);last=now;
  if(started){if(!paused&&!over){tick(dt);const sp=600*dt,W=cv.width/dpr,H=cv.height/dpr;
    if(keys.arrowleft||keys.a&&!amode)camX-=sp;if(keys.arrowright||keys.d)camX+=sp;if(keys.arrowup||keys.w)camY-=sp;if(keys.arrowdown||keys.s)camY+=sp;
    if(edgeOn&&mouse.in&&!drag&&performance.now()-mouse.t<4000&&document.hasFocus()){if(mouse.x<14)camX-=sp;if(mouse.x>W-14)camX+=sp;if(mouse.y<14)camY-=sp;if(mouse.y>H-14)camY+=sp}clampCam();updMouseW()}
@@ -1647,17 +1649,37 @@ function vetDraw(){if(!VETM.parent)SC.add(VETM);let n=0;for(const e of ents){if(
   for(let i=0;i<L&&n<900;i++){_m4.compose(_v4.set(e.x/T+(i-(L-1)/2)*.12,y+Math.sin(time*3+e.id)*.015,e.y/T),_q4.setFromEuler(_e3.set(0,time*1.5,0)),_s4.set(1,1,1));VETM.setMatrixAt(n++,_m4)}}
  VETM.count=n;VETM.instanceMatrix.needsUpdate=true}
 /* ---- range / impact rings ---- */
-const RINGL=new THREE.InstancedMesh(new THREE.RingGeometry(.965,1,96).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthWrite:false}),32),
- RINGF=new THREE.InstancedMesh(new THREE.CircleGeometry(1,72).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.14,depthWrite:false}),32);
-for(const m of[RINGL,RINGF]){m.frustumCulled=false;m.count=0;m.renderOrder=3;m.setColorAt(0,new THREE.Color(1,1,1))}
+const RINGA=new THREE.InstancedBufferAttribute(new Float32Array(32),1),RINGU={uT:{value:0}};
+const RINGL=new THREE.InstancedMesh((()=>{const g=new THREE.CircleGeometry(1,160).rotateX(-Math.PI/2);g.setAttribute('aF',RINGA);return g})(),new THREE.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,fog:false,uniforms:RINGU,
+ vertexShader:`attribute float aF;varying vec2 vP;varying float vR,vF;varying vec3 vC;void main(){vP=position.xz;vR=length(instanceMatrix[0].xyz);vF=aF;
+ #ifdef USE_INSTANCING_COLOR
+ vC=instanceColor;
+ #else
+ vC=vec3(1.);
+ #endif
+ gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float uT;varying vec2 vP;varying float vR,vF;varying vec3 vC;
+ float ln(float x,float w){float f=fwidth(x);return 1.-smoothstep(w,w+f*1.2,abs(x));}
+ void main(){float d=length(vP),e=(1.-d)*vR,an=atan(vP.y,vP.x);
+  float edge=ln(e-.045,.022);
+  float halo=exp(-max(e,0.)*7.)*.35;
+  float nD=max(24.,floor(vR*6.2832/.55));float dsh=step(.55,fract(an/6.2832*nD-uT*.08));
+  float tick=ln(e-.32,.012)*dsh*.55;
+  float glow=exp(-max(e,0.)*1.1)*.13+.025;
+  float w=fract(uT*.28)*vR,wave=exp(-pow((d*vR-w)/.35,2.))*.16*(1.-w/vR);
+  float a=max(edge,max(tick,halo))+glow+wave;
+  if(vF>.5){float pl=.5+.5*sin(uT*9.);a=max(edge,halo)+.18+.12*pl+ln(fract(d*vR*.5)-.5,.03)*.25;}
+  a*=smoothstep(1.,.985,d)+edge;
+  gl_FragColor=vec4(mix(vC,vec3(1.),edge*.35),clamp(a,0.,1.));}`}),32);
+RINGL.frustumCulled=false;RINGL.count=0;RINGL.renderOrder=3;RINGL.setColorAt(0,new THREE.Color(1,1,1));
 function bRange(k){const d=B[k];if(!d)return 0;if(k==='ewr'||k==='abm')return 13;return d.wpn?d.wpn.range:0}
-function drawRings(){if(!RINGL.parent){SC.add(RINGL);SC.add(RINGF)}const L=[];
+function drawRings(){if(!RINGL.parent)SC.add(RINGL);RINGU.uT.value=time;const L=[];
  for(const s of shots)if(s.kind==='icbm'&&!s.done&&!(s.delay>0)&&s.tx!==undefined)L.push([s.tx,s.ty,(s.splash||3.2)*(1+.05*Math.sin(time*9)),0xff3b2f,1]);
  if(sel.length===1&&sel[0].type==='bal'&&sel[0].team===0&&(sel[0].chg||0)>=1&&mouse.in)L.push([mouse.wx,mouse.wy,3.2,0xff8a2a,1]);
  const seenB=new Set();for(const b of[...sel,hov])if(b&&b.kind==='b'&&!b.dead&&!seenB.has(b)){seenB.add(b);const r=bRange(b.type);if(r)L.push([b.x,b.y,r,b.type==='ewr'?0xb27cff:b.type==='abm'?0x4fd8ff:ally(b.team,0)?0x7cf0a0:0xff5a4f,0])}
  if(placing&&!isWL(placing)){const d=B[placing],r=bRange(placing);if(r){const tx=tOf(mouse.wx-d.w*T/2+T/2),ty=tOf(mouse.wy-d.h*T/2+T/2);L.push([(tx+d.w/2)*T,(ty+d.h/2)*T,r,placing==='ewr'?0xb27cff:placing==='abm'?0x4fd8ff:0x7cf0a0,0])}}
- let n=0;for(const[x,y,r,c,f]of L){if(n>=32)break;_m4.compose(_v4.set(x/T,.06,y/T),_q4.identity(),_s4.set(r,1,r));RINGL.setMatrixAt(n,_m4);RINGF.setMatrixAt(n,_m4);_c3.set(c);RINGL.setColorAt(n,_c3);_c3.multiplyScalar(f?1:.6);RINGF.setColorAt(n,_c3);n++}
- RINGL.count=RINGF.count=n;for(const m of[RINGL,RINGF]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}}
+ let n=0;for(const[x,y,r,c,f]of L){if(n>=32)break;_m4.compose(_v4.set(x/T,.06,y/T),_q4.identity(),_s4.set(r,1,r));RINGL.setMatrixAt(n,_m4);_c3.set(c);RINGL.setColorAt(n,_c3);RINGA.array[n]=f?1:0;n++}
+ RINGL.count=n;RINGL.instanceMatrix.needsUpdate=true;RINGA.needsUpdate=true;if(RINGL.instanceColor)RINGL.instanceColor.needsUpdate=true}
 
 /* ---- parachute crates ---- */
 const CHUTES=[];function chuteMesh(){const b=MB();b.sph('r',.42,0,.95,0,0xe8e2d0,{half:1,seg:16,seg2:6,sy:.55});b.cyl('r',.43,.43,.04,0,.95,0,0x9a8f6a,{seg:16,open:1});
@@ -1738,16 +1760,14 @@ function mpUI(resume){const box=$('mpBox');if(!box)return;if(resume){box.remove(
   MP.tr.on('hi',d=>{if(!d||!NAT[d.nat])return;if(!MP.on){MP.on=true;MP.h=true;MP.g=false;MP.seed=Math.floor(Math.random()*1e6)+1;const nai=+(($('mpAI')||{}).value||0),al=(($('mpMode')||{}).value||'vs')==='ally';NT=2+nai;HUM=[true,true,false,false];SIDE=al?[0,0,1,1]:[0,1,2,3];const ex=Object.keys(NAT).filter(k=>k!==natPick&&k!==d.nat).sort(()=>Math.random()-.5);MP.nats=[natPick,d.nat,...Array.from({length:nai},(_,i)=>ex[i%ex.length]||natPick)];startHost()}
    MP.tr.send('go',{seed:MP.seed,nats:MP.nats,nt:NT,side:SIDE})});
   MP.tr.on('cm',d=>{if(MP.h&&started&&!over&&d)try{hostCmd(d)}catch(e){console.warn(e)}});
-  MP.tr.onPeers(mpPeers)};
+  MP.tr.onPeers(mpPeers);MP.tr.on('bye',mpBye)};
  $('mpJoin').onclick=async()=>{const code=($('mpCode').value||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(code.length<4){mpSt('4 belgili kodni kiriting');return}mpSt('Ulanmoqda...');
   try{MP.tr=await getTr(code,false)}catch(e){mpSt("Xona topilmadi yoki aloqa yo'q. Kodni tekshiring.");return}
   MP.code=code;MP.tr.on('go',d=>{if(MP.on||!d||!NAT[d.nats[0]])return;clearInterval(mpHiT);MP.on=true;MP.g=true;MP.h=false;MP.seed=d.seed;MP.nats=d.nats;NT=d.nt||2;const sd=d.side||[0,1,2,3];SIDE=[0,1,2,3].map(t=>sd[sw(t)]);HUM=[true,true,false,false];startGuest()});
   MP.tr.on('st',d=>{if(MP.g&&started)gApplyE(d)});MP.tr.on('ss',d=>{if(MP.g&&started)gApplyS(d)});MP.tr.on('sx',d=>{if(MP.g&&started)gApplyX(d)});
-  MP.tr.on('end',d=>{if(MP.g&&!over){over=true;showEnd(d.side===SIDE[0])}});MP.tr.onPeers(mpPeers);
+  MP.tr.on('end',d=>{if(MP.g&&!over){over=true;showEnd(d.side===SIDE[0])}});MP.tr.onPeers(mpPeers);MP.tr.on('bye',mpBye);
   const hi=()=>MP.tr.send('hi',{nat:natPick});hi();mpHiT=setInterval(()=>{if(MP.on)clearInterval(mpHiT);else{hi();mpSt('Xost javobini kutyapmiz...')}},1000)}}
-function mpPeers(n){if(!MP.on||!started||over)return;clearTimeout(mpLeftT);if(n>0)return;
- mpLeftT=setTimeout(()=>{if(!MP.on||over)return;if(MP.h){MP.on=false;MP.h=false;HUM[1]=false;toast("Raqib chiqib ketdi: endi uning o'rniga kompyuter o'ynaydi")}else{over=true;const o=$('ov');o.classList.remove('off');$('card').innerHTML=`<div class="res" style="color:var(--foe)">Aloqa uzildi</div><p>Xost bilan aloqa yo'qoldi.</p><div style="margin-top:18px"><button class="go" id="again">Bosh menyu</button></div>`;$('again').onclick=()=>showStart(false)}},5000)}
-function mpLeave(){clearInterval(mpHiT);if(MP.tr)MP.tr.close();MP.tr=null;MP.on=MP.g=MP.h=false}
+function mpLeave(){mpGone=0;MP.rx=0;mpWaitShow(null);clearInterval(mpHiT);if(MP.tr)MP.tr.close();MP.tr=null;MP.on=MP.g=MP.h=false}
 function startHost(){mpSentFx=new WeakSet();MP.seq=0;MP.sid=0;newGame();mpOre=Uint16Array.from(ore);for(const f of fx)mpSentFx.add(f);toast("Do'stingiz qo'shildi: jang boshlandi!")}
 function startGuest(){newGame();for(const e of ents)byId.delete(e.id);ents=[];occ.fill(0);sel=[];fx=[];shots=[];mpDone.clear();center((MW-8)*T,9*T);toast("Xostga ulandingiz: jang boshlandi!")}
 
@@ -1793,7 +1813,7 @@ function gApplyS(d){if(d.q<MP.sseq-3)return;
   if(!s){s={id,x:a[1],y:a[2],tx:a[3],ty:a[4],kind:SK[a[5]]||'bullet',sp:a[6],src:a[7],t:a[8],fixed:!!a[9],tot:a[10]||1,delay:0};if(s.fixed)s._L0=Math.max(1,s.tot);shots.push(s)}
   else if(Math.hypot(s.x-a[1],s.y-a[2])>T*1.5){s.x=a[1];s.y=a[2]}s.tx=a[3];s.ty=a[4];s._q=d.q}
  if(d.i===0&&d.q>MP.sseq){MP.sseq=d.q;shots=shots.filter(s=>s._q>=d.q-1)}}
-function gApplyX(d){const oldRd=P[0]&&P[0].ready;
+function gApplyX(d){MP.rx=performance.now();const oldRd=P[0]&&P[0].ready;
  P=Array.from({length:NT},(_,t)=>{const p=d.p[sw(t)]||d.p[0],o={cr:p.cr,pm:p.pm,pu:p.pu,qb:p.qb?{k:p.qb[0],prog:p.qb[1],c:0}:null,ready:p.rd||null};SRC.forEach((s,j)=>o[s]=(p.q[j]||[]).map(([k,prog])=>({k,prog,c:0})));return o});
  if(P[0].ready&&P[0].ready!==oldRd)toast(nm(0,P[0].ready)+' tayyor: joylashtiring');
  if(placing&&!isWL(placing)&&P[0].ready!==placing)placing=null;
@@ -1858,6 +1878,56 @@ const VOXMAP=[[/tayyor: joylashtiring/,'Bino tayyor'],[/^Ballistik raketa tayyor
  [/raketa uchirildi/,'Raketa uchirildi'],[/havoda urib tushirildi/,'Dushman raketasi urib tushirildi'],[/urib tushirdi/,'Raketamiz urib tushirildi'],[/Kredit/,'Kredit yetarli emas'],[/Radar ishga/,'Radar ishga tushdi'],[/Sputnik orbitaga/,'Sputnik orbitaga chiqdi'],
  [/Elektron to'siq yoqildi/,"Elektron to'siq yoqildi"],[/Raketaga qarshi mudofaa tayyor/,'Raketaga qarshi mudofaa tayyor'],[/Quvvat/,'Quvvat yetarli emas'],[/ittifoqchingiz/,"Bazamiz yo'q qilindi"],[/jang boshlandi/,'Jang boshlandi']];
 function sayT(m){if(typeof m!=='string')return;for(const[r,t]of VOXMAP)if(r.test(m)){say(t);return}}
+
+/* ---- app life: keep online games running in background, wait for partner, save & resume ---- */
+let RESTORE=null,MAPSEED=0,lzLast=performance.now(),lzBg=performance.now(),lzKeep=null,saveT=15;
+const SAVEK='lz_save',MPWAIT=120;
+function mpKeep(v){v=!!v;if(v===lzKeep)return;lzKeep=v;try{if(window.AndroidTTS&&AndroidTTS.keep)AndroidTTS.keep(v)}catch(e){}}
+/* rAF stops while the app is hidden (phone call, other app): keep simulating online games so the partner never freezes */
+setInterval(()=>{const n=performance.now();mpKeep(MP.on&&started&&!over);
+ if(n-lzLast<400||!started||over||!MP.on){lzBg=n;return}
+ let d=Math.min(1.5,(n-lzBg)/1000);lzBg=n;while(d>.001){const s=Math.min(.05,d);tick(s);d-=s}},200);
+/* partner waiting banner */
+function mpWaitShow(txt){let b=$('mpWait');if(!txt){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='mpWait';document.body.appendChild(b)}if(b._t!==txt){b._t=txt;b.innerHTML=txt}}
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+let mpGone=0;
+function mpPeers(n){if(!MP.on||!started||over)return;if(n>0){mpGone=0;return}if(!mpGone)mpGone=performance.now()}
+function mpStop(title,msg){mpWaitShow(null);if(MP.h){MP.on=false;MP.h=false;HUM[1]=false;mpKeep(false);toast(msg)}
+ else{over=true;mpKeep(false);const o=$('ov');o.classList.remove('off');$('card').innerHTML=`<div class="res" style="color:var(--foe)">${title}</div><p>${msg}</p><div style="margin-top:18px"><button class="go" id="again">Bosh menyu</button></div>`;$('again').onclick=()=>{mpLeave();showStart(false)}}}
+function mpBye(){if(!MP.on||!started||over)return;mpGone=0;
+ if(MP.h)mpStop('',"Do'stingiz o'yindan chiqdi: endi uning o'rniga kompyuter o'ynaydi");else mpStop("Sherigingiz chiqdi","Xost o'yindan chiqdi. Jang yakunlandi.")}
+function mpByeSend(){try{if(MP.tr&&MP.on)MP.tr.send('bye',{})}catch(e){}}
+function exitGame(){saveGame();mpByeSend();setTimeout(()=>{try{if(MP.tr)MP.tr.close()}catch(_){}location.reload()},MP.on?400:0)}
+setInterval(()=>{if(!MP.on||!started||over){mpWaitShow(null);return}const n=performance.now();
+ const silent=MP.g&&MP.rx?(n-MP.rx)/1000:0,gone=mpGone?(n-mpGone)/1000:0,w=Math.max(gone,silent>3?silent:0);
+ if(w<=0){mpWaitShow(null);return}
+ if(w>=MPWAIT){if(MP.h)mpStop('',"Do'stingiz qaytmadi: endi uning o'rniga kompyuter o'ynaydi");else mpStop('Aloqa uzildi',"Xost bilan aloqa tiklanmadi.");return}
+ mpWaitShow((MP.h?"Do'stingiz aloqadan chiqdi. Qaytishini kutyapmiz":"Sherigingiz bilan aloqa uzildi. Kutyapmiz")+` <b>${mmss(MPWAIT-w)}</b>`)},500);
+/* ---- save & resume (single player): survives phone calls and the system closing the app ---- */
+function b64(u8){let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)}
+function unb64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function enc(v,dep){if(v==null)return v;const ty=typeof v;if(ty==='function')return undefined;if(ty!=='object')return ty==='number'&&!isFinite(v)?0:v;if(dep>7)return undefined;
+ if((v.kind==='u'||v.kind==='b')&&typeof v.id==='number'&&dep>0)return{__e:v.id};if(ArrayBuffer.isView(v))return Array.from(v);if(Array.isArray(v))return v.map(x=>enc(x,dep+1));
+ const pr=Object.getPrototypeOf(v);if(pr!==Object.prototype&&pr!==null)return undefined;const o={};for(const k in v){if(k[0]==='_')continue;const r=enc(v[k],dep+1);if(r!==undefined)o[k]=r}return o}
+function dec(v){if(v==null||typeof v!=='object')return v;if(Array.isArray(v))return v.map(dec);if(v.__e!==undefined)return byId.get(v.__e)||null;const o={};for(const k in v)o[k]=dec(v[k]);return o}
+function saveGame(){if(!started||over||MP.on||!ents||!ents.length)return;try{
+ const S={v:1,at:Date.now(),seed:MAPSEED,diff,nOpp,oa:oppAllied,ma:myAlly,nat:nat.slice(0,NT),NT,HUM:HUM.slice(),SIDE:SIDE.slice(),time,nid,
+  P:enc(P,1),AI:enc(AI,1),drops:enc(DROPS,1),e:ents.filter(e=>!e.dead).map(e=>enc(e,0)),ore:b64(new Uint8Array(ore.buffer,ore.byteOffset,ore.byteLength)),exp:b64(exp)};
+ localStorage.setItem(SAVEK,JSON.stringify(S))}catch(err){console.warn('save',err)}}
+function loadSave(){try{const S=JSON.parse(localStorage.getItem(SAVEK)||'null');return S&&S.v===1&&S.e&&S.e.some(e=>e.team===0)?S:null}catch(e){return null}}
+function saveInfo(){const S=loadSave();if(!S)return'';return`${NAT[S.nat[0]]?NAT[S.nat[0]].n:''} · ${Math.floor(S.time/60)} daq jang`}
+function resumeGame(){const S=loadSave();if(!S)return;mpLeave();diff=S.diff;nOpp=S.nOpp;oppAllied=S.oa;myAlly=S.ma;natPick=S.nat[0];RESTORE=S;try{newGame()}finally{RESTORE=null}
+ for(const e of ents)byId.delete(e.id);ents=[];occ.fill(0);sel=[];fx=[];shots=[];
+ for(const o of S.e){ents.push(o);byId.set(o.id,o)}
+ for(const e of ents)for(const k in e)if(e[k]&&typeof e[k]==='object')e[k]=dec(e[k]);
+ for(const e of ents)if(e.kind==='b'&&B[e.type]&&!B[e.type].mine)for(let y=e.ty;y<e.ty+e.h;y++)for(let x=e.tx;x<e.tx+e.w;x++)if(inb(x,y))occ[y*MW+x]=e.id;
+ P=dec(S.P);AI=dec(S.AI);ai=AI[1];DROPS=dec(S.drops)||[];nid=S.nid;time=S.time;
+ ore.set(new Uint16Array(unb64(S.ore).buffer));exp.set(unb64(S.exp));
+ for(let t=0;t<NT;t++)calcPower(t);fog();fow3();prodSig='x';
+ const hq=ents.find(e=>e.team===0&&e.type==='hq')||ents.find(e=>e.team===0);if(hq)center(hq.x,hq.y);toast('Saqlangan jang davom etmoqda');saveT=15}
+setInterval(()=>{if((saveT-=1)<=0){saveT=15;saveGame()}},1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){saveGame();try{if(SND.ctx)SND.ctx.suspend()}catch(e){}}else{lzBg=performance.now();try{if(SND.ctx)SND.ctx.resume()}catch(e){}}});
+addEventListener('pagehide',()=>{saveGame();mpByeSend()});
 
 teamMats();
 P=[{pm:0,pu:0},{pm:0,pu:0}];mkCrystals();for(const k in B)if(k!=='hq')mkIcon(k);for(const k in U)mkIcon(k);mkBtns();fx=[];showStart(false);requestAnimationFrame(loop);
