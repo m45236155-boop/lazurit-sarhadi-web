@@ -7,6 +7,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Lazurit Sarhadi: 3D strategiya o'yini"><meta property="og:description" content="Lazurit Sarhadi: brauzerda bepul o'ynaladigan 3D real vaqt strategiya o'yini. AQSH, Xitoy, Rossiya yoki O'zbekiston uchun baza quring, armiya tuzing, do'stlaringiz bilan onlayn o'ynang."><meta property="og:url" content="https://m45236155-boop.github.io/lazurit-sarhadi-web/"><meta property="og:image" content="https://m45236155-boop.github.io/lazurit-sarhadi-web/cover.png"><meta property="og:locale" content="uz_UZ">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0f13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230b0f13%27/%3E%3Cpath d=%27M32 8 54 20v24L32 56 10 44V20z%27 fill=%27%232f7fd8%27/%3E%3C/svg%3E">
 <!-- Third-party: three.js (MIT License, Copyright 2010-2025 three.js authors); PeerJS (MIT License, Copyright 2015 Michelle Bu and Eric Zhang); Chakra Petch and Inter fonts (SIL Open Font License 1.1). -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -454,7 +455,7 @@ function order(list,wx,wy,am,T_=0,tg){if(MP.g&&T_===0){const t0=entAt(wx,wy);mpC
 function mark(x,y,c){fx.push({t:'mark',x,y,c,life:.5,max:.5})}
 
 /* ---------- update ---------- */
-function findEnemy(u,R,w){let best=null,bd=R,bw=null,bwd=R,wok=-1;for(const e of ents){if(!foe(e.team,u.team)||e.dead||!canHit(w,e)||(e.kind==='b'&&B[e.type].mine))continue;if(e.type==='rzv'&&!(isDog(u)&&RZS[u.team].has(e.id)))continue;if(U[u.type]&&U[u.type].spider&&!ECO.has(e.type))continue;const d=edgeDist(u,e);
+function findEnemy(u,R,w){let best=null,bd=R,bw=null,bwd=R,wok=-1;for(const e of ents){if(!foe(e.team,u.team)||e.dead||!canHit(w,e)||(e.kind==='b'&&B[e.type].mine))continue;if(e.type==='rzv'&&!(isDog(u)&&RZS[u.team]&&RZS[u.team].has(e.id)))continue;if(U[u.type]&&U[u.type].spider&&!ECO.has(e.type))continue;const d=edgeDist(u,e);
  if(e.type==='wall'&&u.kind==='u'){if(d<bwd){if(wok<0)wok=wallOK(u)?1:0;if(wok){bwd=d;bw=e}}continue}
  if(best&&best.kind==='u'&&e.kind==='b')continue;if(d<bd||(best&&best.kind==='b'&&e.kind==='u'&&d<R)){bd=d;best=e}}if(best&&bw&&best.kind==='b'&&!canReach(u,best)&&edgeDist(u,best)>w.range*T)return bw;return best||bw}
 function vetChk(u){const d=U[u.type];if(!d||d.cap||d.kami||d.spider)return;const L=u.lvl||0;if(L>=5)return;const need=Math.max(100,d.cost*.35)*[1,2.2,3.8,6,9][L];if((u.xp||0)<need)return;u.lvl=L+1;const inc=Math.round(u.max*.1);u.max+=inc;u.hp=Math.min(u.max,u.hp+inc+u.max*.15);fx.push({t:'heal',x:u.x,y:u.y-10,life:.8,max:.8});if(u.team===0){if(time-(P[0].vetT||-99)>4){P[0].vetT=time;toast(nm(0,u.type)+': '+u.lvl+'-daraja! Tajriba oshdi')}snd('ready')}}
@@ -957,7 +958,7 @@ const FLAG={},FLAGC={};function mkFlag(n){const c=document.createElement('canvas
  else if(n==='mod'){g.fillStyle='#1d5a3c';g.fillRect(0,0,90,60);g.strokeStyle='#d9b54a';g.lineWidth=2;g.strokeRect(3,3,84,54);g.fillStyle='#e6c25a';g.textAlign='center';g.font='bold 9px sans-serif';g.fillText("O'ZBEKISTON",45,24);g.fillText('RESPUBLIKASI',45,35);g.font='bold 8px sans-serif';g.fillText('QUROLLI KUCHLARI',45,47);g.textAlign='start'}
  FLAGC[n]=c;return FLAG[n]=c.toDataURL()}
 function showStart(resume){const o=$('ov');o.classList.remove('off');
- $('card').innerHTML=`${langSel()}<div class="kick"><i></i>Zamonaviy urush strategiyasi</div><h1>Lazurit Sarhadi<span class="vbadge">v1.15.0</span></h1><p class="newbox"><b>Yangi:</b> vertolyot va BTR yerga qo'nib, orqa shlyuzdan desant mindiradi va tushirish joyini o'zingiz tanlaysiz. Katta kulrang desant samolyoti piyoda va texnikani birga olib, hammasini parashutda tashlaydi va aerodromga qaytib qo'nadi. Razvedkachi va o'g'ri binoga eshikdan kirib, ichida kutadi: bino yonidagi askarlar ularni ushlaydi. Portlagan texnikadan kuygan korpus qoladi.</p><p class="note" style="margin-top:6px">Razvedkachi egallagan zavod, kazarma yoki aviabaza endi o'sha davlatning o'z texnikasini ham chiqaradi (ro'yxatda qizil davlat belgisi bilan).</p><p class="note" style="font-size:11px;opacity:.7;margin-top:6px">Texnika nomlari to'qima. O'yin hech bir ishlab chiqaruvchi, kompaniya yoki davlat idorasi bilan bog'liq emas va ular tomonidan qo'llab-quvvatlanmaydi.</p>${!resume?`<button class="go gotut${localStorage.getItem('lz_tut_done')?'':' new'}" id="goTut">O'rganish<small>Yangi o'yinchilar uchun: asoslar 3 daqiqada</small></button>`:''}${!resume&&saveInfo()?`<button class="go gores" id="goRes">Jangni davom ettirish<small>${saveInfo()}</small></button>`:''}<p>Sarhaddagi lazurit konlari uchun zamonaviy urush. Davlatingizni tanlang: baza quring, kristall yig'ing, piyoda, tank, artilleriya, PVO, dron va samolyotlardan armiya tuzing va raqib bazasini yo'q qiling.</p>
+ $('card').innerHTML=`${langSel()}<div class="kick"><i></i>Zamonaviy urush strategiyasi</div><h1>Lazurit Sarhadi<span class="vbadge">v1.15.1</span></h1><p class="newbox"><b>Yangi:</b> vertolyot va BTR yerga qo'nib, orqa shlyuzdan desant mindiradi va tushirish joyini o'zingiz tanlaysiz. Katta kulrang desant samolyoti piyoda va texnikani birga olib, hammasini parashutda tashlaydi va aerodromga qaytib qo'nadi. Razvedkachi va o'g'ri binoga eshikdan kirib, ichida kutadi: bino yonidagi askarlar ularni ushlaydi. Portlagan texnikadan kuygan korpus qoladi.</p><p class="note" style="margin-top:6px">Razvedkachi egallagan zavod, kazarma yoki aviabaza endi o'sha davlatning o'z texnikasini ham chiqaradi (ro'yxatda qizil davlat belgisi bilan).</p><p class="note" style="font-size:11px;opacity:.7;margin-top:6px">Texnika nomlari to'qima. O'yin hech bir ishlab chiqaruvchi, kompaniya yoki davlat idorasi bilan bog'liq emas va ular tomonidan qo'llab-quvvatlanmaydi.</p>${!resume?`<button class="go gotut${localStorage.getItem('lz_tut_done')?'':' new'}" id="goTut">O'rganish<small>Yangi o'yinchilar uchun: asoslar 3 daqiqada</small></button>`:''}${!resume&&saveInfo()?`<button class="go gores" id="goRes">Jangni davom ettirish<small>${saveInfo()}</small></button>`:''}<p>Sarhaddagi lazurit konlari uchun zamonaviy urush. Davlatingizni tanlang: baza quring, kristall yig'ing, piyoda, tank, artilleriya, PVO, dron va samolyotlardan armiya tuzing va raqib bazasini yo'q qiling.</p>
  ${resume?'':`<div class="nats">${Object.entries(NAT).map(([k,N])=>`<button class="nat${k===natPick?' on':''}" data-n="${k}"><span class="fl"><img alt="" src="${FLAG[k]||mkFlag(k)}">${k==='uz'?`<img alt="Turon" src="${FLAG.turon||mkFlag('turon')}"><img alt="Amir Temur bayrog'i" src="${FLAG.temur||mkFlag('temur')}"><img alt="Qurolli Kuchlar bayrog'i" src="${FLAG.mod||mkFlag('mod')}">`:''}</span><b>${N.n}</b><small>${N.bonus}</small><small class="eq">${N.u.mbt} · ${N.u.heli} · ${N.u.bmb}</small></button>`).join('')}</div>`}
  <div class="roster">${['mbt','ifv','arty','mlrs','sam','drone','heli','ftr','bmb'].map(k=>`<img alt="" title="${U[k].n}" src="${ICON[k]}">`).join('')}</div>
  ${resume?'':`<div class="diff">${Object.entries(DIFF).map(([k,d])=>`<button class="btn${k===diff?' on':''}" data-d="${k}">${d.n}</button>`).join('')}</div>`}
@@ -980,11 +981,12 @@ function tick(dt){if(MP.g){mpGuestTick(dt);return}time+=dt;
  if((ai.t-=dt)<=0){ai.t=1;for(let t=1;t<NT;t++)if(isAI(t)&&ents.some(e=>e.team===t))aiTick(t);if(auto0)aiTick(0);checkEnd()}
  if((fogT-=dt)<=0){fogT=.2;fog();fow3();if(MP.h)mpHostTick(.2)}}
 let last=performance.now();
+let lzErrN=0;function lzErr(e){if(lzErrN++<20)console.error('[lz]',e)}
 function loop(now){lzLast=performance.now();const dt=Math.min(.05,(now-last)/1000);last=now;
- if(started){if(!paused&&!over){tick(dt);const sp=600*dt,W=cv.width/dpr,H=cv.height/dpr;
+ if(started){if(!paused&&!over){try{tick(dt)}catch(e){lzErr(e)}const sp=600*dt,W=cv.width/dpr,H=cv.height/dpr;
    if(keys.arrowleft||keys.a&&!amode)camX-=sp;if(keys.arrowright||keys.d)camX+=sp;if(keys.arrowup||keys.w)camY-=sp;if(keys.arrowdown||keys.s)camY+=sp;
    if(edgeOn&&mouse.in&&!drag&&performance.now()-mouse.t<4000&&document.hasFocus()){if(mouse.x<14)camX-=sp;if(mouse.x>W-14)camX+=sp;if(mouse.y<14)camY-=sp;if(mouse.y>H-14)camY+=sp}clampCam();updMouseW()}
-  render();if((miniT-=dt)<=0){miniT=MOB?.12:.05;drawMini()}if((uiT-=dt)<=0){uiT=.15;ui()}if(toastT>0&&(toastT-=dt)<=0)$('toast').classList.remove('on')}
+  try{render()}catch(e){lzErr(e)}if((miniT-=dt)<=0){miniT=MOB?.12:.05;drawMini()}if((uiT-=dt)<=0){uiT=.15;ui()}if(toastT>0&&(toastT-=dt)<=0)$('toast').classList.remove('on')}
  requestAnimationFrame(loop)}
 /* ===================== 3D RENDERER (three.js) ===================== */
 const MOB=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
@@ -1010,8 +1012,8 @@ const fowC=document.createElement('canvas');fowC.width=fowC.height=512;const fow
 const fowS=document.createElement('canvas');fowS.width=MW;fowS.height=MH;const fowSX=fowS.getContext('2d');let fowI=fowSX.createImageData(MW,MH);
 const FOWT=new THREE.CanvasTexture(fowC);FOWT.flipY=false;FOWT.generateMipmaps=false;FOWT.minFilter=THREE.LinearFilter;FOWT.colorSpace=THREE.NoColorSpace;
 const FOWU={value:FOWT},FOWON={value:1},FOWSC={value:1/128};const W3={};
-function fow3(){for(let i=0;i<N;i++){const v=exp[i]?(vis[i]?255:118):10;fowI.data[i*4]=fowI.data[i*4+1]=fowI.data[i*4+2]=v;fowI.data[i*4+3]=255}
- fowSX.putImageData(fowI,0,0);fowX.fillStyle='#000';fowX.fillRect(0,0,512,512);if(!MOB)fowX.filter='blur(3px)';fowX.imageSmoothingEnabled=true;fowX.drawImage(fowS,0,0,512,512);fowX.filter='none';FOWT.needsUpdate=true}
+let FOWD=null;function fowTex(){const d=new Uint8Array(MW*MH*4),t=new THREE.DataTexture(d,MW,MH,THREE.RGBAFormat);t.flipY=false;t.magFilter=t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.colorSpace=THREE.NoColorSpace;t.needsUpdate=true;const o=FOWU.value;FOWD=d;FOWU.value=t;if(o&&o!==t)o.dispose()}
+function fow3(){if(!FOWD||FOWD.length!==N*4)fowTex();const D=FOWD;for(let i=0;i<N;i++){const v=exp[i]?(vis[i]?255:118):10,j=i*4;D[j]=D[j+1]=D[j+2]=v;D[j+3]=255}FOWU.value.needsUpdate=true}
 function patch(m,extra){m.onBeforeCompile=s=>{s.uniforms.fowTex=FOWU;s.uniforms.fowOn=FOWON;s.uniforms.fowSc=FOWSC;if(extra)extra(s);
  s.vertexShader='uniform float fowSc;varying vec2 vFow;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n{vec4 fw=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nfw=instanceMatrix*fw;\n#endif\nfw=modelMatrix*fw;vFow=fw.xz*fowSc;}');
  s.fragmentShader='uniform sampler2D fowTex;uniform float fowOn;varying vec2 vFow;\n'+s.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\ngl_FragColor.rgb*=mix(1.,texture2D(fowTex,vFow).r,fowOn);')};
@@ -2216,7 +2218,7 @@ function mpKeep(v){v=!!v;if(v===lzKeep)return;lzKeep=v;try{if(window.AndroidTTS&
 /* rAF stops while the app is hidden (phone call, other app): keep simulating online games so the partner never freezes */
 setInterval(()=>{const n=performance.now();mpKeep(MP.on&&started&&!over);
  if(n-lzLast<400||!started||over||!MP.on){lzBg=n;return}
- let d=Math.min(1.5,(n-lzBg)/1000);lzBg=n;while(d>.001){const s=Math.min(.05,d);tick(s);d-=s}},200);
+ let d=Math.min(1.5,(n-lzBg)/1000);lzBg=n;try{while(d>.001){const s=Math.min(.05,d);tick(s);d-=s}}catch(e){lzErr(e)}},200);
 /* partner waiting banner */
 function mpWaitShow(txt){let b=$('mpWait');if(!txt){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='mpWait';document.body.appendChild(b)}if(b._t!==txt){b._t=txt;b.innerHTML=txt}}
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -2452,9 +2454,9 @@ function paxRestore(u,q){if(q.max)u.max=q.max;if(q.hp)u.hp=Math.max(1,Math.min(u
 
 $('sel').addEventListener('pointerdown',ev=>{const t=ev.target.closest('[data-unl]');if(t&&!t.disabled){ev.preventDefault();ev.stopPropagation();doUnload(sel[0])}});
 /* ---- the enemy scout is invisible: only dogs sniff him out ---- */
-var RZS=[new Set(),new Set(),new Set(),new Set()];
+var RZS=Array.from({length:8},()=>new Set());
 function isDog(e){return e.type==='dog'||e.type==='rdog'}
-function rzsTick(){RZS=[new Set(),new Set(),new Set(),new Set()];const rz=ents.filter(e=>e.type==='rzv'&&!e.dead);if(!rz.length)return;const dogs=ents.filter(e=>!e.dead&&isDog(e));
+function rzsTick(){RZS=Array.from({length:8},()=>new Set());const rz=ents.filter(e=>e.type==='rzv'&&!e.dead);if(!rz.length)return;const dogs=ents.filter(e=>!e.dead&&isDog(e));
  for(const r of rz)for(let t=0;t<NT;t++){if(!foe(r.team,t))continue;if(dogs.some(d=>ally(d.team,t)&&dist(d.x,d.y,r.x,r.y)<U[d.type].sight*T))RZS[t].add(r.id)}}
 function hidFrom(e,t){return e.type==='rzv'&&foe(e.team,t)&&!(RZS&&RZS[t]&&RZS[t].has(e.id))}
 
