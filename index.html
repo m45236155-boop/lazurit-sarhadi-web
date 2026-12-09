@@ -1,12 +1,6 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Lazurit Sarhadi: 3D strategiya o'yini (bepul, onlayn)</title>
-<meta name="description" content="Lazurit Sarhadi: brauzerda bepul o'ynaladigan 3D real vaqt strategiya o'yini. AQSH, Xitoy, Rossiya yoki O'zbekiston uchun baza quring, armiya tuzing, do'stlaringiz bilan onlayn o'ynang.">
-<meta name="keywords" content="strategiya o'yini, RTS, onlayn o'yin, o'zbekcha o'yin, Lazurit Sarhadi, bepul o'yin">
-<link rel="canonical" href="https://m45236155-boop.github.io/lazurit-sarhadi-web/">
-<meta property="og:type" content="website"><meta property="og:title" content="Lazurit Sarhadi: 3D strategiya o'yini"><meta property="og:description" content="Lazurit Sarhadi: brauzerda bepul o'ynaladigan 3D real vaqt strategiya o'yini. AQSH, Xitoy, Rossiya yoki O'zbekiston uchun baza quring, armiya tuzing, do'stlaringiz bilan onlayn o'ynang."><meta property="og:url" content="https://m45236155-boop.github.io/lazurit-sarhadi-web/"><meta property="og:image" content="https://m45236155-boop.github.io/lazurit-sarhadi-web/cover.png"><meta property="og:locale" content="uz_UZ">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0f13">
+<title>Lazurit Sarhadi</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230b0f13%27/%3E%3Cpath d=%27M32 8 54 20v24L32 56 10 44V20z%27 fill=%27%232f7fd8%27/%3E%3C/svg%3E">
 <!-- Third-party: three.js (MIT License, Copyright 2010-2025 three.js authors); PeerJS (MIT License, Copyright 2015 Michelle Bu and Eric Zhang); Chakra Petch and Inter fonts (SIL Open Font License 1.1). -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,6 +63,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-
 .nbpic{display:flex;align-items:center;gap:10px;margin-top:8px}.nbpic svg{width:150px;height:84px;flex:none;border-radius:8px;border:1px solid rgba(120,160,180,.35)}.nbpic span{font-size:.9em;color:#9fb3c0}
 @media (max-height:500px){.mpcp{max-height:calc(100vh - 64px)}.mpcros{max-height:28vh}.mpclog{min-height:44px}.mpcb{height:34px;min-width:34px}#mpcToasts{top:calc(50px + env(safe-area-inset-top))}}
 #ufoHint{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:7;display:none;gap:10px;align-items:center;padding:8px 10px 8px 14px;border-radius:10px;background:rgba(16,80,60,.9);border:1px solid #6dffb4;color:#fff;font:600 14px "Chakra Petch",sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.4)}#ufoHint span{white-space:nowrap}#ufoHint .btn{padding:6px 10px;flex-shrink:0}.ufobar{display:block;height:6px;margin:4px 0;border-radius:3px;background:#1c2a26;overflow:hidden}.ufobar s{display:block;height:100%;background:#6dffb4;text-decoration:none}
+.rjbox{order:3;margin:10px 0 12px;padding:12px 14px;border-radius:12px;border:1px solid rgba(79,163,255,.45);background:linear-gradient(90deg,rgba(79,163,255,.16),rgba(47,208,188,.08))}.rjbox .note{margin:6px 0 0}.rjbox .mprow .mpstart{width:auto;flex:1}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;background:radial-gradient(circle farthest-corner at 50% 50%,rgba(0,0,0,0) 42%,rgba(0,0,0,.2) 100%)}
 #sqBar{position:absolute;left:calc(8px + env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:30;display:none;flex-direction:column;gap:6px}#sqBar button{position:relative;width:44px;height:40px;border-radius:10px;border:1px solid rgba(120,160,180,.35);background:rgba(10,14,18,.72);color:#cfe3ec;font:700 15px 'Chakra Petch',sans-serif;cursor:pointer;touch-action:manipulation;padding:0}#sqBar button.f{border-color:#7cf0a0;color:#7cf0a0}#sqBar button.on{background:rgba(124,240,160,.25)}#sqBar button i{position:absolute;right:3px;bottom:1px;font:600 10px 'Chakra Petch',sans-serif;font-style:normal;color:#cfe3ec}
 #selBox{position:absolute;display:none;border:1px solid #7cf0a0;background:rgba(124,240,160,.1);pointer-events:none;z-index:3}
@@ -232,6 +227,7 @@ window.__I18N_RX={"en":[["^(.+) razvedka mashinasi$","$1 recon vehicle"],["^(.+)
 (function(){const D=window.__I18N_DICT;if(!D)return;Object.assign(D.en,{"yangi xost. Jang davom etmoqda": "new host. The battle goes on", "Xost chiqdi. Jang sizning qurilmangizga o'tkazilmoqda": "The host left. Moving the battle to your device", "Xost chiqdi. Yangi xost tanlanmoqda, jang davom etadi": "The host left. Choosing a new host, the battle will go on", "Xost chiqdi: endi jang sizning qurilmangizda davom etadi": "The host left: the battle now continues on your device", "Siz endi xostsiz": "You are the host now", "aloqa uzilgan paytda jang shu o'yinchida davom etdi, siz unga qo'shildingiz": "the battle went on with this player while you were offline, you have rejoined", "Xost bilan aloqa uzildi. Jang boshqa o'yinchida davom etadi": "Lost connection to the host. The battle will continue on another player's device"});Object.assign(D.ru,{"yangi xost. Jang davom etmoqda": "новый хост. Бой продолжается", "Xost chiqdi. Jang sizning qurilmangizga o'tkazilmoqda": "Хост вышел. Бой переносится на ваше устройство", "Xost chiqdi. Yangi xost tanlanmoqda, jang davom etadi": "Хост вышел. Выбираем нового хоста, бой продолжится", "Xost chiqdi: endi jang sizning qurilmangizda davom etadi": "Хост вышел: бой продолжается на вашем устройстве", "Siz endi xostsiz": "Теперь вы хост", "aloqa uzilgan paytda jang shu o'yinchida davom etdi, siz unga qo'shildingiz": "пока вы были без связи, бой шёл у этого игрока, вы снова в игре", "Xost bilan aloqa uzildi. Jang boshqa o'yinchida davom etadi": "Связь с хостом потеряна. Бой продолжится у другого игрока"});{const k="Bir bazadagi 2 ta kazarma, zavod yoki aviabaza endi bir vaqtda ishlaydi: ishlab chiqarish tezlashadi. Boshqa bazadagi binoni ikki marta bosing: u asosiy bo'ladi va qo'shinlar o'sha yerdan chiqadi. Ko'chma shtabni ikki marta bossangiz, shtabga aylanadi.";if(D.en[k])D.en[k+" Onlayn o'yinda xost chiqib ketsa ham jang to'xtamaydi: boshqa o'yinchi xost bo'ladi va hamma o'ynashda davom etadi."]=D.en[k]+" In online games the match no longer stops when the host leaves: another player becomes the host and everyone keeps playing.";if(D.ru[k])D.ru[k+" Onlayn o'yinda xost chiqib ketsa ham jang to'xtamaydi: boshqa o'yinchi xost bo'ladi va hamma o'ynashda davom etadi."]=D.ru[k]+" В онлайн-игре бой больше не останавливается, если хост вышел: хостом становится другой игрок, и все продолжают играть."}})();
 (function(){const D=window.__I18N_DICT;if(!D)return;Object.assign(D.en,{"To'g'ridan-to'g'ri ulanib bo'lmadi: ovoz o'yin aloqasi orqali boradi": "No direct connection: voice goes over the game connection"});Object.assign(D.ru,{"To'g'ridan-to'g'ri ulanib bo'lmadi: ovoz o'yin aloqasi orqali boradi": "Прямое соединение не удалось: голос идёт через игровое соединение"});{const k="Bir bazadagi 2 ta kazarma, zavod yoki aviabaza endi bir vaqtda ishlaydi: ishlab chiqarish tezlashadi. Boshqa bazadagi binoni ikki marta bosing: u asosiy bo'ladi va qo'shinlar o'sha yerdan chiqadi. Ko'chma shtabni ikki marta bossangiz, shtabga aylanadi. Onlayn o'yinda xost chiqib ketsa ham jang to'xtamaydi: boshqa o'yinchi xost bo'ladi va hamma o'ynashda davom etadi.";if(D.en[k])D.en[k+" Ovozli chat endi mobil internetda ham ishlaydi: to'g'ridan-to'g'ri ulanib bo'lmasa, ovoz o'yin aloqasi orqali boradi."]=D.en[k]+" Voice chat now works on mobile internet too: when a direct connection fails, voice goes over the game connection.";if(D.ru[k])D.ru[k+" Ovozli chat endi mobil internetda ham ishlaydi: to'g'ridan-to'g'ri ulanib bo'lmasa, ovoz o'yin aloqasi orqali boradi."]=D.ru[k]+" Голосовой чат теперь работает и в мобильном интернете: если прямое соединение не удалось, голос идёт через игровое соединение."}})();
 (function(){const D=window.__I18N_DICT;if(!D)return;{const k="Bir bazadagi 2 ta kazarma, zavod yoki aviabaza endi bir vaqtda ishlaydi: ishlab chiqarish tezlashadi. Boshqa bazadagi binoni ikki marta bosing: u asosiy bo'ladi va qo'shinlar o'sha yerdan chiqadi. Ko'chma shtabni ikki marta bossangiz, shtabga aylanadi. Onlayn o'yinda xost chiqib ketsa ham jang to'xtamaydi: boshqa o'yinchi xost bo'ladi va hamma o'ynashda davom etadi. Ovozli chat endi mobil internetda ham ishlaydi: to'g'ridan-to'g'ri ulanib bo'lmasa, ovoz o'yin aloqasi orqali boradi.";if(D.en[k])D.en[k+" Tuzatildi: onlayn o'yinda qo'shilgan o'yinchi beton devor qo'yganda boshqa binolar ko'rinib, o'yin qotib qolardi."]=D.en[k]+" Fixed: in an online game, when the joining player placed concrete walls, other buildings showed up and the game froze.";if(D.ru[k])D.ru[k+" Tuzatildi: onlayn o'yinda qo'shilgan o'yinchi beton devor qo'yganda boshqa binolar ko'rinib, o'yin qotib qolardi."]=D.ru[k]+" Исправлено: в онлайн-игре, когда присоединившийся игрок ставил бетонные стены, появлялись другие здания и игра зависала."}})();
+(function(){const D=window.__I18N_DICT;if(!D)return;Object.assign(D.en,{"Aloqa qayta tiklanmoqda. Jangga qaytyapmiz...": "Reconnecting. Returning to the battle...", "Aloqa tiklandi: jang davom etmoqda": "Reconnected: the battle goes on", "Jang topilmadi: u tugagan yoki hamma o'yinchilar chiqib ketgan.": "Battle not found: it has ended or all players have left.", "Jangga qaytilmoqda...": "Returning to the battle...", "Jangga qaytdingiz: o'yin davom etmoqda": "You are back in the battle: the game goes on", "Onlayn jang davom etmoqda": "Online battle in progress", "Xona kodi:": "Room code:", "Jangga qaytish": "Back to battle", "Yopish": "Close", "Qayta ulanish": "Reconnect"});Object.assign(D.ru,{"Aloqa qayta tiklanmoqda. Jangga qaytyapmiz...": "Восстанавливаем связь. Возвращаемся в бой...", "Aloqa tiklandi: jang davom etmoqda": "Связь восстановлена: бой продолжается", "Jang topilmadi: u tugagan yoki hamma o'yinchilar chiqib ketgan.": "Бой не найден: он закончился или все игроки вышли.", "Jangga qaytilmoqda...": "Возвращаемся в бой...", "Jangga qaytdingiz: o'yin davom etmoqda": "Вы вернулись в бой: игра продолжается", "Onlayn jang davom etmoqda": "Онлайн-бой продолжается", "Xona kodi:": "Код комнаты:", "Jangga qaytish": "Вернуться в бой", "Yopish": "Закрыть", "Qayta ulanish": "Переподключиться"});{const k="Bir bazadagi 2 ta kazarma, zavod yoki aviabaza endi bir vaqtda ishlaydi: ishlab chiqarish tezlashadi. Boshqa bazadagi binoni ikki marta bosing: u asosiy bo'ladi va qo'shinlar o'sha yerdan chiqadi. Ko'chma shtabni ikki marta bossangiz, shtabga aylanadi. Onlayn o'yinda xost chiqib ketsa ham jang to'xtamaydi: boshqa o'yinchi xost bo'ladi va hamma o'ynashda davom etadi. Ovozli chat endi mobil internetda ham ishlaydi: to'g'ridan-to'g'ri ulanib bo'lmasa, ovoz o'yin aloqasi orqali boradi. Tuzatildi: onlayn o'yinda qo'shilgan o'yinchi beton devor qo'yganda boshqa binolar ko'rinib, o'yin qotib qolardi.";if(D.en[k])D.en[k+" Telefon qo'ng'irog'i yoki boshqa ilovadan keyin onlayn jangga avtomatik qaytasiz; o'yinni yopib qayta ochsangiz, menyuda \"Jangga qaytish\" tugmasi chiqadi."]=D.en[k]+" After a phone call or another app you return to the online battle automatically; if you close and reopen the game, the menu shows a \"Back to battle\" button.";if(D.ru[k])D.ru[k+" Telefon qo'ng'irog'i yoki boshqa ilovadan keyin onlayn jangga avtomatik qaytasiz; o'yinni yopib qayta ochsangiz, menyuda \"Jangga qaytish\" tugmasi chiqadi."]=D.ru[k]+" После звонка или другого приложения вы автоматически возвращаетесь в онлайн-бой; если закрыть и снова открыть игру, в меню будет кнопка «Вернуться в бой»."}})();
 /* ---- i18n: Uzbek source text, English and Russian by dictionary, applied to the DOM, canvas text and voice ---- */
 (function(){
 const DICT=window.__I18N_DICT||{en:{},ru:{}};const RXS=window.__I18N_RX||{en:[],ru:[]};
@@ -1041,7 +1037,7 @@ const FLAG={},FLAGC={};function mkFlag(n){const c=document.createElement('canvas
  else if(n==='mod'){g.fillStyle='#1d5a3c';g.fillRect(0,0,90,60);g.strokeStyle='#d9b54a';g.lineWidth=2;g.strokeRect(3,3,84,54);g.fillStyle='#e6c25a';g.textAlign='center';g.font='bold 9px sans-serif';g.fillText("O'ZBEKISTON",45,24);g.fillText('RESPUBLIKASI',45,35);g.font='bold 8px sans-serif';g.fillText('QUROLLI KUCHLARI',45,47);g.textAlign='start'}
  FLAGC[n]=c;return FLAG[n]=c.toDataURL()}
 function showStart(resume){const o=$('ov');o.classList.remove('off');
- $('card').innerHTML=`${langSel()}<div class="kick"><i></i>Zamonaviy urush strategiyasi</div><h1>Lazurit Sarhadi<span class="vbadge">v1.28.1</span></h1><div class="newbox"><b>Yangi:</b> <span>Bir bazadagi 2 ta kazarma, zavod yoki aviabaza endi bir vaqtda ishlaydi: ishlab chiqarish tezlashadi. Boshqa bazadagi binoni ikki marta bosing: u asosiy bo'ladi va qo'shinlar o'sha yerdan chiqadi. Ko'chma shtabni ikki marta bossangiz, shtabga aylanadi. Onlayn o'yinda xost chiqib ketsa ham jang to'xtamaydi: boshqa o'yinchi xost bo'ladi va hamma o'ynashda davom etadi. Ovozli chat endi mobil internetda ham ishlaydi: to'g'ridan-to'g'ri ulanib bo'lmasa, ovoz o'yin aloqasi orqali boradi. Tuzatildi: onlayn o'yinda qo'shilgan o'yinchi beton devor qo'yganda boshqa binolar ko'rinib, o'yin qotib qolardi.</span><div class="nbpic"><svg viewBox="0 0 150 84" aria-hidden="true"><rect width="150" height="84" fill="#26341f"/><rect x="108" width="42" height="84" fill="#141b21"/><rect x="111" y="4" width="36" height="14" rx="2" fill="#0b0f13"/><rect x="111" y="22" width="36" height="28" rx="2" fill="#000"/><rect x="4" y="4" width="16" height="14" rx="3" fill="#0b0f13" stroke="#4fd8c4" stroke-width="1.5"/><path d="M8 8h8v5h-5l-3 2z" fill="none" stroke="#cfe3ec" stroke-width="1.2"/><rect x="23" y="4" width="14" height="14" rx="3" fill="#0b0f13" stroke="#4fd8c4" stroke-width="1.5"/><rect x="28.5" y="6.5" width="3" height="6" rx="1.5" fill="#cfe3ec"/><path d="M27 11a3 3 0 0 0 6 0M30 14v2" fill="none" stroke="#cfe3ec" stroke-width="1"/><circle cx="20.5" cy="11" r="15" fill="none" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M60 46 38 22" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/><path d="M38 22l1 7M38 22l7 1" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/><rect x="44" y="52" width="16" height="12" fill="#8a7f68"/><circle cx="76" cy="40" r="2" fill="#2fd0bc"/><circle cx="82" cy="44" r="2" fill="#2fd0bc"/></svg><span>Chat va mikrofon tugmalari shu yerda, faqat onlayn jang boshlangach chiqadi</span></div></div><p class="note" style="margin-top:6px">Razvedkachi egallagan zavod, kazarma yoki aviabaza endi o'sha davlatning o'z texnikasini ham chiqaradi (ro'yxatda qizil davlat belgisi bilan).</p><p class="note" style="font-size:11px;opacity:.7;margin-top:6px">Texnika nomlari to'qima. O'yin hech bir ishlab chiqaruvchi, kompaniya yoki davlat idorasi bilan bog'liq emas va ular tomonidan qo'llab-quvvatlanmaydi.</p>${!resume?`<button class="go gotut${localStorage.getItem('lz_tut_done')?'':' new'}" id="goTut">O'rganish<small>Yangi o'yinchilar uchun: asoslar 3 daqiqada</small></button>`:''}${!resume&&saveInfo()?`<button class="go gores" id="goRes">Jangni davom ettirish<small>${saveInfo()}</small></button>`:''}<p>Sarhaddagi lazurit konlari uchun zamonaviy urush. Davlatingizni tanlang: baza quring, kristall yig'ing, piyoda, tank, artilleriya, PVO, dron va samolyotlardan armiya tuzing va raqib bazasini yo'q qiling.</p>
+ $('card').innerHTML=`${langSel()}<div class="kick"><i></i>Zamonaviy urush strategiyasi</div><h1>Lazurit Sarhadi<span class="vbadge">v1.29.0</span></h1><div class="newbox"><b>Yangi:</b> <span>Bir bazadagi 2 ta kazarma, zavod yoki aviabaza endi bir vaqtda ishlaydi: ishlab chiqarish tezlashadi. Boshqa bazadagi binoni ikki marta bosing: u asosiy bo'ladi va qo'shinlar o'sha yerdan chiqadi. Ko'chma shtabni ikki marta bossangiz, shtabga aylanadi. Onlayn o'yinda xost chiqib ketsa ham jang to'xtamaydi: boshqa o'yinchi xost bo'ladi va hamma o'ynashda davom etadi. Ovozli chat endi mobil internetda ham ishlaydi: to'g'ridan-to'g'ri ulanib bo'lmasa, ovoz o'yin aloqasi orqali boradi. Tuzatildi: onlayn o'yinda qo'shilgan o'yinchi beton devor qo'yganda boshqa binolar ko'rinib, o'yin qotib qolardi. Telefon qo'ng'irog'i yoki boshqa ilovadan keyin onlayn jangga avtomatik qaytasiz; o'yinni yopib qayta ochsangiz, menyuda "Jangga qaytish" tugmasi chiqadi.</span><div class="nbpic"><svg viewBox="0 0 150 84" aria-hidden="true"><rect width="150" height="84" fill="#26341f"/><rect x="108" width="42" height="84" fill="#141b21"/><rect x="111" y="4" width="36" height="14" rx="2" fill="#0b0f13"/><rect x="111" y="22" width="36" height="28" rx="2" fill="#000"/><rect x="4" y="4" width="16" height="14" rx="3" fill="#0b0f13" stroke="#4fd8c4" stroke-width="1.5"/><path d="M8 8h8v5h-5l-3 2z" fill="none" stroke="#cfe3ec" stroke-width="1.2"/><rect x="23" y="4" width="14" height="14" rx="3" fill="#0b0f13" stroke="#4fd8c4" stroke-width="1.5"/><rect x="28.5" y="6.5" width="3" height="6" rx="1.5" fill="#cfe3ec"/><path d="M27 11a3 3 0 0 0 6 0M30 14v2" fill="none" stroke="#cfe3ec" stroke-width="1"/><circle cx="20.5" cy="11" r="15" fill="none" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M60 46 38 22" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/><path d="M38 22l1 7M38 22l7 1" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/><rect x="44" y="52" width="16" height="12" fill="#8a7f68"/><circle cx="76" cy="40" r="2" fill="#2fd0bc"/><circle cx="82" cy="44" r="2" fill="#2fd0bc"/></svg><span>Chat va mikrofon tugmalari shu yerda, faqat onlayn jang boshlangach chiqadi</span></div></div><p class="note" style="margin-top:6px">Razvedkachi egallagan zavod, kazarma yoki aviabaza endi o'sha davlatning o'z texnikasini ham chiqaradi (ro'yxatda qizil davlat belgisi bilan).</p><p class="note" style="font-size:11px;opacity:.7;margin-top:6px">Texnika nomlari to'qima. O'yin hech bir ishlab chiqaruvchi, kompaniya yoki davlat idorasi bilan bog'liq emas va ular tomonidan qo'llab-quvvatlanmaydi.</p>${!resume?`<button class="go gotut${localStorage.getItem('lz_tut_done')?'':' new'}" id="goTut">O'rganish<small>Yangi o'yinchilar uchun: asoslar 3 daqiqada</small></button>`:''}${!resume&&saveInfo()?`<button class="go gores" id="goRes">Jangni davom ettirish<small>${saveInfo()}</small></button>`:''}<p>Sarhaddagi lazurit konlari uchun zamonaviy urush. Davlatingizni tanlang: baza quring, kristall yig'ing, piyoda, tank, artilleriya, PVO, dron va samolyotlardan armiya tuzing va raqib bazasini yo'q qiling.</p>
  ${resume?'':`<div class="nats">${Object.entries(NAT).map(([k,N])=>`<button class="nat${k===natPick?' on':''}" data-n="${k}"><span class="fl"><img alt="" src="${FLAG[k]||mkFlag(k)}">${k==='uz'?`<img alt="Turon" src="${FLAG.turon||mkFlag('turon')}"><img alt="Amir Temur bayrog'i" src="${FLAG.temur||mkFlag('temur')}"><img alt="Qurolli Kuchlar bayrog'i" src="${FLAG.mod||mkFlag('mod')}">`:''}</span><b>${N.n}</b><small>${N.bonus}</small><small class="eq">${N.u.mbt} · ${N.u.heli} · ${N.u.bmb}</small></button>`).join('')}</div>`}
  <div class="roster">${['mbt','ifv','arty','mlrs','sam','drone','heli','ftr','bmb'].map(k=>`<img alt="" title="${U[k].n}" src="${ICON[k]}">`).join('')}</div>
  ${resume?'':`<div class="diff">${Object.entries(DIFF).map(([k,d])=>`<button class="btn${k===diff?' on':''}" data-d="${k}">${d.n}</button>`).join('')}</div>`}
@@ -1054,7 +1050,7 @@ function showStart(resume){const o=$('ov');o.classList.remove('off');
  o.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',drawON));
  o.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{diff=b.dataset.d;o.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b))});
  {const gr=$('goRes');if(gr)gr.onclick=()=>resumeGame();const gt=$('goTut');if(gt)gt.onclick=()=>startTut()}
- $('go').onclick=()=>{if(resume){o.classList.add('off');paused=false;$('bPause').classList.remove('on')}else{mpLeave();newGame()}};mpUI(resume);lobUI()}
+ $('go').onclick=()=>{if(resume){o.classList.add('off');paused=false;$('bPause').classList.remove('on')}else{mpLeave();newGame()}};mpUI(resume);lobUI();rjMenu(resume)}
 /* ---- v1.19: guard orders, auto-defence, defence queue, mobile HQ, oil derrick, kamikaze dive ---- */
 var gdMode=0;
 function gdOK(u){const d=U[u.type];return!!(u&&u.kind==='u'&&!u.dead&&d&&d.wpn&&!d.bomber&&!d.kami&&!d.spider&&!d.scout&&!d.cargo)}
@@ -1853,7 +1849,7 @@ function migStepDown(d){migGuestHandlers();if(MP.tr)MP.tr.send('mig',{ep:d.ep|0,
  toast("Aloqa uzilgan paytda jang "+(MIG.hostNick||'?')+" qurilmasida davom etdi: siz unga qo'shildingiz")}
 
 /* ---- the host is gone: the first guest on the list becomes the host, the others reconnect to it ---- */
-function migCan(){return!!(MIG.snap&&MP.on&&MP.g&&started&&!over)}
+function migCan(){return!!(MIG.snap&&MP.on&&MP.g&&started&&!over&&!rjBusy())}
 function migStart(){if(MIG.busy||!migCan())return false;MIG.busy=true;MIG.t0=performance.now();
  MIG.cand=MIG.snap.c.filter(g=>g!==MIG.snap.hg);MIG.next=MIG.ep+1;MIG.tried={};migStep();return true}
 function migStep(){if(!MIG.busy)return;const w=(performance.now()-MIG.t0)/1000,r=MIG.cand.indexOf(MP.gid);
@@ -1895,11 +1891,76 @@ async function migTakeover(){MIG.taking=true;let S;
  toast("Xost chiqdi: endi jang sizning qurilmangizda davom etadi");say('Siz endi xostsiz',1)}
 /* the handlers the original host registered in the room screen */
 function migHostHandlers(){const tr=MP.tr;if(!tr||tr._migH)return;tr._migH=1;
- tr.on('hi',d=>{if(!MP.h||!MP.on||!d||typeof d.g!=='string')return;const g=d.g.slice(0,16);if(MP.gt[g]!==undefined){mpSeen(g);MP.tr.send('go',MP.goMsg)}else MP.tr.send('full',{g,s:1})});
+ tr.on('hi',d=>{if(!MP.h||!MP.on||!d||typeof d.g!=='string')return;const g=d.g.slice(0,16);if(MP.gt[g]!==undefined){mpSeen(g);MP.tr.send('go',rjGo())}else MP.tr.send('full',{g,s:1})});
  tr.on('pg',d=>{if(MP.h&&d&&MP.on&&typeof d.g==='string'&&(d.ep|0)===MIG.ep)mpSeen(d.g)});
  tr.on('cm',d=>{if(MP.h&&MP.on&&started&&!over&&d)try{hostCmd(d)}catch(e){console.warn(e)}});
  tr.on('bye',d=>{if(MP.h&&MP.on&&d&&typeof d.g==='string')mpGuestGone(d.g)})}
 window.__mig=MIG;
+/* ===================== REJOIN: back into an online battle after a phone call, another app, or closing the game =====================
+ While the app is in the background its connections die. On return a guest must not take over as host (it was the one away):
+ it looks for whoever hosts now and reconnects. A host that was away looks for a guest that took over and joins it.
+ The room is kept in localStorage, so after the game was closed the menu offers "Jangga qaytish". */
+const RJK='lz_mpsess',RJ={hid:0,tick:performance.now(),until:0,s:null,gid:'',ent:null,cut:0,hg:'',wk:0,gs:[],trs:new WeakSet()};
+function rjClear(){try{localStorage.removeItem(RJK)}catch(e){}}
+function rjLoad(){try{const s=JSON.parse(localStorage.getItem(RJK)||'null');if(s&&typeof s.code==='string'&&typeof s.gid==='string'&&Date.now()-s.at<20*60e3)return s}catch(e){}return null}
+function rjGids(){const out=[];const add=g=>{if(typeof g==='string'&&g&&g.length<=16&&!out.includes(g))out.push(g)};
+ for(const g of RJ.gs)add(g);if(MIG.snap)(MIG.snap.c||[]).forEach(add);for(const g in MP.gt||{})add(g);try{(MPC.pl||[]).forEach(p=>add(p.g))}catch(e){}add('h');return out}
+function rjSave(){if(!MP.code||!MP.gid)return;
+ try{localStorage.setItem(RJK,JSON.stringify({code:MP.code,gid:MP.gid,ep:MIG.ep,hg:MP.h?MP.gid:RJ.hg,gs:rjGids(),nat:natPick,at:Date.now()}))}catch(e){}}
+/* peer ids that may host the room now: the known host first, then every player for the next few epochs */
+function rjIds(code,ep,hg,gs,me,host){const ids=[],add=id=>{if(!ids.includes(id))ids.push(id)},mid=(e,g)=>'lazurit-rts-'+code+'-'+e+g;
+ gs=gs.filter(g=>g!==me);
+ if(!host){if(!ep)add('lazurit-rts-'+code);else if(hg&&hg!==me)add(mid(ep,hg))}
+ for(let k=1;k<=3;k++)for(const g of gs)add(mid(ep+k,g));
+ if(!host&&ep)for(const g of gs)add(mid(ep,g));
+ if(!host)add('lazurit-rts-'+code);return ids}
+function rjBusy(){return!!RJ.s&&performance.now()<RJ.until}
+function rjMsg(){return"Aloqa qayta tiklanmoqda. Jangga qaytyapmiz..."}
+function rjBind(){const tr=MP.tr;if(!tr||RJ.trs.has(tr))return;RJ.trs.add(tr);
+ tr.on('mg',d=>{if(!d||typeof d.hg!=='string')return;if((d.ep|0)===MIG.ep&&!MP.h)RJ.hg=d.hg;if(Array.isArray(d.c))for(const g of d.c.slice(0,8))if(typeof g==='string'&&!RJ.gs.includes(g))RJ.gs.push(g)});
+ tr.on('mig',d=>{if(d&&!d.fw&&typeof d.hg==='string'&&(d.ep|0)===MIG.ep&&!MP.h)RJ.hg=d.hg});
+ tr.on('pls',d=>{if(d&&Array.isArray(d.pl))for(const p of d.pl.slice(0,8))if(p&&typeof p.g==='string'&&p.g.length<=16&&!RJ.gs.includes(p.g))RJ.gs.push(p.g)});
+ tr.on('pg',d=>{if(d&&MP.h&&RJ.s&&(d.ep|0)===MIG.ep)RJ.s.heard=1});
+ tr.on('cm',d=>{if(d&&MP.h&&RJ.s)RJ.s.heard=1})}
+/* the app came back from the background (or its timers were frozen) */
+function rjResume(){if(!MP.on||!started||over||!MP.tr)return;const n=performance.now();mpGone=0;
+ if(MP.h){if(!Object.keys(MP.gt||{}).length)return;const t=Date.now();for(const g in MP.gt)MP.seen[g]=Math.max(MP.seen[g]||0,t-4000);
+  /* pings that waited while we were away do not count: a guest that moved on to a new host must win over us */
+  MIG.fol={}}
+ else{if(MIG.busy&&!MIG.taking)MIG.busy=false;MP.rx=n}
+ RJ.until=n+35000;RJ.s={mode:MP.h?'h':'g',t0:n,i:0,heard:0,ids:rjIds(MP.code,MIG.ep,RJ.hg,rjGids(),MP.gid,MP.h)};RJ.wk=0;
+ try{if(MP.tr.wake)MP.tr.wake()}catch(e){}}
+function rjDial(id){const tr=MP.tr;if(!tr)return;try{if(tr.dial)tr.dial(id);else if(tr.rejoin)tr.rejoin(id)}catch(e){}}
+function rjOk(msg){RJ.s=null;RJ.until=0;mpWaitShow(null);if(msg)toast(msg)}
+function rjStep(){const s=RJ.s;if(!s)return;const n=performance.now();
+ if(s.mode==='e'){if(MP.on){rjOk();return}if(!MP.tr||n>RJ.until){RJ.s=null;rjClear();if(MP.tr&&!MP.on){mpLeave();mpSt("Jang topilmadi: u tugagan yoki hamma o'yinchilar chiqib ketgan.")}const b=$('rjBox');if(b)b.remove();return}}
+ else{if(!MP.on||!MP.tr||over||n>RJ.until){RJ.s=null;return}
+  if(s.mode==='g'&&MP.g&&MP.rx>s.t0+1){rjOk("Aloqa tiklandi: jang davom etmoqda");return}
+  if(s.mode==='h'&&(MP.g||s.heard)){rjOk(MP.g?'':"Aloqa tiklandi: jang davom etmoqda");return}}
+ if(s.mode==='e'&&(n-s.t0)<1500)return;
+ const ids=s.ids;if(!ids.length)return;for(let j=0;j<Math.min(2,ids.length);j++)rjDial(ids[s.i++%ids.length])}
+/* menu: come back to the battle after the game was closed */
+function rjEnter(s){if(!s)return;if(!$('mpJoin'))showStart(false);const inp=$('mpCode'),bt=$('mpJoin');if(!inp||!bt)return;
+ if(MP.tr)mpLeave();if(NAT[s.nat])natPick=s.nat;RJ.gid=s.gid;RJ.ent=s;inp.value=s.code;bt.click()}
+function rjJoined(){const s=RJ.ent;if(!RJ.gid||!s)return;RJ.gid='';RJ.ent=null;const n=performance.now();
+ RJ.hg=s.hg||'';RJ.gs=(s.gs||[]).slice(0,9);RJ.until=n+30000;RJ.s={mode:'e',t0:n,i:0,heard:0,ids:rjIds(s.code,s.ep|0,s.hg,RJ.gs,s.gid,false)};
+ mpSt("Jangga qaytilmoqda...")}
+function rjEntered(d){MIG.ep=d.ep|0;RJ.hg=typeof d.hg==='string'?d.hg:'';MP.rx=performance.now();rjOk("Jangga qaytdingiz: o'yin davom etmoqda");const b=$('rjBox');if(b)b.remove()}
+/* the host answers a returning player: where it plays and who is human now */
+function rjGo(){const hu=[];for(let a=0;a<8;a++)hu[a]=HUM[sw(a)]?1:0;return Object.assign({},MP.goMsg,{rj:1,ep:MIG.ep,hg:MP.gid,gt:Object.assign({h:0},MP.gt),hu})}
+function rjMenu(resume){const s=resume?null:rjLoad();const card=$('card');if(!s||!card||$('rjBox')||MP.on)return;
+ const b=document.createElement('div');b.id='rjBox';b.className='rjbox';b.style.order='3';
+ b.innerHTML=`<b>Onlayn jang davom etmoqda</b><p class="note"><span>Xona kodi:</span> <span class="mpcode" data-noi18n>${String(s.code).toUpperCase().replace(/[^A-Z0-9]/g,'')}</span></p><div class="mprow"><button class="btn mpstart" id="rjGo">Jangga qaytish</button><button class="btn" id="rjNo">Yopish</button></div>`;
+ const go=$('go');if(go&&card.contains(go))go.before(b);else card.prepend(b);
+ $('rjGo').onclick=()=>rjEnter(rjLoad()||s);$('rjNo').onclick=()=>{rjClear();b.remove()}}
+setInterval(()=>{const n=performance.now(),gap=n-RJ.tick;RJ.tick=n;rjBind();if(gap>2500)(RJ.gl||(RJ.gl=[])).push([Math.round(n/1000),Math.round(gap)]);
+ if(MP.on&&started){if(over){if(!RJ.cut)rjClear()}else{RJ.cut=0;rjSave()}}
+ if(gap>8000)rjResume();
+ if(MP.on&&MP.tr&&MP.tr.wake&&(RJ.wk-=1)<=0){RJ.wk=4;try{MP.tr.wake()}catch(e){}}
+ rjStep()},1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){RJ.hid=performance.now();if(MP.on&&started&&!over)rjSave()}else if(RJ.hid){const g=performance.now()-RJ.hid;RJ.hid=0;if(g>2500)rjResume()}});
+window.__rj=RJ;
+
 
 function tick(dt){if(MP.g){mpGuestTick(dt);return}time+=dt;
  for(const e of ents){if(e.dead)continue;if(e.kind==='u')updUnit(e,dt);else{if(e.rise<1)e.rise=Math.min(1,e.rise+dt*(e.rs||1.5));if(B[e.type].wpn)updTurret(e,dt);if(B[e.type].mine&&e.rise>=1)mineUpd(e);if(e.team===0&&e.rise>=1&&!e.ann&&(e.type==='rad'||e.type==='sat'||e.type==='ewr'||e.type==='abm')){e.ann=1;toast({rad:'Radar ishga tushdi',sat:'Sputnik stansiyasi tayyor',ewr:"Elektron to'siq yoqildi: bazamiz yashirin",abm:'Raketaga qarshi mudofaa tayyor'}[e.type])}
@@ -2949,20 +3010,24 @@ async function trRoom(code){if(!window.claude||!claude.use)return null;let room=
 function trPeer(code,host){return new Promise((res,rej)=>{if(!window.Peer)return rej(new Error('nopeer'));
  const ice=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}];
  let pr=new Peer(host?'lazurit-rts-'+code:undefined,{config:{iceServers:ice}});const L={},pf=[];let conns=[],ok=false;const openN=()=>conns.filter(c=>c.open).length;
- const bind=c=>{conns.push(c);c.on('open',()=>pf.forEach(f=>f(openN())));c.on('data',m=>{if(m&&L[m.t])L[m.t].forEach(f=>f(m.d))});c.on('close',()=>{conns=conns.filter(x=>x!==c);pf.forEach(f=>f(openN()))});c.on('error',()=>{})};
+ const bind=c=>{conns.push(c);c.on('open',()=>pf.forEach(f=>f(openN())));c.on('data',m=>{c._rx=Date.now();if(m&&L[m.t])L[m.t].forEach(f=>f(m.d))});c.on('close',()=>{conns=conns.filter(x=>x!==c);pf.forEach(f=>f(openN()))});c.on('error',()=>{})};
  const api={kind:'peer',send:(t,d)=>{for(const c of conns)if(c.open)try{c.send({t,d})}catch(e){}},on:(t,f)=>{(L[t]||(L[t]=[])).push(f)},onPeers:f=>pf.push(f),close:()=>{try{pr.destroy()}catch(e){}},open:openN,
+  wake:()=>{try{if(!pr.destroyed&&pr.disconnected)pr.reconnect()}catch(e){}},
+  dial:id=>{const n=Date.now();if(pr.destroyed){api.rejoin(id);return}if(pr.disconnected){try{pr.reconnect()}catch(e){}return}
+   for(const c of conns.filter(c=>c.peer===id)){if(n-(c._t0||0)<9000||c._rx&&n-c._rx<4000)return;try{c.close()}catch(e){}conns=conns.filter(x=>x!==c)}
+   try{const c=pr.connect(id,{reliable:true});if(c){c._t0=n;bind(c)}}catch(e){}},
   /* host migration: take over the room under a new id, or connect to the new host */
   rehost:id=>new Promise((ok2,no)=>{const np=new Peer(id,{config:{iceServers:ice}});let up=0;
    np.on('open',()=>{up=1;const old=pr;pr=np;for(const c of conns)try{c.close()}catch(e){}conns=[];try{old.destroy()}catch(e){}ok2()});
-   np.on('connection',c=>{if(pr===np&&conns.length<16)bind(c)});
+   np.on('connection',c=>{if(pr===np&&openN()<16)bind(c)});
    np.on('error',e=>{if(!up){try{np.destroy()}catch(_){}no(e)}});setTimeout(()=>{if(!up){try{np.destroy()}catch(_){}no(new Error('timeout'))}},12000)}),
   rejoin:id=>{const n=Date.now(),fresh=c=>c.open||n-(c._t0||0)<4000;for(const c of conns)if(!fresh(c))try{c.close()}catch(e){}conns=conns.filter(fresh);
    if(conns.some(c=>c.peer===id))return;
    const go=()=>{try{const c=pr.connect(id,{reliable:true});if(c){c._t0=Date.now();bind(c)}}catch(e){}};
    if(pr.destroyed){pr=new Peer(undefined,{config:{iceServers:ice}});pr.on('open',go);pr.on('error',()=>{})}else if(pr.disconnected){try{pr.reconnect()}catch(e){}setTimeout(go,1500)}else go()}};
  pr.on('open',()=>{ok=true;if(!host)bind(pr.connect('lazurit-rts-'+code,{reliable:true}));res(api)});
- pr.on('connection',c=>{if(host&&conns.length<16)bind(c)});
- pr.on('error',e=>{if(!ok)rej(e);else mpSt('Aloqa xatosi: '+e.type)});setTimeout(()=>{if(!ok)rej(new Error('timeout'))},12000)})}
+ pr.on('connection',c=>{if(host&&openN()<16)bind(c)});
+ pr.on('error',e=>{if(!ok)rej(e);else if(!(e.type==='peer-unavailable'&&(RJ.s||MP.on)))mpSt('Aloqa xatosi: '+e.type)});setTimeout(()=>{if(!ok)rej(new Error('timeout'))},12000)})}
 function trBC(code){const ch=new BroadcastChannel('lz-'+code),L={},pf=[];let last=0;ch.onmessage=e=>{const m=e.data;if(m.t==='_p'){const was=last;last=Date.now();if(!was)pf.forEach(f=>f(1));return}if(L[m.t])L[m.t].forEach(f=>f(m.d))};
  const iv=setInterval(()=>{ch.postMessage({t:'_p'});if(last&&Date.now()-last>3000){last=0;pf.forEach(f=>f(0))}},1000);
  return{kind:'bc',send:(t,d)=>ch.postMessage({t,d:JSON.parse(JSON.stringify(d))}),on:(t,f)=>{(L[t]||(L[t]=[])).push(f)},onPeers:f=>pf.push(f),close:()=>{clearInterval(iv);ch.close()}}}
@@ -2974,7 +3039,7 @@ function mpUI(resume){const box=$('mpBox');if(!box)return;if(resume){box.remove(
   try{MP.tr=await getTr(code,true)}catch(e){mpSt("Aloqa o'rnatilmadi. Internetni tekshiring va qayta urinib ko'ring.");return}
   MP.code=code;MP.h=true;MP.g=false;MP.gid='h';MP.pl=[{g:'h',nick:lobNick(),nat:natPick,seen:Date.now()}];$('mpCodeShow').textContent=code.toUpperCase();
   MP.tr.on('hi',d=>{if(!d||!NAT[d.nat]||typeof d.g!=='string')return;const g=d.g.slice(0,16);
-   if(MP.on){if(MP.gt[g]!==undefined){mpSeen(g);MP.tr.send('go',MP.goMsg)}else MP.tr.send('full',{g,s:1});return}
+   if(MP.on){if(!MP.h)return;if(MP.gt[g]!==undefined){mpSeen(g);MP.tr.send('go',rjGo())}else MP.tr.send('full',{g,s:1});return}
    let p=MP.pl.find(x=>x.g===g);if(!p){if(MP.pl.length>=8){MP.tr.send('full',{g});return}p={g};MP.pl.push(p);snd('ready')}p.nick=String(d.nick||'').slice(0,16)||'?';p.nat=d.nat;p.lk=lookSan(d.lk);p.seen=Date.now();mpRos()});
   MP.tr.on('pg',d=>{if(d&&MP.h&&MP.on&&typeof d.g==='string'&&(d.ep|0)===MIG.ep)mpSeen(d.g)});
   MP.tr.on('cm',d=>{if(MP.h&&MP.on&&started&&!over&&d)try{hostCmd(d)}catch(e){console.warn(e)}});
@@ -2984,10 +3049,10 @@ function mpUI(resume){const box=$('mpBox');if(!box)return;if(resume){box.remove(
  const st=$('mpStart');if(st)st.onclick=()=>{if(MP.h&&MP.tr&&!MP.on)mpBegin()};
  $('mpJoin').onclick=async()=>{const code=($('mpCode').value||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(code.length<4){mpSt('4 belgili kodni kiriting');return}mpSt('Ulanmoqda...');
   try{MP.tr=await getTr(code,false)}catch(e){mpSt("Xona topilmadi yoki aloqa yo'q. Kodni tekshiring.");return}
-  MP.code=code;MP.h=false;MP.gid=Math.random().toString(36).slice(2,10);MP.inRos=false;
+  MP.code=code;MP.h=false;MP.gid=RJ.gid||Math.random().toString(36).slice(2,10);rjJoined();MP.inRos=false;
   MP.tr.on('ros',d=>{if(MP.on||!d||!Array.isArray(d.pl))return;MP.inRos=d.pl.some(p=>p.g===MP.gid);if(MP.inRos)mpRosDraw(d.pl)});
-  MP.tr.on('full',d=>{if(!d||d.g!==MP.gid||MP.on)return;const m=d.s?"Bu o'yin allaqachon boshlangan.":"Xona to'la: 8 o'yinchi bor.";mpLeave();mpSt(m)});
-  MP.tr.on('go',d=>{if(MP.on||!d||!d.nats||!NAT[d.nats[0]])return;const me=d.map&&d.map[MP.gid];if(!(me>0))return;ME=me;MP.on=true;MP.g=true;MP.h=false;MP.seed=d.seed;MP.nats=d.nats;NT=Math.max(2,Math.min(8,d.nt||2));MP.lk=[0,1,2,3,4,5,6,7].map(t=>lookSan((Array.isArray(d.lk)?d.lk:[])[sw(t)]));const sd=d.side||[0,1,2,3,4,5,6,7];SIDE=[0,1,2,3,4,5,6,7].map(t=>sd[sw(t)]??t);const hm=d.hum||2;HUM=[0,1,2,3,4,5,6,7].map(t=>sw(t)<hm);startGuest()});
+  MP.tr.on('full',d=>{if(!d||d.g!==MP.gid||MP.on)return;if(RJ.s&&RJ.s.mode==='e')return;const m=d.s?"Bu o'yin allaqachon boshlangan.":"Xona to'la: 8 o'yinchi bor.";mpLeave();mpSt(m)});
+  MP.tr.on('go',d=>{if(MP.on||!d||!d.nats||!NAT[d.nats[0]])return;const me=d.gt&&d.gt[MP.gid]!==undefined?d.gt[MP.gid]|0:d.map&&d.map[MP.gid];if(!(me>0)&&!(d.gt&&me===0))return;ME=me;MP.on=true;MP.g=true;MP.h=false;MP.seed=d.seed;MP.nats=d.nats;NT=Math.max(2,Math.min(8,d.nt||2));MP.lk=[0,1,2,3,4,5,6,7].map(t=>lookSan((Array.isArray(d.lk)?d.lk:[])[sw(t)]));const sd=d.side||[0,1,2,3,4,5,6,7];SIDE=[0,1,2,3,4,5,6,7].map(t=>sd[sw(t)]??t);const hm=d.hum||2;HUM=[0,1,2,3,4,5,6,7].map(t=>sw(t)<hm);if(Array.isArray(d.hu))HUM=HUM.map((_,t)=>!!d.hu[sw(t)]);HUM[0]=true;startGuest();if(d.rj)rjEntered(d)});
   MP.tr.on('st',d=>{if(MP.g&&started&&(d.ep|0)===MIG.ep)gApplyE(d)});MP.tr.on('ss',d=>{if(MP.g&&started&&(d.ep|0)===MIG.ep)gApplyS(d)});MP.tr.on('sx',d=>{if(MP.g&&started&&(d.ep|0)===MIG.ep)gApplyX(d)});MP.tr.on('uf',d=>{if(MP.g&&started&&(d.ep|0)===MIG.ep)ufoRecv(d)});
   MP.tr.on('end',d=>{if(MP.g&&!over){over=true;showEnd(d.side===SIDE[0])}});MP.tr.onPeers(mpPeers);
   MP.tr.on('bye',d=>{if(!d||!d.h)return;if(MP.on)mpBye(d);else{mpLeave();mpSt('Xost xonani yopdi.')}});
@@ -3205,14 +3270,15 @@ function mpWaitShow(txt){let b=$('mpWait');if(!txt){if(b)b.remove();return}if(!b
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 let mpGone=0;
 function mpPeers(n){if(!MP.on||!started||over||MP.h)return;if(n>0){mpGone=0;return}if(!mpGone)mpGone=performance.now()}
-function mpStop(title,msg){mpWaitShow(null);if(MP.h){MP.on=false;MP.h=false;HUM[1]=false;mpKeep(false);toast(msg)}
- else{over=true;mpKeep(false);const o=$('ov');o.classList.remove('off');$('card').innerHTML=`<div class="res" style="color:var(--foe)">${title}</div><p>${msg}</p><div style="margin-top:18px"><button class="go" id="again">Bosh menyu</button></div>`;$('again').onclick=()=>{mpLeave();showStart(false)}}}
-function mpBye(d){if(!MP.on||!started||over||MP.h)return;if(d&&(d.ep|0)!==MIG.ep)return;mpGone=0;if(migStart())return;mpStop("Xost chiqdi","Xost o'yindan chiqdi. Jang yakunlandi.")}
+function mpStop(title,msg){if(MP.h)rjClear();else RJ.cut=1;mpWaitShow(null);if(MP.h){MP.on=false;MP.h=false;HUM[1]=false;mpKeep(false);toast(msg)}
+ else{over=true;mpKeep(false);const o=$('ov');o.classList.remove('off');$('card').innerHTML=`<div class="res" style="color:var(--foe)">${title}</div><p>${msg}</p><div style="margin-top:18px"><button class="go" id="again">Bosh menyu</button> <button class="btn" id="rjAgain">Qayta ulanish</button></div>`;$('again').onclick=()=>{mpLeave();showStart(false)};$('rjAgain').onclick=()=>{const s=rjLoad();mpLeave();showStart(false);if(s)rjEnter(s)}}}
+function mpBye(d){if(!MP.on||!started||over||MP.h)return;if(d&&(d.ep|0)!==MIG.ep)return;mpGone=0;RJ.s=null;RJ.until=0;if(migStart())return;mpStop("Xost chiqdi","Xost o'yindan chiqdi. Jang yakunlandi.")}
 function mpByeSend(){try{if(MP.tr&&MP.on)MP.tr.send('bye',MP.h?{h:1,ep:MIG.ep}:{g:MP.gid})}catch(e){}}
 function exitGame(){saveGame();mpByeSend();setTimeout(()=>{try{if(MP.tr)MP.tr.close()}catch(_){}location.reload()},MP.on?400:0)}
 setInterval(()=>{if(!MP.on||!started||over){mpWaitShow(null);return}const n=performance.now();
  if(MP.h){let msg=null,any=false;const now=Date.now();for(const g in MP.gt){if(g===MP.gid)continue;const t=sw(MP.gt[g]);if(!HUM[t])continue;any=true;const w=(now-(MP.seen[g]||now))/1000;if(w>=MPWAIT){mpGuestGone(g);continue}if(w>6&&!msg)msg=lobEsc(mpNick(g))+": aloqa uzildi. Kutyapmiz"+` <b>${mmss(MPWAIT-w)}</b>`}mpWaitShow(msg);return}
  if(MIG.busy){mpWaitShow(migMsg());return}
+ if(rjBusy()){mpWaitShow(rjMsg());return}
  const silent=MP.rx?(n-MP.rx)/1000:0,gone=mpGone?(n-mpGone)/1000:0,w=Math.max(gone,silent>3?silent:0),can=migCan(),lim=can?(gone>=3&&silent>=3?3:MIGW):MPWAIT;
  if(w<=0){mpWaitShow(null);return}
  if(w>=lim){if(can&&migStart())return;mpStop('Aloqa uzildi',"Xost bilan aloqa tiklanmadi.");return}
