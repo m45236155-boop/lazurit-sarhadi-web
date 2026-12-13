@@ -1043,7 +1043,7 @@ const FLAG={},FLAGC={};function mkFlag(n){const c=document.createElement('canvas
  else if(n==='mod'){g.fillStyle='#1d5a3c';g.fillRect(0,0,90,60);g.strokeStyle='#d9b54a';g.lineWidth=2;g.strokeRect(3,3,84,54);g.fillStyle='#e6c25a';g.textAlign='center';g.font='bold 9px sans-serif';g.fillText("O'ZBEKISTON",45,24);g.fillText('RESPUBLIKASI',45,35);g.font='bold 8px sans-serif';g.fillText('QUROLLI KUCHLARI',45,47);g.textAlign='start'}
  FLAGC[n]=c;return FLAG[n]=c.toDataURL()}
 function showStart(resume){const o=$('ov');o.classList.remove('off');
- $('card').innerHTML=`${langSel()}<div class="kick"><i></i>Zamonaviy urush strategiyasi</div><h1>Lazurit Sarhadi<span class="vbadge">v1.32.0</span></h1><div class="newbox"><b>Yangi:</b> <span>Bir bazadagi 2 ta kazarma, zavod yoki aviabaza endi bir vaqtda ishlaydi: ishlab chiqarish tezlashadi. Boshqa bazadagi binoni ikki marta bosing: u asosiy bo'ladi va qo'shinlar o'sha yerdan chiqadi. Ko'chma shtabni ikki marta bossangiz, shtabga aylanadi. Onlayn o'yinda xost chiqib ketsa ham jang to'xtamaydi: boshqa o'yinchi xost bo'ladi va hamma o'ynashda davom etadi. Ovozli chat endi mobil internetda ham ishlaydi: to'g'ridan-to'g'ri ulanib bo'lmasa, ovoz o'yin aloqasi orqali boradi. Tuzatildi: onlayn o'yinda qo'shilgan o'yinchi beton devor qo'yganda boshqa binolar ko'rinib, o'yin qotib qolardi. Telefon qo'ng'irog'i yoki boshqa ilovadan keyin onlayn jangga avtomatik qaytasiz; o'yinni yopib qayta ochsangiz, menyuda "Jangga qaytish" tugmasi chiqadi.</span><div class="nbpic"><svg viewBox="0 0 150 84" aria-hidden="true"><rect width="150" height="84" fill="#26341f"/><rect x="108" width="42" height="84" fill="#141b21"/><rect x="111" y="4" width="36" height="14" rx="2" fill="#0b0f13"/><rect x="111" y="22" width="36" height="28" rx="2" fill="#000"/><rect x="4" y="4" width="16" height="14" rx="3" fill="#0b0f13" stroke="#4fd8c4" stroke-width="1.5"/><path d="M8 8h8v5h-5l-3 2z" fill="none" stroke="#cfe3ec" stroke-width="1.2"/><rect x="23" y="4" width="14" height="14" rx="3" fill="#0b0f13" stroke="#4fd8c4" stroke-width="1.5"/><rect x="28.5" y="6.5" width="3" height="6" rx="1.5" fill="#cfe3ec"/><path d="M27 11a3 3 0 0 0 6 0M30 14v2" fill="none" stroke="#cfe3ec" stroke-width="1"/><circle cx="20.5" cy="11" r="15" fill="none" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M60 46 38 22" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/><path d="M38 22l1 7M38 22l7 1" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/><rect x="44" y="52" width="16" height="12" fill="#8a7f68"/><circle cx="76" cy="40" r="2" fill="#2fd0bc"/><circle cx="82" cy="44" r="2" fill="#2fd0bc"/></svg><span>Chat va mikrofon tugmalari shu yerda, faqat onlayn jang boshlangach chiqadi</span></div></div><p class="note" style="margin-top:6px">Razvedkachi egallagan zavod, kazarma yoki aviabaza endi o'sha davlatning o'z texnikasini ham chiqaradi (ro'yxatda qizil davlat belgisi bilan).</p><p class="note" style="font-size:11px;opacity:.7;margin-top:6px">Texnika nomlari to'qima. O'yin hech bir ishlab chiqaruvchi, kompaniya yoki davlat idorasi bilan bog'liq emas va ular tomonidan qo'llab-quvvatlanmaydi.</p>${!resume?`<button class="go gotut${localStorage.getItem('lz_tut_done')?'':' new'}" id="goTut">O'rganish<small>Yangi o'yinchilar uchun: asoslar 3 daqiqada</small></button>`:''}${!resume&&saveInfo()?`<button class="go gores" id="goRes">Jangni davom ettirish<small>${saveInfo()}</small></button>`:''}<p>Sarhaddagi lazurit konlari uchun zamonaviy urush. Davlatingizni tanlang: baza quring, kristall yig'ing, piyoda, tank, artilleriya, PVO, dron va samolyotlardan armiya tuzing va raqib bazasini yo'q qiling.</p>
+ $('card').innerHTML=`${langSel()}<div class="kick"><i></i>Zamonaviy urush strategiyasi</div><h1>Lazurit Sarhadi<span class="vbadge">v1.33.0</span></h1><div class="newbox"><b>Yangi:</b> <span>Bir bazadagi 2 ta kazarma, zavod yoki aviabaza endi bir vaqtda ishlaydi: ishlab chiqarish tezlashadi. Boshqa bazadagi binoni ikki marta bosing: u asosiy bo'ladi va qo'shinlar o'sha yerdan chiqadi. Ko'chma shtabni ikki marta bossangiz, shtabga aylanadi. Onlayn o'yinda xost chiqib ketsa ham jang to'xtamaydi: boshqa o'yinchi xost bo'ladi va hamma o'ynashda davom etadi. Ovozli chat endi mobil internetda ham ishlaydi: to'g'ridan-to'g'ri ulanib bo'lmasa, ovoz o'yin aloqasi orqali boradi. Tuzatildi: onlayn o'yinda qo'shilgan o'yinchi beton devor qo'yganda boshqa binolar ko'rinib, o'yin qotib qolardi. Telefon qo'ng'irog'i yoki boshqa ilovadan keyin onlayn jangga avtomatik qaytasiz; o'yinni yopib qayta ochsangiz, menyuda "Jangga qaytish" tugmasi chiqadi.</span><div class="nbpic"><svg viewBox="0 0 150 84" aria-hidden="true"><rect width="150" height="84" fill="#26341f"/><rect x="108" width="42" height="84" fill="#141b21"/><rect x="111" y="4" width="36" height="14" rx="2" fill="#0b0f13"/><rect x="111" y="22" width="36" height="28" rx="2" fill="#000"/><rect x="4" y="4" width="16" height="14" rx="3" fill="#0b0f13" stroke="#4fd8c4" stroke-width="1.5"/><path d="M8 8h8v5h-5l-3 2z" fill="none" stroke="#cfe3ec" stroke-width="1.2"/><rect x="23" y="4" width="14" height="14" rx="3" fill="#0b0f13" stroke="#4fd8c4" stroke-width="1.5"/><rect x="28.5" y="6.5" width="3" height="6" rx="1.5" fill="#cfe3ec"/><path d="M27 11a3 3 0 0 0 6 0M30 14v2" fill="none" stroke="#cfe3ec" stroke-width="1"/><circle cx="20.5" cy="11" r="15" fill="none" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M60 46 38 22" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/><path d="M38 22l1 7M38 22l7 1" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/><rect x="44" y="52" width="16" height="12" fill="#8a7f68"/><circle cx="76" cy="40" r="2" fill="#2fd0bc"/><circle cx="82" cy="44" r="2" fill="#2fd0bc"/></svg><span>Chat va mikrofon tugmalari shu yerda, faqat onlayn jang boshlangach chiqadi</span></div></div><p class="note" style="margin-top:6px">Razvedkachi egallagan zavod, kazarma yoki aviabaza endi o'sha davlatning o'z texnikasini ham chiqaradi (ro'yxatda qizil davlat belgisi bilan).</p><p class="note" style="font-size:11px;opacity:.7;margin-top:6px">Texnika nomlari to'qima. O'yin hech bir ishlab chiqaruvchi, kompaniya yoki davlat idorasi bilan bog'liq emas va ular tomonidan qo'llab-quvvatlanmaydi.</p>${!resume?`<button class="go gotut${localStorage.getItem('lz_tut_done')?'':' new'}" id="goTut">O'rganish<small>Yangi o'yinchilar uchun: asoslar 3 daqiqada</small></button>`:''}${!resume&&saveInfo()?`<button class="go gores" id="goRes">Jangni davom ettirish<small>${saveInfo()}</small></button>`:''}<p>Sarhaddagi lazurit konlari uchun zamonaviy urush. Davlatingizni tanlang: baza quring, kristall yig'ing, piyoda, tank, artilleriya, PVO, dron va samolyotlardan armiya tuzing va raqib bazasini yo'q qiling.</p>
  ${resume?'':`<div class="nats">${Object.entries(NAT).map(([k,N])=>`<button class="nat${k===natPick?' on':''}" data-n="${k}"><span class="fl"><img alt="" src="${FLAG[k]||mkFlag(k)}">${k==='uz'?`<img alt="Turon" src="${FLAG.turon||mkFlag('turon')}"><img alt="Amir Temur bayrog'i" src="${FLAG.temur||mkFlag('temur')}"><img alt="Qurolli Kuchlar bayrog'i" src="${FLAG.mod||mkFlag('mod')}">`:''}</span><b>${N.n}</b><small>${N.bonus}</small><small class="eq">${N.u.mbt} · ${N.u.heli} · ${N.u.bmb}</small></button>`).join('')}</div>`}
  <div class="roster">${['mbt','ifv','arty','mlrs','sam','drone','heli','ftr','bmb'].map(k=>`<img alt="" title="${U[k].n}" src="${ICON[k]}">`).join('')}</div>
  ${resume?'':`<div class="diff">${Object.entries(DIFF).map(([k,d])=>`<button class="btn${k===diff?' on':''}" data-d="${k}">${d.n}</button>`).join('')}</div>`}
@@ -2674,18 +2674,18 @@ function R_fin(b,k,root,tip,z,th,col,lean){lean=lean||0;const ring=(le,ch,y,zz)=
 // round lathe part along X (nose cones, nozzles, pods): pts [[r,x]...]
 function R_latheX(b,k,pts,x,y,z,col,o){o=o||{};const g=new THREE.LatheGeometry(pts.map(([r,xx])=>new THREE.Vector2(Math.max(r,.0005),xx)),o.seg||12);g.rotateZ(-Math.PI/2);b.put(k,g,col,x,y,z,o)}
 // tyre with rim and hub, axle along Z
-function R_tyre(b,x,y,z,r,w,o){o=o||{};const s=o.seg||11,rr=r*.62,h=w/2;
+function R_tyre(b,x,y,z,r,w,o){o=o||{};const s=o.seg||20,rr=r*.62,h=w/2;
  const g=new THREE.LatheGeometry([[rr,-h],[r*.92,-h],[r,-h*.55],[r,h*.55],[r*.92,h],[rr,h]].map(([a,c])=>new THREE.Vector2(a,c)),s);g.rotateX(Math.PI/2);b.put('r',g,0x1c1c1c,x,y,z,{uvs:6});
  const side=Math.sign(z)||1;
  b.put('m',new THREE.CylinderGeometry(rr,rr,w*.9,s,1,true).rotateX(Math.PI/2),o.rim||0x4a4d47,x,y,z);b.put('m',new THREE.CircleGeometry(rr,s).rotateY(side<0?Math.PI:0).translate(0,0,w*.42*side),o.rim||0x4a4d47,x,y,z);
- b.put('m',new THREE.CylinderGeometry(rr*.45,rr*.55,w*.25,6,1).rotateX(Math.PI/2),0x2c2e2b,x,y,z+side*w*.5)}
+ b.put('m',new THREE.CylinderGeometry(rr*.38,rr*.48,w*.2,12,1).rotateX(Math.PI/2),0x2c2e2b,x,y,z+side*w*.5);for(let i=0;i<6;i++){const a=i/6*Math.PI*2;b.put('m',new THREE.CylinderGeometry(rr*.07,rr*.07,w*.12,5).rotateX(Math.PI/2),0x7a7d78,x+Math.cos(a)*rr*.62,y+Math.sin(a)*rr*.62,z+side*w*.47)}}
 // track run (side profile loop, extruded), road wheels, idler, sprocket, return rollers; returns nothing
 function R_tracks(b,L,W,o){o=o||{};const tw=o.tw||.13,h=o.h||.24,rw=o.rw||6,wr=o.wr||.062,fx=L/2,y0=0;
  const pts=[];const arc=(cx,cy,r,a0,a1,n)=>{for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;pts.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}};
  const ir=.06,sr=.065;arc(fx-ir,h-ir-.035,ir,-.9,Math.PI/2,5);arc(-fx+sr,h-sr-.03,sr,Math.PI/2,Math.PI+.9,5);
  const bx0=-fx+.13,bx1=fx-.12;pts.push([bx0,y0],[bx1,y0]);
  for(const s of[-1,1]){const z=s*(W/2-tw/2);b.prof('r',pts,tw,0,0,z,0x252623,{uvs:9});
-  for(let i=0;i<rw;i++){const x=bx0+.01+i*(bx1-bx0-.02)/(rw-1);b.put('m',new THREE.CylinderGeometry(wr,wr,.03,10).rotateX(Math.PI/2),0x3f423c,x,wr+.006,z+s*(tw/2-.005));b.put('m',new THREE.CircleGeometry(wr*.4,6).rotateY(s<0?Math.PI:0).translate(0,0,s*.0175),0x2a2c28,x,wr+.006,z+s*(tw/2-.005))}
+  for(let i=0;i<rw;i++){const x=bx0+.01+i*(bx1-bx0-.02)/(rw-1);b.put('m',new THREE.CylinderGeometry(wr,wr,.03,16).rotateX(Math.PI/2),0x3f423c,x,wr+.006,z+s*(tw/2-.005));b.put('m',new THREE.CircleGeometry(wr*.4,6).rotateY(s<0?Math.PI:0).translate(0,0,s*.0175),0x2a2c28,x,wr+.006,z+s*(tw/2-.005))}
   b.put('m',new THREE.CylinderGeometry(ir*.82,ir*.82,.03,10).rotateX(Math.PI/2),0x3f423c,fx-ir,h-ir-.035,z+s*(tw/2-.005));
   b.put('m',new THREE.CylinderGeometry(sr*.85,sr*.85,.034,10).rotateX(Math.PI/2),0x34362f,-fx+sr,h-sr-.03,z+s*(tw/2-.005));
   b.put('m',new THREE.CylinderGeometry(sr*.45,sr*.45,.04,6).rotateX(Math.PI/2),0x22231f,-fx+sr,h-sr-.03,z+s*(tw/2));
@@ -2891,17 +2891,294 @@ function U3R(k){const b=MB(),t=MB();let tp=[0,0,0],T2=true;const old=U3(k),ex=ol
  default:return null}
  return{b,t:T2?t:null,tp,ex}}
 
-function tpl(k,team){const key=k+'|'+team;if(TPL[key])return TPL[key];const m=B[k]?B3(k):(U3R(k)||U3(k));const body=U[k]&&U[k].ak?alienBody(U[k].ak,team):mesh(m.b.P,team),tur=m.t?mesh(m.t.P,team):null;
+/* ---- v1.31 lifelike infantry: real human proportions, smooth tapered limbs, face, helmet, gear ---- */
+// Built in metres for a 1.80 m soldier, then scaled to game size (H_S). Faces +X, +Z is the soldier's right side.
+const H_S=.25,H_LOW=typeof MOB!=='undefined'&&MOB;// phones: skip limb smoothing
+// tube along a polyline; each point [x,y,z,rFwd,rSide] (metres); smooth normals; n sides
+function H_tube(b,key,pts,col,n,o){n=n||10;if(pts.length>3&&!H_LOW)pts=H_smooth(pts,1);const rings=[],up=new THREE.Vector3(),t=new THREE.Vector3(),a=new THREE.Vector3(),c=new THREE.Vector3(),P=pts.map(p=>new THREE.Vector3(p[0],p[1],p[2]));
+ for(let i=0;i<P.length;i++){const p0=P[Math.max(0,i-1)],p1=P[Math.min(P.length-1,i+1)];t.subVectors(p1,p0).normalize();
+  // side axis = world Z projected off the tangent (falls back to X for tubes running along Z)
+  up.set(0,0,1);if(Math.abs(t.z)>.9)up.set(1,0,0);a.copy(up).addScaledVector(t,-up.dot(t)).normalize();c.crossVectors(t,a).normalize();
+  const[, , ,rf,rs]=pts[i],r=[];for(let j=0;j<n;j++){const q=j/n*Math.PI*2,ca=Math.cos(q),sa=Math.sin(q);
+   r.push([(P[i].x+a.x*sa*rs+c.x*ca*rf)*H_S,(P[i].y+a.y*sa*rs+c.y*ca*rf)*H_S,(P[i].z+a.z*sa*rs+c.z*ca*rf)*H_S])}rings.push(r)}
+ b.put(key,R_loft(rings,o),col,0,0,0,o)}
+// ellipsoid (metres)
+function H_ell(b,key,rx,ry,rz,x,y,z,col,o){o=o||{};b.put(key,new THREE.SphereGeometry(1,o.seg||14,o.seg2||10,0,Math.PI*2,0,o.half?Math.PI/2:Math.PI).scale(rx*H_S,ry*H_S,rz*H_S),col,x*H_S,y*H_S,z*H_S,o)}
+// rounded box (metres)
+function H_box(b,key,w,h,d,x,y,z,col,o){o=o||{};const r=(o.r==null?Math.min(w,h,d)*.3:o.r)*H_S;b.put(key,H_rb(w*H_S,h*H_S,d*H_S,r),col,x*H_S,y*H_S,z*H_S,o)}
+const H_RB={};
+function H_rb(w,h,d,r){const k=[w,h,d,r].map(v=>v.toFixed(4)).join();if(H_RB[k])return H_RB[k].clone();
+ const g=new THREE.BoxGeometry(w,h,d,2,2,2),p=g.attributes.position,iw=w/2-r,ih=h/2-r,id=d/2-r,v=new THREE.Vector3();
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const cx=Math.max(-iw,Math.min(iw,v.x)),cy=Math.max(-ih,Math.min(ih,v.y)),cz=Math.max(-id,Math.min(id,v.z)),dx=v.x-cx,dy=v.y-cy,dz=v.z-cz,l=Math.hypot(dx,dy,dz)||1;p.setXYZ(i,cx+dx/l*r,cy+dy/l*r,cz+dz/l*r)}
+ g.computeVertexNormals();H_RB[k]=g;return g.clone()}
+function H_cyl(b,key,r,len,x,y,z,col,o){o=o||{};b.put(key,new THREE.CylinderGeometry(r*H_S,(o.r2||r)*H_S,len*H_S,o.seg||10),col,x*H_S,y*H_S,z*H_S,o)}
+// barrel-like cylinder along +X starting at x
+function H_bar(b,key,r,len,x,y,z,col,o){o=o||{};b.put(key,new THREE.CylinderGeometry(r*H_S,(o.r2||r)*H_S,len*H_S,o.seg||8).rotateZ(-Math.PI/2).translate(len/2*H_S,0,0),col,x*H_S,y*H_S,z*H_S,o)}
+
+const H_TYPES={inf:1,atg:1,snp:1,mnp:1,med:1,thf:1,sap:1,rzv:1};
+function H3(k){if(k==='hv'&&typeof R_body==='function')return H_hv();if(k==='dog'&&typeof R_loft==='function')return H_dog();if(!H_TYPES[k]||typeof R_loft!=='function')return null;
+ if(!MT.sk)MT.sk=std({map:TX.grime,vertexColors:true,roughness:.6,metalness:0});
+ if(!MT.fb)MT.fb=std({map:TX.grime,vertexColors:true,roughness:.9,metalness:0});
+ if(!MT.gn)MT.gn=std({map:TX.grime,vertexColors:true,roughness:.36,metalness:.55});
+ const b=MB(),L=MB(),ex={inf:1,hip:.93*H_S,hz:.1*H_S};
+ const SK=[0xa88670,0x96755f,0xb49580,0x7a5c4a][(k.charCodeAt(0)*7+k.charCodeAt(1))%4],SKD=new THREE.Color(SK).multiplyScalar(.72).getHex();
+ const civ=k==='thf',SKB=new THREE.Color(SK).lerp(new THREE.Color(0x4a4440),.3).getHex();
+ const UNI=civ?0x6b5a44:0xffffff,UNI2=civ?0x3e3a36:0xeeeeee,VEST=civ?0x4a3a2a:0x4b513c,VEST2=0x3c4131,BOOT=0x2a2622,GLV=0x2e2b26,GUN=0x1d1e1e,GUN2=0x2b2c2a;
+ const U_=civ?'r':'c';// uniform cloth: team camo; the spy wears civilian clothes
+ /* --- legs: thigh (origin at the hip joint) and shin (origin at the knee) so the knee bends when walking --- */
+ const KN=-.43,S_=MB();
+ H_tube(L,U_,[[0,.07,0,.085,.09],[.005,-.04,0,.1,.094],[.02,-.22,0,.084,.08],[.03,-.38,0,.066,.064],[.03,-.46,0,.062,.06]],UNI2,8);
+ H_box(L,U_,.075,.1,.035,.015,-.15,.083,UNI2,{r:.014});H_box(L,U_,.08,.02,.04,.015,-.095,.085,0x9a9a9a,{r:.008});// cargo pocket and flap
+ H_tube(S_,U_,[[.03,-.39-KN,0,.064,.062],[.02,-.47-KN,0,.062,.058],[-.008,-.58-KN,0,.068,.06],[0,-.7-KN,0,.056,.052],[.005,-.77-KN,0,.06,.056]],UNI2,8);
+ H_tube(S_,U_,[[.005,-.745-KN,0,.064,.06],[.005,-.775-KN,0,.06,.057]],UNI2,8);// trousers bloused over the boot
+ H_box(S_,'r',.03,.085,.075,.065,-.44-KN,0,0x26281f,{r:.012});H_box(S_,'r',.012,.03,.06,.082,-.44-KN,0,0x1a1b17,{r:.004});// knee pad with strap
+ H_tube(S_,'r',[[0,-.77-KN,0,.05,.047],[0,-.86-KN,0,.052,.048]],BOOT,8);
+ H_tube(S_,'r',[[-.06,-.885-KN,0,.042,.046],[0,-.88-KN,0,.052,.051],[.1,-.895-KN,0,.036,.049],[.17,-.905-KN,0,.023,.041]],BOOT,8);
+ for(let i=0;i<3;i++)H_box(S_,'r',.006,.004,.06,.06+i*.03,-.85-KN+i*-.008,0,0x4a4238,{r:.001});// laces
+ H_box(S_,'r',.28,.025,.1,.05,-.92-KN,0,0x161412,{r:.008});ex.leg=L;ex.shin=S_;ex.knee=KN*H_S;
+ /* --- pelvis and torso --- */
+ H_tube(b,U_,[[0,.86,0,.09,.13],[0,.93,0,.12,.18],[.005,1.03,0,.11,.155],[.012,1.15,0,.125,.165],[.01,1.27,0,.135,.185],[0,1.37,0,.12,.2],[-.01,1.44,0,.085,.15],[-.005,1.48,0,.05,.07]],UNI,12);
+ // belt with buckle and pouches
+ H_tube(b,'r',[[0,.975,0,.123,.177],[0,1.015,0,.12,.172]],0x2a2b24,14);H_box(b,'gn',.012,.035,.05,.122,.995,0,0x5d5e58,{r:.004});
+ for(const z of[-.13,.13])H_box(b,'r',.06,.08,.05,.04,.96,z,VEST2,{r:.012});
+ /* --- plate carrier: front/back plates, shoulder straps, magazine pouches --- */
+ if(!civ){H_box(b,'r',.07,.3,.3,.085,1.24,0,VEST,{r:.03});H_box(b,'r',.06,.32,.3,-.1,1.25,0,VEST,{r:.03});
+  for(const z of[-.15,.15])H_tube(b,'r',[[.08,1.38,z*.85,.02,.03],[.02,1.45,z,.02,.032],[-.07,1.38,z*.85,.02,.03]],VEST,6);
+  for(const z of[-.085,0,.085])H_box(b,'r',.05,.11,.075,.135,1.15,z,VEST2,{r:.014});
+  H_box(b,'r',.03,.05,.12,.128,1.32,0,0x2f3327,{r:.01});// admin pouch
+  H_box(b,'gn',.02,.04,.03,.13,1.33,-.11,0x26272a,{r:.006});// radio on chest
+ }else{// civilian jacket collar and bag strap
+  H_tube(b,'r',[[-.02,1.44,-.07,.06,.03],[.06,1.43,0,.03,.08],[-.02,1.44,.07,.06,.03]],VEST,6);H_tube(b,'r',[[.11,1.38,.15,.012,.03],[.13,1.15,0,.012,.03],[.09,.98,-.16,.012,.03]],0x2b2520,6)}
+ /* --- neck and head --- */
+ H_tube(b,U_,[[-.01,1.45,0,.08,.085],[-.005,1.51,0,.065,.07]],UNI2,12);// jacket collar
+ H_ell(b,'r',.104,.1,.087,-.014,1.685,0,0x2a1f18,{seg:10,seg2:7});// short hair
+ H_tube(b,'sk',[[-.005,1.45,0,.055,.058],[.005,1.53,0,.05,.052],[.01,1.58,0,.05,.052]],SK,10);
+ H_ell(b,'sk',.1,.118,.083,.012,1.665,0,SK,{seg:14,seg2:10});// cranium
+ H_ell(b,'sk',.062,.058,.066,.03,1.605,0,SKB,{seg:10,seg2:7});// jaw and chin (stubble shade)
+ H_ell(b,'sk',.012,.008,.026,.088,1.612,0,0x7a4a3c,{seg:8,seg2:5});// lips
+ H_ell(b,'sk',.016,.03,.014,.107,1.655,0,SK,{seg:8,seg2:6});// nose
+ for(const z of[-1,1]){H_ell(b,'sk',.02,.032,.012,.005,1.66,z*.083,SKD,{seg:8,seg2:6});// ears
+  H_ell(b,'r',.009,.007,.012,.099,1.685,z*.034,0x1a1410,{seg:8,seg2:6});// eyes
+  H_box(b,'sk',.016,.01,.04,.104,1.703,z*.034,SKD,{r:.004})}// brows
+ // wraparound ballistic glasses: dark lens, thin frame, arms to the ears
+ b.put('g',new THREE.CylinderGeometry(1,1,.034*H_S,14,1,true,Math.PI/2-.95,1.9).scale(.112*H_S,1,.094*H_S),0x0b0e11,.006*H_S,1.688*H_S,0,{});
+ b.put('gn',new THREE.CylinderGeometry(1,1,.006*H_S,14,1,true,Math.PI/2-.97,1.94).scale(.114*H_S,1,.096*H_S),0x111214,.006*H_S,1.706*H_S,0,{});
+ for(const z of[-1,1])H_box(b,'gn',.09,.006,.006,.03,1.7,z*.093,0x111214,{r:.002});
+ /* --- headgear --- */
+ if(civ){H_ell(b,'r',.108,.09,.092,.0,1.705,0,0x2b2a28,{half:1,seg:16,seg2:8});H_tube(b,'r',[[0,1.7,0,.11,.094],[0,1.73,0,.112,.096]],0x333230,14)}
+ else{const hp=[];for(let i=0;i<=5;i++){const a=i/5*Math.PI/2;hp.push(new THREE.Vector2(Math.sin(a)+.0001,Math.cos(a)))}hp.push(new THREE.Vector2(1.03,-.04),new THREE.Vector2(1.06,-.1),new THREE.Vector2(1.0,-.11),new THREE.Vector2(.96,-.04));hp.reverse();
+  b.put(U_,new THREE.LatheGeometry(hp,14).scale(.132*H_S,.125*H_S,.118*H_S),0xb8b8b8,-.014*H_S,1.69*H_S,0,{rz:.13});// helmet shell (front rim at the brow, lower at the back) with camo cover
+H_box(b,'gn',.02,.04,.04,.13,1.77,0,0x1b1d1e,{r:.008});// night-vision mount
+  for(const z of[-1,1]){H_box(b,'gn',.035,.03,.012,-.02,1.75,z*.12,0x26272a,{r:.006});// side rails
+   H_tube(b,'r',[[0,1.69,z*.112,.006,.004],[.03,1.6,z*.078,.006,.004],[.06,1.56,z*.03,.006,.004]],0x222220,4)}// chin strap
+  H_box(b,'r',.06,.025,.18,-.11,1.74,0,0x2f3327,{r:.01})}// counterweight pouch
+ /* --- backpack / gear on the back --- */
+ if(k==='med'){H_box(b,'r',.14,.28,.24,-.21,1.25,0,0xe2e0d8,{r:.04});H_box(b,'l',.004,.12,.035,-.282,1.27,0,0xd82020,{r:.001});H_box(b,'l',.004,.035,.12,-.282,1.27,0,0xd82020,{r:.001})}
+ else if(k==='sap'){H_box(b,'r',.13,.3,.26,-.2,1.24,0,0x4d5238,{r:.035});for(let i=0;i<3;i++)H_cyl(b,'r',.028,.18,-.29,1.26,-.07+i*.07,0xb54a2a,{seg:8})}
+ else if(k==='rzv'){H_box(b,'r',.12,.26,.22,-.19,1.25,0,0x3a3f30,{r:.035});H_cyl(b,'gn',.006,.7,-.2,1.7,.08,0x222222,{seg:5})}
+ else if(k==='thf'){H_box(b,'r',.12,.24,.26,-.19,1.2,0,0x6b5638,{r:.05})}
+ else{H_box(b,'r',.12,.26,.24,-.19,1.24,0,0x55593f,{r:.04});H_tube(b,'r',[[-.19,1.39,-.11,.045,.045],[-.19,1.39,.11,.045,.045]],0x4a4e38,10)}// pack with bedroll
+ const A=MB(),AY=1.39;
+ /* --- arms holding the weapon at the ready --- */
+ const long=k==='inf'||k==='snp'||k==='med'||k==='rzv'||k==='sap'||k==='thf',RH=long?[.15,1.2,.1]:[.12,1.25,.16],LH=long?[.38,1.22,.07]:[.2,1.32,-.12];
+ const arm=(s,el,h)=>{const sh=[0,1.39,s*.2];H_ell(A,U_,.08,.07,.072,sh[0],sh[1],sh[2],UNI,{seg:9,seg2:6});// shoulder (deltoid)
+  H_tube(A,U_,[[sh[0],sh[1],sh[2],.068,.066],[(sh[0]+el[0])/2,(sh[1]+el[1])/2,(sh[2]+el[2])/2,.064,.06],[el[0],el[1],el[2],.05,.05]],UNI,8);
+  H_tube(A,U_,[[el[0],el[1],el[2],.052,.052],[(el[0]*.5+h[0]*.5),(el[1]*.5+h[1]*.5),(el[2]*.5+h[2]*.5),.046,.046],[h[0]-.03,h[1],h[2],.036,.038]],UNI2,8);
+  H_ell(A,U_,.045,.032,.026,h[0],h[1],h[2],GLV,{seg:8,seg2:5})};// gloved hand
+ if(k==='mnp'){arm(1,[.02,1.2,.26],[.12,1.44,.2]);arm(-1,[.12,1.25,-.18],[.22,1.48,.1])}
+ else if(k==='atg'){arm(1,[-.03,1.16,.25],[.12,1.4,.2]);arm(-1,[.14,1.2,-.15],[.32,1.45,.15])}
+ else arm(1,[-.03,1.16,.24],RH),arm(-1,[.17,1.14,-.13],LH);
+ /* --- weapons --- */
+ const rifle=(len,scope,y,z)=>{y=y||1.23;z=z||.085;
+  H_box(A,'gn',.2,.06,.032,-.02,y+.01,z,GUN2,{r:.008});// stock
+  H_box(A,'gn',.24,.065,.035,.19,y+.02,z,GUN,{r:.008});// receiver
+  H_box(A,'gn',.2,.05,.04,.4,y+.025,z,GUN2,{r:.01});// handguard
+  H_bar(A,'gn',.012,len,.5,y+.03,z,GUN,{seg:8});H_bar(A,'gn',.018,.05,.5+len-.05,y+.03,z,GUN,{seg:8});// barrel, muzzle
+  H_box(A,'gn',.035,.12,.024,.24,y-.06,z,GUN2,{r:.008,rz:-.25});// magazine
+  H_box(A,'gn',.03,.07,.024,.13,y-.04,z,GUN,{r:.008,rz:.3});// pistol grip
+  if(scope)H_bar(A,'gn',.022,scope,.14,y+.085,z,0x2a2b26,{seg:10});else H_box(A,'gn',.05,.035,.028,.18,y+.075,z,0x151617,{r:.006});
+  H_box(A,'gn',.004,.02,.02,.18+(scope||.05),y+.085,z,0x3a5060,{r:.002})};
+ if(k==='inf'||k==='rzv'||k==='med')rifle(k==='med'?.12:.26,0);
+ else if(k==='snp'){rifle(.5,.24);H_box(A,U_,.05,.04,.16,-.05,1.12,.0,0x3c4131,{r:.01})}// long rifle with scope, bipod pouch
+ else if(k==='sap'){rifle(.16,0);H_box(A,'gn',.04,.12,.03,.05,.95,.18,0x888888,{r:.008})}
+ else if(k==='thf'){H_box(A,'gn',.14,.035,.026,.2,1.21,.1,GUN,{r:.006});H_bar(A,'gn',.008,.12,.26,1.215,.1,0x9a9fa2)}
+ else if(k==='atg'){H_bar(A,U_,.055,1.0,-.45,1.47,.17,0x6a7660,{seg:12});H_bar(A,U_,.068,.12,.45,1.47,.17,0x55604c,{seg:12});H_box(A,'gn',.1,.07,.05,.1,1.4,.17,GUN,{r:.01});H_box(A,'gn',.06,.04,.03,.06,1.53,.12,0x3a5060,{r:.006})}
+ else if(k==='mnp'){A.put('gn',new THREE.CylinderGeometry(.05*H_S,.045*H_S,1.3*H_S,12).rotateZ(-Math.PI/2+.5).translate(.15*H_S,1.5*H_S,.2*H_S),0x58634e,0,0,0);
+  H_box(A,'gn',.08,.1,.05,.15,1.45,.24,GUN,{r:.01});H_ell(A,'gn',.05,.05,.05,.7,1.83,.2,0x333a2e,{seg:10,seg2:8})}
+ if(k==='rzv'){H_box(A,'gn',.05,.035,.09,.12,1.36,-.13,0x1d1e1e,{r:.01});H_box(A,'gn',.004,.02,.03,.146,1.36,-.13,0x66e0ff,{r:.002})}
+ if(k==='med')for(const s of[-1,1])H_box(A,'gn',.06,.06,.004,0,1.33,s*.205,0xd82020,{r:.002});// red-cross arm bands
+ for(const key in A.P)for(const g of A.P[key])g.translate(0,-AY*H_S,0);ex.arm=A;ex.armY=AY*H_S;
+ // team markings: small patches on both shoulders and a helmet band
+ for(const s of[-1,1])H_box(b,'t',.06,.05,.006,0,1.35,s*.226,null,{r:.003});
+ // a little more bulk so the figure reads well from the battle camera
+ for(const B_ of[b,L,S_,A])for(const key in B_.P)for(const g of B_.P[key])g.scale(1.1,1,1.14);ex.hz*=1.14;H_folds(b);H_folds(L);H_folds(S_);H_folds(A);
+ return{b,t:null,tp:[0,0,0],ex}}
+
+// cloth folds and grime: darker creases around joints and waist, uneven fading (vertex colours of cloth parts)
+function H_folds(B_){for(const key of['c','r'])for(const g of(B_.P[key]||[])){const p=g.attributes.position,c=g.attributes.color;
+ for(let i=0;i<p.count;i++){const x=p.getX(i)/H_S,y=p.getY(i)/H_S,z=p.getZ(i)/H_S;
+  let f=.92+.08*Math.sin(y*61+z*23)*Math.sin(x*37+y*17);// wrinkles
+  f*=1-.1*Math.exp(-Math.pow((y-1.0)/.05,2));// under the belt
+  f*=.94+.06*Math.min(1,Math.abs(y-1.3)/.4);
+  c.setXYZ(i,c.getX(i)*f,c.getY(i)*f,c.getZ(i)*f)}}}
+// walking: knees bend on the forward swing, arms and weapon sway with the stride; idle: breathing
+function H_walk(o,mv,dt){if(!o._sh)o._sh=o.legs.map(l=>l.getObjectByName('shin'));const sh=o._sh;if(!sh[0])return;
+ if(mv){const c=Math.cos(o.ph);sh[0].rotation.z=-(Math.max(0,c)*.95+.06);sh[1].rotation.z=-(Math.max(0,-c)*.95+.06);
+  if(o.arm){o.arm.rotation.x=Math.sin(o.ph)*.07;o.arm.rotation.z=-.05+Math.sin(o.ph*2)*.035;o.arm.rotation.y=Math.sin(o.ph)*.05}}
+ else{for(const s of sh)s.rotation.z*=.8;if(o.arm){const br=Math.sin(time*2.1+(o.seed||0)*9);o.arm.rotation.x*=.85;o.arm.rotation.y*=.85;o.arm.rotation.z=o.arm.rotation.z*.85+br*.012*.15}}}
+/* ---- vehicle weathering: dust and mud on the lower hull, darker undersides, grime on wheels and tracks ---- */
+const H_DUST=new THREE.Color(0x7d6e58),H_MUD=new THREE.Color(0x3e342a);
+function H_weather(k,o){const d=U[k];if(!d||d.fly||(o.ex&&o.ex.inf)||d.ak||k==='ufo')return;
+ for(const g of[o.body,o.tur])if(g)g.traverse(m=>{if(!m.isMesh)return;const key=m.userData.key;if(key==='g'||key==='l'||key==='t')return;
+  const geo=m.geometry,p=geo.attributes.position,n=geo.attributes.normal,c=geo.attributes.color;if(!c||geo.userData.wx)return;geo.userData.wx=1;
+  const off=g===o.tur?(o.tp?o.tp[1]:.3):0,mud=key==='r';
+  for(let i=0;i<p.count;i++){const y=p.getY(i)+off,ny=n?n.getY(i):0,h=Math.max(0,Math.min(1,1-(y-.06)/.32)),
+    q=(Math.sin(p.getX(i)*37.1+p.getZ(i)*53.7)*.5+.5)*.35+.65;// patchy, not a flat band
+   let r=c.getX(i),gg=c.getY(i),bb=c.getZ(i);const a=(key==='c'?.5:.16)*h*q,C=mud?H_MUD:H_DUST;
+   r+=(C.r*1.2-r)*a;gg+=(C.g*1.2-gg)*a;bb+=(C.b*1.2-bb)*a;
+   const ao=ny<-.3?.62:(ny<.2?.92:1);// undersides and vertical faces darker
+   const top=ny>.8&&y>.25?1.06:1;// sun-bleached top plates
+   c.setXYZ(i,Math.min(1,r*ao*top),Math.min(1,gg*ao*top),Math.min(1,bb*ao*top))}
+  c.needsUpdate=true})}
+
+/* ---- small vehicle details placed on the real hull surface by ray casts: bolts, weld seams, grab handles,
+   spare track links, jerrycans, shovel and axe, tarp roll, tow hooks, periscopes, turret stowage ---- */
+const H_TRK={mbt:1,ifv:1,arty:1,sam:1,mlrs:0};
+const H_NODET={hv:1,ufo:1,spd:1,dog:1,rdog:1,cgo:1,idr:1,sdr:1,kami:1,drone:1};
+function H_vdet(k,m){const d=U[k];if(!d||d.fly||d.ak||H_NODET[k]||(m.ex&&m.ex.inf))return;
+ const RC=new THREE.Raycaster(),Y=new THREE.Vector3(0,1,0),Q=new THREE.Quaternion(),E_=new THREE.Euler(),N=new THREE.Vector3(),D=new THREE.Vector3(),O=new THREE.Vector3(),M_=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});
+ const objs=B_=>{const L=[];for(const key of['c','m','a','k'])for(const g of(B_.P[key]||[])){const o=new THREE.Mesh(g,M_);o.userData.key=key;L.push(o)}return L};
+ const box=B_=>{const bb=new THREE.Box3();for(const g of(B_.P.c||[])){g.computeBoundingBox();bb.union(g.boundingBox)}return bb.isEmpty()?null:bb};
+ // cast from o along dir; returns {p,n} on the outer surface
+ const cast=(L,ox,oy,oz,dx,dy,dz)=>{RC.set(O.set(ox,oy,oz),D.set(dx,dy,dz).normalize());const h=RC.intersectObjects(L,false)[0];if(!h)return null;N.copy(h.face.normal);if(N.dot(D)>0)N.negate();return{p:h.point.clone(),n:N.clone(),key:h.object.userData.key}};
+ // put geometry g (built with +Y as its outward axis) at hit h, spun around the normal by sp
+ const put=(B_,key,g,col,h,lift,sp)=>{Q.setFromUnitVectors(Y,h.n);if(sp)Q.multiply(new THREE.Quaternion().setFromAxisAngle(Y,sp));E_.setFromQuaternion(Q);
+  const p=h.p.clone().addScaledVector(h.n,lift||0);B_.put(key,g,col,p.x,p.y,p.z,{rx:E_.x,ry:E_.y,rz:E_.z})};
+ const bolt=()=>new THREE.CylinderGeometry(.0055,.0065,.006,5,1,true);
+ const rb=(w,h,dd,r)=>H_rb(w,h,dd,r);
+ const hull=(B_,isT)=>{const bb=box(B_);if(!bb)return;const L=objs(B_),x0=bb.min.x,x1=bb.max.x,y0=bb.min.y,y1=bb.max.y,z1=Math.max(bb.max.z,-bb.min.z),Lx=x1-x0,Hy=y1-y0;
+  // bolt rows along the upper side plates
+  const st=isT?.055:.075;for(const s of[-1,1])for(const fy of isT?[.7]:[.82,.35]){const y=y0+Hy*fy;for(let x=x0+.05;x<x1-.04;x+=st){const h=cast(L,x,y,s*2,0,0,-s);if(h&&Math.abs(h.n.z)>.55)put(B_,'m',bolt(),0x3a3d37,h,.002)}}
+  // vertical weld seams on the sides
+  if(!isT)for(const s of[-1,1])for(const fx of[.3,.55,.78]){const h=cast(L,x0+Lx*fx,y0+Hy*.6,s*2,0,0,-s);if(h&&Math.abs(h.n.z)>.55)put(B_,'m',new THREE.BoxGeometry(.006,.004,Hy*.55),0x2a2c28,h,.001,Math.PI/2)}
+  // weld seam around the roof edge (front and rear)
+  for(const fx of[.06,.94]){const h=cast(L,x0+Lx*fx,y1+1,0,0,-1,0);if(h&&h.n.y>.6)put(B_,'m',new THREE.BoxGeometry(.006,.004,z1*1.6),0x2a2c28,h,.001)}
+  if(isT){// stowage bags and a box on the turret bustle, bolts around the roof
+   for(const z of[-.1,.0,.1]){const h=cast(L,x0-1,y0+Hy*.45,z,1,0,0);if(h)put(B_,'r',rb(.05,.05,.08,.018),[0x6b6247,0x55583f,0x4d4a3a][Math.round(z*10+1)],h,.02)}
+   for(let a=0;a<12;a++){const q=a/12*Math.PI*2,h=cast(L,Math.cos(q)*2,y1+.5,Math.sin(q)*2,-Math.cos(q),-.6,-Math.sin(q));if(h&&h.n.y>.5)put(B_,'m',bolt(),0x3a3d37,h,.002)}
+   return}
+  // grab handles on the roof
+  for(const[fx,fz]of[[.2,.7],[.2,-.7],[.75,.75],[.75,-.75],[.5,.78],[.5,-.78]]){const h=cast(L,x0+Lx*fx,y1+1,fz*z1,0,-1,0);if(h&&h.n.y>.6){
+   const g=new THREE.TorusGeometry(.018,.003,3,6,Math.PI);put(B_,'m',g,0x2e302c,h,0,Math.PI/2)}}
+  // periscopes at the front of the roof
+  for(const z of[-.07,0,.07]){const h=cast(L,x0+Lx*.83,y1+1,z,0,-1,0);if(h&&h.n.y>.6){put(B_,'m',rb(.03,.022,.026,.005),0x30332d,h,.011);const g=h.p.clone();put(B_,'g',new THREE.BoxGeometry(.004,.012,.02),0x3a5060,{p:g.addScaledVector(h.n,.014).add(new THREE.Vector3(.016,0,0)),n:h.n},0)}}
+  // tarp roll on the rear deck
+  {const h=cast(L,x0+Lx*.1,y1+1,0,0,-1,0);if(h&&h.n.y>.5)put(B_,'r',new THREE.CylinderGeometry(.026,.026,z1*1.1,10).rotateX(Math.PI/2),0x5a573f,h,.026)}
+  // jerrycans on the rear plate
+  for(const z of[-.2,.2]){const h=cast(L,x0-1,y0+Hy*.55,z*z1/.3,1,0,0);if(h&&h.n.x<-.5){put(B_,'m',rb(.06,.075,.025,.006),0x4b5a3a,h,.013);put(B_,'m',new THREE.CylinderGeometry(.006,.006,.012,6),0x2a2c28,{p:h.p.clone().addScaledVector(h.n,.02).add(new THREE.Vector3(0,.045,0)),n:new THREE.Vector3(0,1,0)},0)}}
+  // shovel and axe on the left side
+  {const h=cast(L,x0+Lx*.45,y0+Hy*.62,2,0,0,-1);if(h&&h.n.z>.5){put(B_,'r',rb(.24,.012,.012,.004),0x6b4a2a,h,.008);put(B_,'m',rb(.06,.006,.045,.003),0x4a4d47,{p:h.p.clone().add(new THREE.Vector3(.14,0,0)),n:h.n},.008,Math.PI/2);
+   const h2=cast(L,x0+Lx*.72,y0+Hy*.62,2,0,0,-1);if(h2&&h2.n.z>.5){put(B_,'r',rb(.18,.012,.012,.004),0x6b4a2a,h2,.008);put(B_,'m',rb(.03,.008,.05,.003),0x55585a,{p:h2.p.clone().add(new THREE.Vector3(.08,0,0)),n:h2.n},.008,Math.PI/2)}}}
+  // tow hooks front and rear
+  for(const s of[-1,1])for(const z of[-.6,.6]){const h=cast(L,s*2,y0+Hy*.25,z*z1,-s,0,0);if(h&&Math.abs(h.n.x)>.4)put(B_,'m',new THREE.TorusGeometry(.016,.005,5,8),0x2a2c28,h,.012,Math.PI/2)}
+  // spare track links on the glacis (tracked vehicles)
+  if(H_TRK[k])for(const z of[-.6,-.3,0,.3,.6]){const h=cast(L,x1+1,y0+Hy*.7,z*z1,-1,-.35,0);if(h&&h.n.x>.3){put(B_,'r',new THREE.BoxGeometry(.07,.008,.06),0x2c2c29,h,.004);put(B_,'m',new THREE.BoxGeometry(.012,.012,.06),0x3d3f3a,h,.01)}}
+  // wing mirrors and mud flaps (wheeled vehicles)
+  if(!H_TRK[k]&&k!=='mlrs'){for(const s of[-1,1]){const h=cast(L,x0+Lx*.93,y1-Hy*.12,s*2,0,0,-s);if(h){const p=h.p.clone().addScaledVector(h.n,.035);B_.put('m',new THREE.CylinderGeometry(.003,.003,.05,4).rotateX(Math.PI/2),0x1c1c1c,p.x,p.y,p.z-s*.018);B_.put('m',rb(.008,.035,.03,.004),0x1c1c1c,p.x,p.y+.01,p.z+s*.008)}}}
+ };
+ hull(m.b,false);if(m.t)hull(m.t,true)}
+
+/* ---- ore harvester ("Kombayn") rebuilt as a real heavy mining truck with a front cutter drum ---- */
+function H_hv(){const b=MB(),ex={bin:1},GL=0x2e4452,DKs=0x26282a,STL=0x8a8d90,YL=0xd8a820,BK=0x161616;
+ // chassis frame, cross members, axles (front single, rear tandem) with real tyres
+ for(const s of[-1,1])b.box('m',1.2,.06,.045,.02,.28,s*.15,0x2a2c28);for(const x of[.5,.15,-.2,-.5])b.box('m',.04,.05,.3,x,.27,0,0x2a2c28);
+ R_axles(b,[.48,-.2,-.44],.64,.125,.11);
+ for(const s of[-1,1])b.prof('c',[[.33,.3],[.63,.3],[.66,.26],[.3,.26]],.13,0,0,s*.27);// front fenders
+ // cab: chamfered, sloped screen, doors, windows
+ R_body(b,'c',[[.775,R_sec(.29,.43,.25,.24,.02)],[.755,R_sec(.29,.5,.26,.25,.02)],[.715,R_sec(.29,.67,.26,.24,.03)],[.5,R_sec(.29,.69,.26,.24,.03)],[.46,R_sec(.29,.67,.26,.24,.02)]],0,{flat:1});
+ b.box('g',.004,.15,.2,.738,.585,.11,GL,{rz:-.22});b.box('g',.004,.15,.2,.738,.585,-.11,GL,{rz:-.22});b.box('m',.008,.16,.016,.74,.585,0,BK,{rz:-.22});// split windscreen
+ for(const s of[-1,1]){b.box('g',.17,.12,.004,.6,.59,s*.262,GL);b.box('m',.19,.012,.006,.6,.655,s*.262,BK);b.box('m',.19,.012,.006,.6,.525,s*.262,BK);
+  b.box('m',.004,.3,.004,.51,.5,s*.263,0x1a1b19);b.box('m',.004,.3,.004,.71,.5,s*.263,0x1a1b19);b.box('m',.03,.008,.008,.53,.47,s*.268,0x9a9da0);// door seams and handle
+  b.box('m',.08,.012,.05,.6,.24,s*.29,0x3a3d38);b.box('m',.08,.012,.05,.6,.18,s*.29,0x3a3d38);b.cyl('m',.006,.006,.3,.47,.42,s*.27,0x9a9da0,{seg:6});// steps and grab rail
+  b.cyl('m',.005,.005,.1,.76,.63,s*.3,BK,{rz:Math.PI/2,seg:5});b.box('m',.015,.07,.04,.8,.6,s*.35,BK);b.box('g',.002,.06,.034,.807,.6,s*.35,0x8ab0c0);// mirrors
+  R_lamp(b,.78,.37,s*.18);b.box('l',.01,.02,.03,.775,.42,s*.22,0xffa020);b.box('t',.16,.03,.004,.6,.4,s*.264)}
+ R_grille(b,.778,.34,0,.01,.24,8);b.box('m',.06,.06,.58,.78,.27,0,0x2c2e2a);for(const s of[-1,1])b.box('m',.03,.02,.04,.815,.27,s*.2,BK);// bumper, tow eyes
+ b.box('m',.05,.012,.5,.73,.705,0,0x2c2e2a);for(let i=0;i<4;i++)b.box('l',.012,.018,.04,.755,.715,-.12+i*.08,0xfff4dd);// visor and light bar
+ b.cyl('l',.022,.026,.04,.55,.71,.15,0xffa020,{seg:10});b.cyl('m',.028,.028,.01,.55,.69,.15,BK,{seg:10});// amber beacon
+ // exhaust stack and air filter behind the cab
+ b.cyl('m',.022,.022,.42,.42,.6,.2,0x2a2a2a,{seg:10});b.cyl('m',.03,.03,.18,.42,.55,.2,0x6a6c68,{seg:10,open:1});b.box('m',.05,.006,.05,.43,.815,.2,0x2a2a2a,{rz:.4});
+ b.cyl('m',.045,.045,.2,.42,.48,-.19,0x3a3d38,{seg:12});b.cyl('m',.05,.05,.02,.42,.59,-.19,0x2a2c28,{seg:12});
+ // fuel tank with straps, hydraulic tank, battery box
+ b.put('m',new THREE.CylinderGeometry(.06,.06,.3,14).rotateZ(Math.PI/2),0x4a4d47,.12,.33,.29,{});for(const x of[.03,.21])b.put('m',new THREE.TorusGeometry(.062,.005,4,14).rotateY(Math.PI/2),BK,x,.33,.29,{});
+ b.box('m',.2,.1,.08,.12,.34,-.29,0x3a3d38);b.box('m',.12,.07,.07,-.12,.33,-.29,0x2a2c28);
+ // dump body: tapered sides, reinforcing ribs, top rails, cab guard, sloped tail
+ R_body(b,'c',[[.4,R_sec(.37,.72,.23,.31,.01)],[-.56,R_sec(.37,.72,.23,.31,.01)],[-.68,R_sec(.42,.72,.2,.3,.01)]],0,{flat:1});
+ b.box('c',.36,.02,.6,.57,.735,0,0xb8b8b8,{rz:.05});// cab protector
+ for(const s of[-1,1]){for(let i=0;i<6;i++)b.box('c',.035,.34,.03,.34-i*.18,.545,s*.29,0x9a9a9a,{rx:s*.2});b.box('m',1.1,.03,.03,-.14,.72,s*.315,0x2c2e2a);R_lamp(b,-.69,.45,s*.2);b.box('l',.008,.03,.05,-.69,.5,s*.2,0xd82020);b.box('r',.01,.1,.1,-.55,.22,s*.27,BK)}// rails, tail lights, mud flaps
+ for(let i=0;i<4;i++)b.box('m',.012,.012,.012,.38,.42+i*.07,-.31,STL);b.cyl('m',.005,.005,.3,.38,.55,-.33,STL,{seg:5});b.cyl('m',.005,.005,.3,.38,.55,-.29,STL,{seg:5});// ladder
+ for(const s of[-1,1]){b.cyl('m',.024,.024,.2,.36,.36,s*.08,0x2a2c28,{rz:.5,seg:10});b.cyl('m',.015,.015,.16,.4,.44,s*.08,0xb8bcc0,{rz:.5,seg:10})}// tipping rams
+ // front cutter drum (the "combine" part): drum with teeth, hood with hazard stripes, side arms
+ b.put('m',new THREE.CylinderGeometry(.075,.075,.56,16).rotateX(Math.PI/2),0x3a3c3a,.9,.12,0,{});
+ for(let r=0;r<8;r++)for(let i=0;i<7;i++){const a=r/8*Math.PI*2+i*.45,z=-.24+i*.08;b.box('m',.02,.03,.014,.9+Math.cos(a)*.085,.12+Math.sin(a)*.085,z,STL,{rz:a})}
+ b.put('c',new THREE.CylinderGeometry(.11,.11,.62,16,1,true,Math.PI*1.5,Math.PI*1.05).rotateX(Math.PI/2),0xb0b0b0,.9,.13,0,{});
+ for(let i=0;i<8;i++)b.box('m',.004,.025,.07,.98,.2+0*i,-.28+i*.08,i%2?BK:YL,{rz:-.6});
+ for(const s of[-1,1]){b.box('m',.2,.05,.04,.78,.18,s*.3,0x2c2e2a,{rz:.35});b.cyl('m',.03,.03,.02,.9,.12,s*.31,STL,{rx:Math.PI/2,seg:10})}
+ return{b,t:null,tp:[0,0,0],ex}}
+
+// Chaikin corner cutting on a tube's control points (keeps the ends) for smoother limbs and bodies
+function H_smooth(P,n){for(let k=0;k<n;k++){const Q=[P[0]];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];Q.push(a.map((v,j)=>v*.75+b[j]*.25),a.map((v,j)=>v*.25+b[j]*.75))}Q.push(P[P.length-1]);P=Q}return P}
+/* ---- military working dog: shepherd build, black saddle and muzzle, upright ears, K9 harness ---- */
+function H_dog(){const b=MB(),LF=MB(),LB=MB(),TL=MB(),ex={inf:1},TAN=0x9a7148,TAN2=0x7a5634,BLK=0x1e1915,S=1;
+ const tube=(B_,pts,col,n)=>{pts=H_smooth(pts,2);n=n+2;const rings=[],up=new THREE.Vector3(0,0,1),t=new THREE.Vector3(),a=new THREE.Vector3(),c=new THREE.Vector3(),P=pts.map(p=>new THREE.Vector3(p[0],p[1],p[2]));
+  for(let i=0;i<P.length;i++){t.subVectors(P[Math.min(P.length-1,i+1)],P[Math.max(0,i-1)]).normalize();a.copy(up).addScaledVector(t,-up.dot(t)).normalize();c.crossVectors(t,a).normalize();const r=[];
+   for(let j=0;j<n;j++){const q=j/n*Math.PI*2;r.push([P[i].x+a.x*Math.sin(q)*pts[i][4]+c.x*Math.cos(q)*pts[i][3],P[i].y+a.y*Math.sin(q)*pts[i][4]+c.y*Math.cos(q)*pts[i][3],P[i].z+a.z*Math.sin(q)*pts[i][4]+c.z*Math.cos(q)*pts[i][3]])}rings.push(r)}
+  B_.put('r',R_loft(rings),col,0,0,0,{})};
+ const ell=(B_,rx,ry,rz,x,y,z,col,o)=>B_.put('r',new THREE.SphereGeometry(1,(o&&o.seg)||10,(o&&o.seg2)||7).scale(rx,ry,rz),col,x,y,z,o||{});
+ // body: deep chest, tucked belly, strong hips; neck rising to the head
+ tube(b,[[.125,.2,0,.04,.034],[.085,.193,0,.064,.05],[.03,.198,0,.06,.05],[-.04,.205,0,.047,.044],[-.1,.205,0,.052,.048],[-.155,.21,0,.04,.04]],TAN,10);
+ tube(b,[[.09,.21,0,.04,.034],[.135,.255,0,.032,.03],[.165,.285,0,.027,.026]],TAN,9);
+ ell(b,.04,.036,.033,.18,.295,0,TAN,{seg:12,seg2:8});// skull
+ tube(b,[[.2,.288,0,.022,.024],[.235,.278,0,.016,.017],[.26,.27,0,.011,.012]],BLK,8);// muzzle
+ ell(b,.008,.007,.009,.263,.272,0,0x0a0908,{seg:6,seg2:4});ell(b,.014,.006,.012,.235,.262,0,BLK,{seg:6,seg2:4});// nose, jaw
+ for(const z of[-1,1]){b.put('r',new THREE.ConeGeometry(.016,.036,6).scale(1,1,.45),TAN2,.168,.333,z*.022,{rx:-z*.22,rz:.12});// upright ears
+  ell(b,.006,.005,.006,.208,.302,z*.019,0x120c08,{seg:6,seg2:4})}// eyes
+ // K9 harness with handle and team patch
+ b.put('r',H_rb(.12,.035,.1,.012),0x2f3327,.03,.245,0,{});b.put('r',new THREE.TorusGeometry(.018,.004,4,8,Math.PI),0x1a1b17,.03,.262,0,{});b.box('t',.05,.02,.004,.03,.24,.052);b.box('t',.05,.02,.004,.03,.24,-.052);
+ b.put('r',new THREE.TorusGeometry(.03,.006,4,10),0x1a1b17,.11,.235,0,{ry:Math.PI/2,rz:.7});// collar
+ // legs (pivot at the joint, y=.16 in the scene)
+ tube(LF,[[0,.035,0,.032,.026],[.004,-.04,0,.023,.02],[.006,-.1,0,.015,.014],[.008,-.14,0,.014,.013]],TAN,8);ell(LF,.02,.009,.014,.018,-.152,0,TAN2,{seg:8,seg2:5});
+ tube(LB,[[-.005,.04,0,.042,.03],[.015,-.03,0,.03,.024],[-.012,-.085,0,.016,.014],[-.012,-.14,0,.014,.013]],TAN,8);ell(LB,.02,.009,.014,.004,-.152,0,TAN2,{seg:8,seg2:5});
+ tube(TL,[[0,0,0,.012,.012],[-.04,-.02,0,.016,.016],[-.075,-.06,0,.014,.014],[-.09,-.1,0,.008,.008]],TAN2,7);
+ // black saddle on the back and darker head top
+ for(const g of b.P.r){const p=g.attributes.position,c=g.attributes.color;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);let f=0;
+  if(x<.11&&x>-.17&&y>.21)f=Math.min(1,(y-.21)/.02)*.85;if(x>.15&&x<.2&&y>.31)f=Math.max(f,.6);if(f>0){c.setXYZ(i,c.getX(i)*(1-f)+.12*f,c.getY(i)*(1-f)+.1*f,c.getZ(i)*(1-f)+.08*f)}}}
+ ex.dlegF=LF;ex.dlegB=LB;ex.tail=TL;return{b,t:null,tp:[0,0,0],ex}}
+
+/* ---- realistic deaths: soldiers buckle at the knees and fall forward, are thrown back, or spin onto their side;
+   dogs roll onto their side, legs twitch and go still; dust where the body lands ---- */
+function H_fall(D,dt){const o=D.o,g=D.g,t=D.t;
+ if(o.dlegs){const p=Math.min(1,t/.45),e=p*p;g.rotation.x=D.s*1.45*e;g.position.y=D.y0-.012*e;
+  o.dlegs.forEach((l,i)=>{const tw=t<1.4?Math.sin(t*28+i)*.25*(1.4-t):0;l.rotation.z=(i===0||i===3?.35:-.25)*e+tw});if(o.tail)o.tail.rotation.z=-.15*e;H_thud(D,.5);return}
+ const v=D.v,k1=Math.min(1,t/.32),k2=Math.max(0,Math.min(1,(t-.22)/.5)),e1=k1*k1*(3-2*k1),e2=k2*k2,sh=o._sh||(o.legs?o.legs.map(l=>l.getObjectByName('shin')):[]),L=o.legs||[];
+ if(v===0){L.forEach((l,i)=>l.rotation.z=(.85+(i?.12:-.12))*e1*(1-.55*e2));sh.forEach(s=>s&&(s.rotation.z=-1.9*e1*(1-.45*e2)));
+  g.position.y=D.y0-.09*e1*(1-e2)+.03*e2;g.rotation.z=-1.5*e2;g.rotation.x=D.s*.22*e2;if(o.arm){o.arm.rotation.z=-.9*e2;o.arm.rotation.x=D.s*.6*e2}}
+ else if(v===1){const k=Math.min(1,t/.5),e=k*k;g.rotation.z=1.5*e;g.position.y=D.y0+.03*e;L.forEach((l,i)=>l.rotation.z=(i?.55:.25)*e1);sh.forEach((s,i)=>s&&(s.rotation.z=-(i?1.0:.35)*e1));
+  if(o.arm){o.arm.rotation.z=1.1*e1;o.arm.rotation.x=D.s*.5*e1}}
+ else{if(t<.4)g.rotation.y+=D.s*3*dt;g.rotation.x=D.s*1.45*e2;g.position.y=D.y0-.05*e1*(1-e2)+.035*e2;sh.forEach(s=>s&&(s.rotation.z=-1.3*e1));L.forEach((l,i)=>l.rotation.z=(i?.8:.4)*e1);if(o.arm)o.arm.rotation.x=D.s*1.0*e2}
+ H_thud(D,v===1?.5:.72)}
+function H_thud(D,at){if(!D.thud&&D.t>at){D.thud=1;const g=D.g;fx.push({t:'dust3',x:g.position.x*T,y:g.position.z*T,h:.05,life:1.2,max:1.2,r:.45})}}
+
+function tpl(k,team){const key=k+'|'+team;if(TPL[key])return TPL[key];const m=B[k]?B3(k):(H3(k)||U3R(k)||U3(k));if(!B[k])try{H_vdet(k,m)}catch(err){console.warn(err)}const body=U[k]&&U[k].ak?alienBody(U[k].ak,team):mesh(m.b.P,team),tur=m.t?mesh(m.t.P,team):null;
  const o={body,tur,tp:m.tp,ex:m.ex};if(m.ex.rotor){o.rotor=rotorG(.42,4,.035);o.trotor=rotorG(.08,2,.02);o.trotor.rotation.x=Math.PI/2;if(m.ex.rotor2)o.trotor=rotorG(.42,3,.035)}
  if(m.ex.ramp){const r=m.ex.ramp,rb=MB();rb.box(r.k||'a',r.L,.016,r.w,-r.L/2,0,0,r.col);rb.box('m',r.L*.92,.004,r.w*.84,-r.L/2,.01,0,0x6b6e6a);for(let i=1;i<6;i++)rb.box('m',.008,.007,r.w*.84,-r.L*i/6,.013,0,0x3a3c3a);o.ramp=mesh(rb.P,team)}
  if(m.ex.prop){o.prop=rotorG(.07,2,.02);o.prop.rotation.z=Math.PI/2}
- if(m.ex.leg)o.leg=mesh(m.ex.leg.P,team);
+ if(m.ex.leg){o.leg=mesh(m.ex.leg.P,team);if(m.ex.shin){const sh=mesh(m.ex.shin.P,team);sh.name='shin';sh.position.y=m.ex.knee;o.leg.add(sh)}}if(m.ex.arm)o.arm=mesh(m.ex.arm.P,team);
  if(m.ex.sleg)o.sleg=mesh(m.ex.sleg.P,team);
  if(m.ex.dlegF){o.dlegF=mesh(m.ex.dlegF.P,team);o.dlegB=mesh(m.ex.dlegB.P,team);o.tail=mesh(m.ex.tail.P,team)}
  if(m.ex.bin){const b=MB();for(let i=0;i<7;i++)b.cone('cr',.06+((i*37)%7)/70,.18,-.42+(i%4)*.16,.0,-.15+(i>>2)*.3*0+(i%3)*.12,0xffffff,{seg:5});o.bin=mesh(b.P,team)}
  if(m.ex.radarB){const b=MB();b.box('m',.04,.08,.4,0,0,0,STEEL);b.box('m',.06,.04,.04,0,-.05,0,DK);o.radar=mesh(b.P,team)}
  if(m.ex.flags){o.flags=m.ex.flags.map(([x,y,z,w])=>{const n=w&&nat[team]==='uz'?['','turon','temur','mod'][w]:nat[team]||'us',g=new THREE.PlaneGeometry(.36,.24,6,1).translate(.18,0,0),fm=new THREE.Mesh(g,flagMat(n));fm.position.set(x+.012,y,z);fm.castShadow=true;return fm})}
- try{tplLook(k,team,m,o)}catch(err){console.warn(err)}
+ try{H_weather(k,o)}catch(err){console.warn(err)}try{tplLook(k,team,m,o)}catch(err){console.warn(err)}
  const bb=new THREE.Box3().setFromObject(body);if(tur){const tb=new THREE.Box3().setFromObject(tur);tb.translate(new THREE.Vector3(...m.tp));bb.union(tb)}o.hgt=bb.max.y;
  return TPL[key]=o}
 function mkObj(e){const P_=tpl(e.type,e.team),root=new THREE.Group();root.rotation.order='YXZ';const o={root,px:e.x,py:e.y,pa:e.ang||0,ph:0,roll:0,P:P_};
@@ -2912,7 +3189,8 @@ function mkObj(e){const P_=tpl(e.type,e.team),root=new THREE.Group();root.rotati
  if(P_.radar){o.radar=P_.radar.clone();o.radar.position.set(...ex.radarB);root.add(o.radar)}
  if(P_.ramp){o.ramp=new THREE.Group();o.ramp.position.set(ex.ramp.x,ex.ramp.y,0);o.ramp.rotation.z=ex.ramp.c;o.ramp.add(P_.ramp.clone());root.add(o.ramp)}
  if(P_.flags){o.flags=P_.flags.map(f=>{const c=f.clone();root.add(c);return c})}
- if(P_.leg){o.legs=[1,-1].map(s=>{const c=P_.leg.clone();c.position.set(0,.19,s*.036);root.add(c);return c})}
+ if(P_.leg){o.legs=[1,-1].map(s=>{const c=P_.leg.clone();c.position.set(0,ex.hip||.19,s*(ex.hz||.036));root.add(c);return c})}
+ if(P_.arm){o.arm=P_.arm.clone();o.arm.position.set(0,ex.armY,0);root.add(o.arm)}
  if(P_.sleg){o.slegs=[];for(let i=0;i<6;i++){const a=i/6*Math.PI*2+Math.PI/6,c=P_.sleg.clone();c.rotation.order='YXZ';c.rotation.y=Math.PI/2-a;c.position.set(Math.cos(a)*.06,.15,Math.sin(a)*.06);root.add(c);o.slegs.push(c)}}
  if(P_.dlegF){o.dlegs=DLEGP.map(([x,z,f])=>{const c=(f?P_.dlegF:P_.dlegB).clone();c.position.set(x,.16,z);root.add(c);return c});o.tail=P_.tail.clone();o.tail.position.set(-.165,.225,0);root.add(o.tail)}
  o.seed=(e.id*9301+49297)%233280/233280;o.cd=0;o.kick=0;o.v=0;o.pit=0;o.look=0;o.lookT=0;
@@ -2929,7 +3207,7 @@ function sync3(dt){frameN++;FLAGT.value=time;let nTR=0;if(!TRG.parent)terrG.add(
   else{const d=U[e.type],mv=Math.hypot(e.x-o.px,e.y-o.py)/Math.max(dt,1e-3);let h=0;
    if(d.fly){o.gh=(o.gh||0)+((e.gh||0)-(o.gh||0))*Math.min(1,dt*7);h=(AIRH[e.type]+(e.dAlt||0)+Math.sin(time*2+e.id)*.06)*(1-o.gh)+(GEARH[e.type]||0)*o.gh;let da=(e.ang-o.pa);da=Math.atan2(Math.sin(da),Math.cos(da))/Math.max(dt,1e-3);const lim=d.jet?.75:.35;o.roll+=(Math.max(-lim,Math.min(lim,-da*.35))-o.roll)*Math.min(1,dt*4);R.rotation.x=o.roll*(1-(o.gh||0));
     if(e.type==='heli'||e.type==='thl')R.rotation.z=mv>8?-.1:0}
-   else if(o.P.ex.inf){if(o.legs){const L0=o.legs[0],L1=o.legs[1];if(mv>4){o.ph+=dt*Math.min(mv,90)/T*9.5;const q=Math.sin(o.ph);L0.rotation.z=q*.62;L1.rotation.z=-q*.62;h=Math.abs(Math.cos(o.ph))*.014;R.rotation.z=-.09-Math.abs(q)*.03;R.rotation.x=Math.sin(o.ph)*.035}else{L0.rotation.z*=.8;L1.rotation.z*=.8;h=0;
+   else if(o.P.ex.inf){if(o.legs){const L0=o.legs[0],L1=o.legs[1];if(mv>4){o.ph+=dt*Math.min(mv,90)/T*9.5;const q=Math.sin(o.ph);L0.rotation.z=q*.62;L1.rotation.z=-q*.62;H_walk(o,1,dt);h=Math.abs(Math.cos(o.ph))*.014;R.rotation.z=-.09-Math.abs(q)*.03;R.rotation.x=Math.sin(o.ph)*.035}else{L0.rotation.z*=.8;L1.rotation.z*=.8;h=0;H_walk(o,0,dt);
       // idle: breathing, weight shift, look around; recoil when firing
       const br=Math.sin(time*2.1+o.seed*9);R.rotation.z=R.rotation.z*.85+(br*.012+o.kick*.16)*.15;R.rotation.x=R.rotation.x*.9+Math.sin(time*.7+o.seed*5)*.02*.1;R.scale.y=1+br*.012;
       if((o.lookT-=dt)<=0){o.lookT=1.5+o.seed*2+Math.random()*2.5;o.look=e.tgt?0:(Math.random()-.5)*1.1}}}
@@ -2988,13 +3266,13 @@ function ruinsTick(dt){for(let i=COLS.length-1;i>=0;i--){const c=COLS[i];c.t+=dt
   else if(r.t<r.fire*3&&Math.random()<dt*1.2)fx.push({t:'smoke3',x:r.x*T+(Math.random()-.5)*r.W*T*.5,y:r.z*T+(Math.random()-.5)*r.H*T*.5,h:.2,life:3,max:3,r:.35});
   if(r.t>r.life){for(const g of r.g)g.position.y-=dt*.05;if(r.t>r.life+6){for(const g of r.g)if(g.parent)g.parent.remove(g);RUINS.splice(i,1)}}}}
 function deathFx(o){if(quietGone(o))return false;if(o.kind==='b'){bldDeath(o);return false}if(o.kind!=='u'||!o.root.visible||DEB.length>60)return false;const d=U[o.type];if(!d)return false;if(d.fly){airDeath(o);return false}
- if(o.P.ex.inf){DEB.push({k:'fall',g:o.root,t:0,s:Math.random()<.5?1:-1,y0:o.root.position.y});return true}
+ if(o.P.ex.inf){DEB.push({k:'fall',g:o.root,t:0,s:Math.random()<.5?1:-1,y0:o.root.position.y,o,v:Math.random()*3|0});return true}
  if(o.tur&&d.armor==='heavy'){if(!CHARM)CHARM=patch(new THREE.MeshStandardMaterial({color:0x1b1917,roughness:.95,map:TX.grime}));
   o.root.updateMatrixWorld(true);const g=o.tur.clone();g.traverse(m=>{if(m.isMesh){m.material=CHARM;m.castShadow=true}});o.tur.getWorldPosition(g.position);o.tur.getWorldQuaternion(g.quaternion);SC.add(g);
   const a=Math.random()*6.283,hs=.8+Math.random()*1.6;DEB.push({k:'tur',g,t:0,vx:Math.cos(a)*hs,vz:Math.sin(a)*hs,vy:4+Math.random()*2.5,wx:(Math.random()-.5)*9,wy:(Math.random()-.5)*7,wz:(Math.random()-.5)*9,land:0})}
  vehWreck(o);return false}
 function updDeb(dt){for(let i=DEB.length-1;i>=0;i--){const D=DEB[i],g=D.g;D.t+=dt;
-  if(D.k==='fall'){const p=Math.min(1,D.t/.45);g.rotation.z=D.s*1.5*p*p;g.position.y=D.y0+.035*p;if(D.t>9)g.position.y-=(D.t-9)*.06;if(D.t>11){SC.remove(g);DEB.splice(i,1)}continue}
+  if(D.k==='fall'){if(D.o&&(D.o.legs||D.o.dlegs)&&typeof H_fall==='function'){H_fall(D,dt);if(D.t>9)g.position.y-=(D.t-9)*.06;if(D.t>11){SC.remove(g);DEB.splice(i,1)}continue}const p=Math.min(1,D.t/.45);g.rotation.z=D.s*1.5*p*p;g.position.y=D.y0+.035*p;if(D.t>9)g.position.y-=(D.t-9)*.06;if(D.t>11){SC.remove(g);DEB.splice(i,1)}continue}
   if(!D.land){D.vy-=9.8*dt;g.position.x+=D.vx*dt;g.position.y+=D.vy*dt;g.position.z+=D.vz*dt;g.rotation.x+=D.wx*dt;g.rotation.y+=D.wy*dt;g.rotation.z+=D.wz*dt;
    if(Math.random()<dt*(D.small?12:30))fx.push({t:'smoke3',x:g.position.x*T,y:g.position.z*T,h:g.position.y,life:1.8,max:1.8,r:.3});if(Math.random()<dt*25)fx.push({t:'fire3',x:g.position.x*T,y:g.position.z*T,h:g.position.y,life:.35,max:.35});
    if(g.position.y<.06&&D.vy<0){if(D.big&&!D.boomed){D.boomed=1;boom(g.position.x*T,g.position.z*T,1.1);fx.push({t:'crater',x:g.position.x*T,y:g.position.z*T,r:14,life:30,max:30})}if(D.bounced){D.land=1;g.position.y=.05;g.rotation.x=Math.round(g.rotation.x/Math.PI)*Math.PI*.0+(Math.random()-.5)*.5;g.rotation.z=(Math.random()-.5)*.5;fx.push({t:'dust3',x:g.position.x*T,y:g.position.z*T,h:.05,life:1.2,max:1.2,r:.4})}
