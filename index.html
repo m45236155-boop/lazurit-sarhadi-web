@@ -1043,7 +1043,7 @@ const FLAG={},FLAGC={};function mkFlag(n){const c=document.createElement('canvas
  else if(n==='mod'){g.fillStyle='#1d5a3c';g.fillRect(0,0,90,60);g.strokeStyle='#d9b54a';g.lineWidth=2;g.strokeRect(3,3,84,54);g.fillStyle='#e6c25a';g.textAlign='center';g.font='bold 9px sans-serif';g.fillText("O'ZBEKISTON",45,24);g.fillText('RESPUBLIKASI',45,35);g.font='bold 8px sans-serif';g.fillText('QUROLLI KUCHLARI',45,47);g.textAlign='start'}
  FLAGC[n]=c;return FLAG[n]=c.toDataURL()}
 function showStart(resume){const o=$('ov');o.classList.remove('off');
- $('card').innerHTML=`${langSel()}<div class="kick"><i></i>Zamonaviy urush strategiyasi</div><h1>Lazurit Sarhadi<span class="vbadge">v1.33.1</span></h1><div class="newbox"><b>Yangi:</b> <span>Bir bazadagi 2 ta kazarma, zavod yoki aviabaza endi bir vaqtda ishlaydi: ishlab chiqarish tezlashadi. Boshqa bazadagi binoni ikki marta bosing: u asosiy bo'ladi va qo'shinlar o'sha yerdan chiqadi. Ko'chma shtabni ikki marta bossangiz, shtabga aylanadi. Onlayn o'yinda xost chiqib ketsa ham jang to'xtamaydi: boshqa o'yinchi xost bo'ladi va hamma o'ynashda davom etadi. Ovozli chat endi mobil internetda ham ishlaydi: to'g'ridan-to'g'ri ulanib bo'lmasa, ovoz o'yin aloqasi orqali boradi. Tuzatildi: onlayn o'yinda qo'shilgan o'yinchi beton devor qo'yganda boshqa binolar ko'rinib, o'yin qotib qolardi. Telefon qo'ng'irog'i yoki boshqa ilovadan keyin onlayn jangga avtomatik qaytasiz; o'yinni yopib qayta ochsangiz, menyuda "Jangga qaytish" tugmasi chiqadi.</span><div class="nbpic"><svg viewBox="0 0 150 84" aria-hidden="true"><rect width="150" height="84" fill="#26341f"/><rect x="108" width="42" height="84" fill="#141b21"/><rect x="111" y="4" width="36" height="14" rx="2" fill="#0b0f13"/><rect x="111" y="22" width="36" height="28" rx="2" fill="#000"/><rect x="4" y="4" width="16" height="14" rx="3" fill="#0b0f13" stroke="#4fd8c4" stroke-width="1.5"/><path d="M8 8h8v5h-5l-3 2z" fill="none" stroke="#cfe3ec" stroke-width="1.2"/><rect x="23" y="4" width="14" height="14" rx="3" fill="#0b0f13" stroke="#4fd8c4" stroke-width="1.5"/><rect x="28.5" y="6.5" width="3" height="6" rx="1.5" fill="#cfe3ec"/><path d="M27 11a3 3 0 0 0 6 0M30 14v2" fill="none" stroke="#cfe3ec" stroke-width="1"/><circle cx="20.5" cy="11" r="15" fill="none" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M60 46 38 22" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/><path d="M38 22l1 7M38 22l7 1" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/><rect x="44" y="52" width="16" height="12" fill="#8a7f68"/><circle cx="76" cy="40" r="2" fill="#2fd0bc"/><circle cx="82" cy="44" r="2" fill="#2fd0bc"/></svg><span>Chat va mikrofon tugmalari shu yerda, faqat onlayn jang boshlangach chiqadi</span></div></div><p class="note" style="margin-top:6px">Razvedkachi egallagan zavod, kazarma yoki aviabaza endi o'sha davlatning o'z texnikasini ham chiqaradi (ro'yxatda qizil davlat belgisi bilan).</p><p class="note" style="font-size:11px;opacity:.7;margin-top:6px">Texnika nomlari to'qima. O'yin hech bir ishlab chiqaruvchi, kompaniya yoki davlat idorasi bilan bog'liq emas va ular tomonidan qo'llab-quvvatlanmaydi.</p>${!resume?`<button class="go gotut${localStorage.getItem('lz_tut_done')?'':' new'}" id="goTut">O'rganish<small>Yangi o'yinchilar uchun: asoslar 3 daqiqada</small></button>`:''}${!resume&&saveInfo()?`<button class="go gores" id="goRes">Jangni davom ettirish<small>${saveInfo()}</small></button>`:''}<p>Sarhaddagi lazurit konlari uchun zamonaviy urush. Davlatingizni tanlang: baza quring, kristall yig'ing, piyoda, tank, artilleriya, PVO, dron va samolyotlardan armiya tuzing va raqib bazasini yo'q qiling.</p>
+ $('card').innerHTML=`${langSel()}<div class="kick"><i></i>Zamonaviy urush strategiyasi</div><h1>Lazurit Sarhadi<span class="vbadge">v1.34.0</span></h1><div class="newbox"><b>Yangi:</b> <span>Bir bazadagi 2 ta kazarma, zavod yoki aviabaza endi bir vaqtda ishlaydi: ishlab chiqarish tezlashadi. Boshqa bazadagi binoni ikki marta bosing: u asosiy bo'ladi va qo'shinlar o'sha yerdan chiqadi. Ko'chma shtabni ikki marta bossangiz, shtabga aylanadi. Onlayn o'yinda xost chiqib ketsa ham jang to'xtamaydi: boshqa o'yinchi xost bo'ladi va hamma o'ynashda davom etadi. Ovozli chat endi mobil internetda ham ishlaydi: to'g'ridan-to'g'ri ulanib bo'lmasa, ovoz o'yin aloqasi orqali boradi. Tuzatildi: onlayn o'yinda qo'shilgan o'yinchi beton devor qo'yganda boshqa binolar ko'rinib, o'yin qotib qolardi. Telefon qo'ng'irog'i yoki boshqa ilovadan keyin onlayn jangga avtomatik qaytasiz; o'yinni yopib qayta ochsangiz, menyuda "Jangga qaytish" tugmasi chiqadi.</span><div class="nbpic"><svg viewBox="0 0 150 84" aria-hidden="true"><rect width="150" height="84" fill="#26341f"/><rect x="108" width="42" height="84" fill="#141b21"/><rect x="111" y="4" width="36" height="14" rx="2" fill="#0b0f13"/><rect x="111" y="22" width="36" height="28" rx="2" fill="#000"/><rect x="4" y="4" width="16" height="14" rx="3" fill="#0b0f13" stroke="#4fd8c4" stroke-width="1.5"/><path d="M8 8h8v5h-5l-3 2z" fill="none" stroke="#cfe3ec" stroke-width="1.2"/><rect x="23" y="4" width="14" height="14" rx="3" fill="#0b0f13" stroke="#4fd8c4" stroke-width="1.5"/><rect x="28.5" y="6.5" width="3" height="6" rx="1.5" fill="#cfe3ec"/><path d="M27 11a3 3 0 0 0 6 0M30 14v2" fill="none" stroke="#cfe3ec" stroke-width="1"/><circle cx="20.5" cy="11" r="15" fill="none" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M60 46 38 22" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/><path d="M38 22l1 7M38 22l7 1" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/><rect x="44" y="52" width="16" height="12" fill="#8a7f68"/><circle cx="76" cy="40" r="2" fill="#2fd0bc"/><circle cx="82" cy="44" r="2" fill="#2fd0bc"/></svg><span>Chat va mikrofon tugmalari shu yerda, faqat onlayn jang boshlangach chiqadi</span></div></div><p class="note" style="margin-top:6px">Razvedkachi egallagan zavod, kazarma yoki aviabaza endi o'sha davlatning o'z texnikasini ham chiqaradi (ro'yxatda qizil davlat belgisi bilan).</p><p class="note" style="font-size:11px;opacity:.7;margin-top:6px">Texnika nomlari to'qima. O'yin hech bir ishlab chiqaruvchi, kompaniya yoki davlat idorasi bilan bog'liq emas va ular tomonidan qo'llab-quvvatlanmaydi.</p>${!resume?`<button class="go gotut${localStorage.getItem('lz_tut_done')?'':' new'}" id="goTut">O'rganish<small>Yangi o'yinchilar uchun: asoslar 3 daqiqada</small></button>`:''}${!resume&&saveInfo()?`<button class="go gores" id="goRes">Jangni davom ettirish<small>${saveInfo()}</small></button>`:''}<p>Sarhaddagi lazurit konlari uchun zamonaviy urush. Davlatingizni tanlang: baza quring, kristall yig'ing, piyoda, tank, artilleriya, PVO, dron va samolyotlardan armiya tuzing va raqib bazasini yo'q qiling.</p>
  ${resume?'':`<div class="nats">${Object.entries(NAT).map(([k,N])=>`<button class="nat${k===natPick?' on':''}" data-n="${k}"><span class="fl"><img alt="" src="${FLAG[k]||mkFlag(k)}">${k==='uz'?`<img alt="Turon" src="${FLAG.turon||mkFlag('turon')}"><img alt="Amir Temur bayrog'i" src="${FLAG.temur||mkFlag('temur')}"><img alt="Qurolli Kuchlar bayrog'i" src="${FLAG.mod||mkFlag('mod')}">`:''}</span><b>${N.n}</b><small>${N.bonus}</small><small class="eq">${N.u.mbt} · ${N.u.heli} · ${N.u.bmb}</small></button>`).join('')}</div>`}
  <div class="roster">${['mbt','ifv','arty','mlrs','sam','drone','heli','ftr','bmb'].map(k=>`<img alt="" title="${U[k].n}" src="${ICON[k]}">`).join('')}</div>
  ${resume?'':`<div class="diff">${Object.entries(DIFF).map(([k,d])=>`<button class="btn${k===diff?' on':''}" data-d="${k}">${d.n}</button>`).join('')}</div>`}
@@ -4807,6 +4807,7 @@ function drvUnit(u,dt,inp){const d=U[u.type],k=drvKind(u);u.path=null;u.tgt=null
   if(m>.05){const a=yaw+Math.atan2(mx,my);vx=Math.cos(a)*sp*m;vy=Math.sin(a)*sp*m;const face=(inp.f||k!=='inf'&&k!=='veh')&&k!=='air'?yaw:a;let da=face-u.ang;da=Math.atan2(Math.sin(da),Math.cos(da));u.ang+=Math.sign(da)*Math.min(Math.abs(da),dt*(d.fly?3.5:9))}
   else if(inp.f||k==='ufo'){let da=yaw-u.ang;da=Math.atan2(Math.sin(da),Math.cos(da));u.ang+=Math.sign(da)*Math.min(Math.abs(da),dt*(d.fly?3:9))}
   u.tang=k==='inf'||k==='ufo'?yaw:u.ang}
+ if(d.fly){const ac=Math.min(1,dt*(d.jet?1.6:2.2));u.dvx=(u.dvx||0)+(vx/Math.max(dt,1e-3)-(u.dvx||0))*ac;u.dvy=(u.dvy||0)+(vy/Math.max(dt,1e-3)-(u.dvy||0))*ac;vx=u.dvx*dt;vy=u.dvy*dt;if(Math.abs(vx)+Math.abs(vy)<1e-3)vx=vy=0}
  if(vx||vy){const lo=8,hiX=MW*T-8,hiY=MH*T-8;let nx=Math.max(lo,Math.min(hiX,u.x+vx)),ny=Math.max(lo,Math.min(hiY,u.y+vy));
   if(d.fly){u.x=nx;u.y=ny}else{const ok=(x,y)=>{const tx=tOf(x),ty=tOf(y);return pass(tx,ty)||(tx===tOf(u.x)&&ty===tOf(u.y))};
    if(ok(nx,ny)){u.x=nx;u.y=ny}else if(ok(nx,u.y))u.x=nx;else if(ok(u.x,ny))u.y=ny}u.walk=(u.walk||0)+dt}
@@ -4854,9 +4855,34 @@ function drvBang(kind){try{if(!SND.on||!SND.ctx||SND.ctx.state!=='running')retur
  case 'laser':case 'plasma':sTone(t,.32,.32,1700,190,'sawtooth');sTone(t,.38,.22,820,80,'square');sNoise(t,.25,.2,3000,600,'bandpass',2);break}}catch(_){}}
 /* after the scene sync: soldiers lying prone, recoil of the driven vehicle */
 function drvAimZ(){return Math.max(-.3,Math.min(.4,-DRV.pitch*.6))}
-function drvPost(dt){for(const e of ents){if(!e.prone||e.dead||e.kind!=='u')continue;const o=OBJ.get(e.id);if(!o)continue;o.root.rotation.z=-1.42;o.root.position.y=.035;if(o.legs){o.legs[0].rotation.z*=.3;o.legs[1].rotation.z*=.3}if(o.arm){o.arm.rotation.z=1.36+(e===DRV.e?drvAimZ():0);o.arm.rotation.x=0;o.arm.rotation.y=0}}
+function drvPost(dt){drvPost2(dt);for(const e of ents){if(!e.prone||e.dead||e.kind!=='u')continue;const o=OBJ.get(e.id);if(!o)continue;o.root.rotation.z=-1.42;o.root.position.y=.035;if(o.legs){o.legs[0].rotation.z*=.3;o.legs[1].rotation.z*=.3}if(o.arm){o.arm.rotation.z=1.36+(e===DRV.e?drvAimZ():0);o.arm.rotation.x=0;o.arm.rotation.y=0}}
  const ue=DRV.e;if(ue&&!ue.prone&&!ue.dead&&drvKind(ue)==='inf'){const o=OBJ.get(ue.id);if(o&&o.arm){o.arm.rotation.z=drvAimZ();o.arm.rotation.x*=.3}}
  const u=DRV.e;if(u&&DRV.rec>0){const o=OBJ.get(u.id);if(o){o.root.position.x-=Math.cos(u.tang)*DRV.rec*.06;o.root.position.z-=Math.sin(u.tang)*DRV.rec*.06;o.root.rotation.z+=DRV.rec*.05}DRV.rec=Math.max(0,DRV.rec-dt*5)}}
+function drvPost2(dt){const u=DRV.e;if(!DRV.on||!u||u.dead)return;const o=OBJ.get(u.id);if(!o)return;const d=U[u.type],k=drvKind(u);
+ if(d.fly){const sp=Math.hypot(u.dvx||0,u.dvy||0)/Math.max(1,d.spd),fw=((u.dvx||0)*Math.cos(u.ang)+(u.dvy||0)*Math.sin(u.ang))/Math.max(1,d.spd),sd=(-(u.dvx||0)*Math.sin(u.ang)+(u.dvy||0)*Math.cos(u.ang))/Math.max(1,d.spd);
+  o.dP=(o.dP||0)+((k==='air'&&!d.jet?-.16*fw:k==='ufo'?-.05*fw:0)-(o.dP||0))*Math.min(1,dt*3);o.dR=(o.dR||0)+((d.jet?0:.22*sd)-(o.dR||0))*Math.min(1,dt*3);
+  o.root.rotation.z=o.dP;if(!d.jet)o.root.rotation.x=o.dR+(o.roll||0)*.5;u._sp=sp}
+ /* first person: hide own body (soldier keeps arms + rifle) */
+ const fp=DRV.view===1||DRV.ads;for(const c of o.root.children){c.visible=!fp||(k==='inf'&&c===o.arm&&!DRV.ads)}o._fp=fp;
+ if(DRV.on)drvCam()}
+function drvAdsFov(e){const k=drvKind(e);return e.type==='snp'?11:k==='inf'?34:k==='veh'?20:k==='ufo'?30:26}
+function drvAds(v){if(!DRV.on)return;DRV.ads=v===undefined?(DRV.ads?0:1):v;DRV.cp=null;const L=DRV.cl;if(!L)return;L.classList.toggle('ads',!!DRV.ads);const sc=L.querySelector('.dscope');if(sc)sc.innerHTML=DRV.ads?drvScopeSvg(DRV.e):'';if(DRV.ads)sTone&&SND.ctx&&sTone(SND.ctx.currentTime,.06,.05,900,600,'square')}
+function drvScopeSvg(u){const k=drvKind(u),S=b=>`<svg viewBox="-800 -450 1600 900" preserveAspectRatio="xMidYMid slice">${b}</svg>`,z=Math.round(60/drvAdsFov(u)*10)/10;
+ if(u.type==='snp')return S(`<path fill="#050505" fill-rule="evenodd" d="M-3000-3000H3000V3000H-3000Z M-330 0a330 330 0 1 0 660 0a330 330 0 1 0-660 0Z"/>
+<circle r="330" fill="none" stroke="#000" stroke-width="40" stroke-opacity=".6"/><circle r="300" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="30"/>
+<g stroke="#111" stroke-width="3"><path d="M-330 0H-30M30 0H330M0-330V-30M0 30V330"/></g><g stroke="#111" stroke-width="9"><path d="M-330 0H-190M190 0H330M0 190V330"/></g>
+<g fill="#111">${[-4,-3,-2,-1,1,2,3,4].map(i=>`<circle cx="${i*40}" r="4"/><circle cy="${i*40}" r="4"/>`).join('')}</g><circle r="3" fill="#e02020"/>
+<text x="0" y="380" fill="#9fe8b0" font-family="Chakra Petch,monospace" font-size="26" text-anchor="middle">${z}×</text>`);
+ if(k==='inf')return S(`<path fill="#000" fill-opacity=".55" fill-rule="evenodd" d="M-3000-3000H3000V3000H-3000Z M-260 0a260 260 0 1 0 520 0a260 260 0 1 0-520 0Z"/><circle r="260" fill="none" stroke="#1a1a1a" stroke-width="22"/>
+<circle r="10" fill="none" stroke="#ff3b3b" stroke-width="3"/><circle r="2.5" fill="#ff3b3b"/><text x="0" y="300" fill="#fff" fill-opacity=".7" font-family="Chakra Petch,monospace" font-size="22" text-anchor="middle">${z}×</text>`);
+ const ac=k==='ufo'?'#c9a4ff':'#a8ffb8';
+ return S(`<rect x="-3000" y="-3000" width="6000" height="6000" fill="${k==='ufo'?'#3a1670':'#0f3a1c'}" opacity=".22"/>
+<path fill="#0a0c0b" fill-rule="evenodd" d="M-3000-3000H3000V3000H-3000Z M-560-330H560V330H-560Z"/><rect x="-560" y="-330" width="1120" height="660" fill="none" stroke="#2c332e" stroke-width="10"/>
+<g stroke="${ac}" stroke-width="2.5" fill="none" opacity=".85"><path d="M-560 0H-40M40 0H560M0-330V-40M0 40V330"/><path d="M-60-60h20M-60-60v20M60-60h-20M60-60v20M-60 60h20M-60 60v-20M60 60h-20M60 60v-20"/>
+${[1,2,3,4,5].map(i=>`<path d="M-12 ${i*50}h24"/><text x="22" y="${i*50+7}" fill="${ac}" stroke="none" font-size="18" font-family="Chakra Petch,monospace">${i*2}</text>`).join('')}</g>
+<g fill="${ac}" font-family="Chakra Petch,monospace" font-size="22" opacity=".85"><text x="-540" y="-300">${k==='veh'?drvTr('NISHON','GUNNER','НАВОДЧИК'):drvTr('OPTIKA','OPTICS','ОПТИКА')} ${z}×</text><text x="540" y="-300" text-anchor="end">${k==='ufo'?'PSI':'TV'}</text></g>`)}
+function drvView(){if(!DRV.on)return;DRV.view=DRV.view?0:1;DRV.cp=null;const L=DRV.cl;if(L)L.classList.toggle('fp',DRV.view===1);
+ const k=drvKind(DRV.e);toast(DRV.view?(k==='inf'?drvTr('Birinchi shaxs ko\'rinishi','First person view','Вид от первого лица'):drvTr('Kabina ichidan ko\'rinish','Cockpit view','Вид из кабины')):drvTr('Uchinchi shaxs ko\'rinishi','Third person view','Вид от третьего лица'))}
 /* ---------- input ---------- */
 function drvInput(){const u=DRV.e;let mx=0,my=0;const K=DRV.k;
  if(K.w||K.arrowup)my+=1;if(K.s||K.arrowdown)my-=1;if(K.d||K.arrowright)mx+=1;if(K.a||K.arrowleft)mx-=1;
@@ -4869,10 +4895,22 @@ function drvInput(){const u=DRV.e;let mx=0,my=0;const K=DRV.k;
 /* ---------- camera (called from camUpd) ---------- */
 function drvCam(){const e=DRV.e;if(!e)return false;const o=OBJ.get(e.id);const px=o?o.root.position.x:e.x/T,pz=o?o.root.position.z:e.y/T,py=o?o.root.position.y:hOf(e);
  const P_=TPL[e.type+'|'+e.team];const hg=P_?P_.hgt:.5,r=(U[e.type].r||10)/T,k=drvKind(e);
+ const fov=DRV.ads?drvAdsFov(e):(DRV.view?72:(DRV_MOB?62:58));if(Math.abs(CAM.fov-fov)>.01){CAM.fov=fov;CAM.updateProjectionMatrix()}
+ if(DRV.view===1||DRV.ads){const c=Math.cos(DRV.yaw),s=Math.sin(DRV.yaw),fa=k==='veh'?e.tang:k==='inf'?DRV.yaw:e.ang,fc=Math.cos(fa),fs=Math.sin(fa);
+  let ex,ey,ez;if(k==='inf'){const lc=Math.cos(fa-1.5708),ls=Math.sin(fa-1.5708);const bk=e.prone?-hg*.8:.035;ey=py+(e.prone?.085:hg*.84);ex=px-fc*bk+lc*.012;ez=pz-fs*bk+ls*.012}
+  else if(k==='veh'){const bc=Math.cos(e.ang),bs=Math.sin(e.ang);ey=py+hg*.86;ex=px+bc*r*.12;ez=pz+bs*r*.12}
+  else{ey=py+hg*(k==='ufo'?.55:.3);ex=px+fc*r*(k==='ufo'?.1:.62);ez=pz+fs*r*(k==='ufo'?.1:.62)}
+  const P=Math.max(-.6,Math.min(.9,DRV.pitch*.9-(k==='inf'?0:.08)));CAM.position.set(ex,ey,ez);
+  if(DRV.shake>.01){const q=DRV.shake*.025;CAM.position.x+=(Math.random()-.5)*q;CAM.position.y+=(Math.random()-.5)*q;DRV.shake*=.86}
+  let sw=0,sv=0;if(DRV.ads&&k==='inf'){const still=Math.hypot(e.x-(DRV.slx??e.x),e.y-(DRV.sly??e.y))<.5,a=(e.prone?.25:1)*(still?.0035:.012)*(e.type==='snp'?.7:1);sw=Math.sin(time*1.3)*a;sv=Math.sin(time*2.1+1)*a*.7}DRV.slx=e.x;DRV.sly=e.y;
+  CAM.lookAt(ex+Math.cos(DRV.yaw+sw)*Math.cos(P+sv)*4,ey-Math.sin(P+sv)*4,ez+Math.sin(DRV.yaw+sw)*Math.cos(P+sv)*4);
+  if(k==='air'&&!U[e.type].jet||k==='ufo'){}else if(U[e.type].fly){const o2=OBJ.get(e.id);if(o2)CAM.rotateZ(-(o2.roll||0)*.6)}
+  CAM.updateMatrixWorld();camX=e.x;camY=e.y;
+  sun.position.set(px+SUNOFF.x,SUNOFF.y,pz+SUNOFF.z);sun.target.position.set(px,0,pz);return true}
  const dd=Math.max(.75,Math.min(5,(hg*1.7+r*2.6)))*DRV.zoom*(k==='inf'?1.25:1),ph=.2+DRV.pitch;
  const c=Math.cos(DRV.yaw),s=Math.sin(DRV.yaw),ch=Math.cos(ph)*dd,lift=Math.sin(ph)*dd+hg*.55;
  const tx=px-c*ch,ty=py+lift,tz=pz-s*ch;
- if(!DRV.cp)DRV.cp=new THREE.Vector3(tx,ty,tz);else DRV.cp.lerp(new THREE.Vector3(tx,ty,tz),.35);
+ if(!DRV.cp)DRV.cp=new THREE.Vector3(tx,ty,tz);else DRV.cp.lerp(new THREE.Vector3(tx,ty,tz),U[e.type].fly?.22:.35);
  const gy=.12;if(DRV.cp.y<gy)DRV.cp.y=gy;
  CAM.position.copy(DRV.cp);if(DRV.shake>.01){const q=DRV.shake*.05;CAM.position.x+=(Math.random()-.5)*q;CAM.position.y+=(Math.random()-.5)*q;CAM.position.z+=(Math.random()-.5)*q;DRV.shake*=.86}CAM.lookAt(px+c*dd*1.6,py+hg*.75-DRV.pitch*dd*.9,pz+s*dd*1.6);CAM.updateMatrixWorld();
  camX=e.x;camY=e.y;
@@ -4880,7 +4918,7 @@ function drvCam(){const e=DRV.e;if(!e)return false;const o=OBJ.get(e.id);const p
  return true}
 /* ---------- enter / exit ---------- */
 function drvEnter(u){if(!started||over||!drvCan(u))return;if(DRV.on)drvExit(1);
- DRV.on=1;DRV.e=u;DRV.yaw=k0(u);DRV.pitch=0;DRV.zoom=1;DRV.k={};DRV.joy=null;DRV.look=null;DRV.f1=DRV.f2=DRV.up=DRV.dn=0;DRV.ab=0;DRV.pr=0;DRV.cp=null;DRV.feed=[];DRV.hits.clear();DRV.lastHp=u.hp;DRV.lx=u.x;DRV.ly=u.y;DRV.spd=0;
+ DRV.on=1;DRV.e=u;DRV.yaw=k0(u);DRV.pitch=0;DRV.zoom=1;DRV.k={};DRV.joy=null;DRV.look=null;DRV.f1=DRV.f2=DRV.up=DRV.dn=0;DRV.ab=0;DRV.pr=0;DRV.cp=null;DRV.view=DRV.view||0;DRV.ads=0;DRV.feed=[];DRV.hits.clear();DRV.lastHp=u.hp;DRV.lx=u.x;DRV.ly=u.y;DRV.spd=0;
  u.abN=0;sel=[];
  DRV.sFov=CAM.fov;DRV.sNear=CAM.near;DRV.sFar=CAM.far;CAM.fov=DRV_MOB?62:58;CAM.near=.05;CAM.far=170;CAM.updateProjectionMatrix();
  document.body.classList.add('drvOn');DRV.hidden=[];for(const n of document.body.children){if(n.id==='app'||n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.id==='drvL')continue;if(n.style.display!=='none'){DRV.hidden.push([n,n.style.display]);n.style.display='none'}}
@@ -4890,11 +4928,37 @@ function k0(u){return drvKind(u)==='veh'?(u.tang??u.ang??0):(u.ang||0)}
 function drvExit(quiet){if(!DRV.on)return;const u=DRV.e;DRV.on=0;cancelAnimationFrame(DRV.raf);
  if(MP.g&&u)mpCmd({c:'drv',id:u.id,off:1});
  if(u&&!u.dead){u.prone=0;u.order='idle';u.home=[u.x,u.y];u.path=null;sel=[u];center(u.x,u.y)}
- if(u)u.dAlt=0;DRV.e=null;try{if(document.pointerLockElement)document.exitPointerLock()}catch(_){}
+ DRV.ads=0;if(u){u.dAlt=0;u.dvx=u.dvy=0;const o=OBJ.get(u.id);if(o){for(const c of o.root.children)c.visible=true;o.dP=o.dR=0}}DRV.e=null;try{if(document.pointerLockElement)document.exitPointerLock()}catch(_){}
  CAM.fov=DRV.sFov||36;CAM.near=DRV.sNear||.5;CAM.far=DRV.sFar>50?DRV.sFar:400;CAM.updateProjectionMatrix();
  drvOrient(0);document.body.classList.remove('drvOn','drvRot');for(const[n,d]of DRV.hidden)n.style.display=d;DRV.hidden=[];const L=$('drvL');if(L)L.remove();resize()}
+/* ---------- cockpit / interior overlays (first-person view) ---------- */
+function drvCockSvg(k,u){const S=(b)=>`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${b}</svg>`;
+ if(k==='inf')return '';
+ if(k==='veh'){const bx=U[u.type].wpn?1:0;return S(`<defs><linearGradient id="dkm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1f1c"/><stop offset="1" stop-color="#0c0e0d"/></linearGradient></defs>
+<path fill="url(#dkm)" fill-rule="evenodd" d="M-400-200H2000V1100H-400Z M300 150 Q300 110 340 110 H1260 Q1300 110 1300 150 V700 Q1300 740 1260 740 H340 Q300 740 300 700Z"/>
+<path fill="none" stroke="#3b443d" stroke-width="10" d="M300 150 Q300 110 340 110 H1260 Q1300 110 1300 150 V700 Q1300 740 1260 740 H340 Q300 740 300 700Z"/>
+<path fill="none" stroke="#000" stroke-opacity=".5" stroke-width="26" d="M313 160 Q313 123 350 123 H1250 Q1287 123 1287 160 V690 Q1287 727 1250 727 H350 Q313 727 313 690Z"/>
+${bx?`<g stroke="#9fe8b0" stroke-opacity=".7" stroke-width="2" fill="none"><path d="M560 378H760M840 378H1040M800 160V338M800 418V600"/>${[1,2,3,4].map(i=>`<path d="M${800-i*40} 410v${8+i*3}M${800+i*40} 410v${8+i*3}"/>`).join('')}<path d="M780 470h40M786 520h28M790 570h20"/></g>`:''}
+<g fill="#2a302b"><rect x="380" y="760" width="230" height="110" rx="10"/><rect x="990" y="760" width="230" height="110" rx="10"/></g>
+<g fill="#9fe8b0" font-family="Chakra Petch,monospace" font-size="22" opacity=".8"><text x="400" y="800">${drvTr('NISHON','SIGHT','ПРИЦЕЛ')} 8×</text><text x="1010" y="800">${drvTr('ZIRH','ARMOR','БРОНЯ')} OK</text></g>
+<g fill="#ffb347"><circle cx="420" cy="840" r="7"/><circle cx="450" cy="840" r="7" fill="#6f6"/><circle cx="480" cy="840" r="7" fill="#6f6"/></g>`)}
+ if(k==='ufo')return S(`<path fill="#120a1e" fill-opacity=".92" fill-rule="evenodd" d="M-400-200H2000V1100H-400Z M800 40 L1440 260 L1440 640 L800 860 L160 640 L160 260Z"/>
+<path fill="none" stroke="#b98cff" stroke-opacity=".75" stroke-width="6" d="M800 40 L1440 260 L1440 640 L800 860 L160 640 L160 260Z"/>
+<path fill="none" stroke="#b98cff" stroke-opacity=".25" stroke-width="3" d="M800 40V120M1440 260L1370 290M1440 640L1370 610M800 860V780M160 640L230 610M160 260L230 290"/>
+<rect x="0" y="0" width="1600" height="900" fill="#9a6bff" opacity=".07"/>`);
+ return S(`<defs><linearGradient id="dkp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3238"/><stop offset="1" stop-color="#14181b"/></linearGradient></defs>
+<path fill="#1a1f23" d="M-400-200H2000V20 Q800 -60 -400 20Z"/>
+<path fill="#1a1f23" d="M640-20 L700-20 L560 640 L470 640Z M960-20 L900-20 L1040 640 L1130 640Z"/>
+<path fill="#22282c" d="M-400 300 L60 260 L250 700 L-400 760Z M2000 300 L1540 260 L1350 700 L2000 760Z"/>
+<path fill="url(#dkp)" d="M-400 1100 V700 Q300 600 800 640 Q1300 600 2000 700 V1100Z"/>
+<path fill="none" stroke="#4a545b" stroke-width="4" d="M-400 700 Q300 600 800 640 Q1300 600 2000 700"/>
+<g fill="#0a0d0f" stroke="#59646b" stroke-width="3">${[330,470,1130,1270].map(x=>`<circle cx="${x}" cy="760" r="52"/>`).join('')}<rect x="690" y="690" width="220" height="150" rx="8"/></g>
+<g stroke="#7fe7ff" stroke-width="3" fill="none" opacity=".85">${[330,470,1130,1270].map((x,i)=>`<path d="M${x} 760 L${x+Math.cos(i*1.3+.5)*40} ${760-Math.abs(Math.sin(i*1.3+.5))*40}"/>`).join('')}<path d="M705 790 H895 M705 765 Q800 735 895 765" stroke="#6f6"/><path d="M800 700V830" stroke="#6f6" stroke-opacity=".4"/></g>
+<g fill="#ffb347"><circle cx="600" cy="720" r="6"/><circle cx="1000" cy="720" r="6" fill="#6f6"/></g>`)}
 /* ---------- HUD ---------- */
 const DRV_IC={
+ scope:'<svg viewBox="0 0 24 24" style="width:16px;height:16px;vertical-align:-3px"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6" stroke="currentColor" stroke-width="2"/></svg>',
+ eye:'<svg viewBox="0 0 24 24" style="width:16px;height:16px;vertical-align:-3px"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>',
  fire:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5" stroke="currentColor" stroke-width="2"/></svg>',
  mg:'<svg viewBox="0 0 24 24"><path d="M3 10h13l3-2v8l-3-2H3z" fill="currentColor"/><path d="M6 14v4h3v-4" fill="currentColor"/></svg>',
  smoke:'<svg viewBox="0 0 24 24"><circle cx="8" cy="14" r="5" fill="currentColor" opacity=".8"/><circle cx="15" cy="11" r="6" fill="currentColor" opacity=".6"/><circle cx="12" cy="17" r="4" fill="currentColor"/></svg>',
@@ -4908,9 +4972,9 @@ const DRV_IC={
 function drvIcons(u){const k=drvKind(u),w=U[u.type].wpn;const m=k==='ufo'?'fire':w&&(w.kind==='rocket'||w.kind==='hrocket'||w.kind==='missile')?'rocket':'fire';
  return k==='veh'?[m,'mg','smoke']:k==='inf'?[m,'gren','prone']:k==='air'?[m,'mg','flare']:[m,'beam','shield']}
 function drvHud(){const u=DRV.e,k=drvKind(u),ufo=k==='ufo',air=k==='air'||ufo;const AC=ufo?'#b98cff':'#7fe7ff';
- const old=$('drvL');if(old)old.remove();const L=document.createElement('div');L.id='drvL';L.className=(DRV_MOB?'mob ':'')+(ufo?'ufo ':'')+(air?'air ':'')+k;L.style.setProperty('--ac',AC);
+ const old=$('drvL');if(old)old.remove();const L=document.createElement('div');L.id='drvL';L.className=(DRV_MOB?'mob ':'')+(ufo?'ufo ':'')+(air?'air ':'')+k;L.style.setProperty('--ac',AC);if(DRV.view===1)L.classList.add('fp');
  const ic=drvIcons(u),hasW=!!U[u.type].wpn;
- L.innerHTML=`<div class="dvig"></div>
+ L.innerHTML=`<div class="dvig"></div><div class="dcock">${drvCockSvg(k,u)}</div><div class="dscope"></div>
 <div class="dcomp"><div class="dstrip" id="dvStrip"></div><div class="dhd" id="dvHd">0°</div></div>
 <div class="dmm"><canvas id="dvMM" width="240" height="240"></canvas><div class="dmmL">A</div><div class="dmmR">200 m</div></div>
 <div class="dfeed" id="dvFeed"></div>
@@ -4921,7 +4985,7 @@ function drvHud(){const u=DRV.e,k=drvKind(u),ufo=k==='ufo',air=k==='air'||ufo;co
 ${air?`<div class="dlad l"><b>${drvTr('TEZLIK','SPEED','СКОРОСТЬ')}</b><small>${drvTr('km/soat','km/h','км/ч')}</small><span id="dvSpd">0</span></div><div class="dlad r"><b>${drvTr('BALANDLIK','ALTITUDE','ВЫСОТА')}</b><small>m</small><span id="dvAlt">0</span></div><div class="dhor" id="dvHor"></div>`:''}
 <div class="dstat"><div class="dsil">${k==='inf'?'<svg viewBox="0 0 40 60"><circle cx="20" cy="8" r="6"/><rect x="11" y="16" width="18" height="22" rx="3"/><rect x="12" y="38" width="7" height="20"/><rect x="21" y="38" width="7" height="20"/></svg>':air?'<svg viewBox="0 0 60 40"><ellipse cx="30" cy="20" rx="26" ry="7"/><rect x="26" y="4" width="8" height="32" rx="3"/></svg>':'<svg viewBox="0 0 60 40"><rect x="4" y="6" width="52" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="0" y="4" width="8" height="32"/><rect x="52" y="4" width="8" height="32"/><circle cx="30" cy="20" r="9"/><rect x="30" y="18" width="28" height="4"/></svg>'}</div>
  <div class="dsb"><div class="dsn"><span>${nm(u.team,u.type)}</span><span id="dvHp"></span></div><div class="dseg" id="dvSeg">${'<i></i>'.repeat(10)}</div><div class="dsc" id="dvCond"></div></div></div>
-${DRV_MOB?`<div class="dtop"><button class="dbtn dx" data-x="1">✕ ${drvTr('Xarita','Map','Карта')}</button></div>
+${DRV_MOB?`<div class="dtop"><button class="dbtn dvw" data-z="1">${DRV_IC.scope} ${drvTr('Nishon','Aim','Прицел')}</button><button class="dbtn dvw" data-v="1">${DRV_IC.eye} ${drvTr('Ko\'rinish','View','Вид')}</button><button class="dbtn dx" data-x="1">✕ ${drvTr('Xarita','Map','Карта')}</button></div>
 <div class="djoy" id="dvJoy"><div class="djk" id="dvJk"></div></div>
 ${hasW?`<button class="dfire" data-f="1"><svg viewBox="0 0 100 100" class="dfr"><circle cx="50" cy="50" r="47" class="bg"/><circle cx="50" cy="50" r="47" class="fg" id="dvFR"/></svg><span class="di">${DRV_IC[ic[0]]}</span><span class="dl" id="dvF1">${drvWName(u)}</span></button>`:''}
 ${k==='inf'||drvW2(u)?`<button class="dsm d2" data-f="2"><span class="di">${DRV_IC[ic[1]]}</span><span class="dl">${drvW2Name(u)}</span></button>`:''}
@@ -4933,7 +4997,7 @@ ${air?`<div class="dalt"><button class="dsq" data-up="1"><span class="di">${DRV_
  ${k==='inf'||drvW2(u)?`<div class="dws"><span class="di">${DRV_IC[ic[1]]}</span><span class="dn">${drvW2Name(u)}</span><b id="dvW2"></b></div>`:''}
  <div class="dws"><span class="di">${DRV_IC[ic[2]]}</span><span class="dn">${drvAbName(u)}</span><b id="dvW3"></b></div>
  <div class="dwh">${drvTr('Esc yoki F — xaritaga qaytish','Esc or F: back to map','Esc или F: к карте')}</div></div>
-<div class="dkeys"><span><b>W A S D</b> ${drvTr('harakat','move','движение')}</span><span><b>${drvTr('Sichqoncha','Mouse','Мышь')}</b> ${drvTr('nishon','aim','прицел')}</span><span><b>LMB</b> ${drvTr('olov','fire','огонь')}</span>${k==='inf'||drvW2(u)?`<span><b>RMB</b> ${drvW2Name(u)}</span>`:''}${k==='inf'?`<span><b>C</b> ${drvAbName(u)}</span>`:''}<span><b>Q</b> ${drvAbName(u)}</span>${air?`<span><b>Space/Shift</b> ${drvTr('balandlik','altitude','высота')}</span>`:''}<span><b>${drvTr('G\'ildirak','Wheel','Колесо')}</b> ${drvTr('kamera','camera','камера')}</span></div>
+<div class="dkeys"><span><b>W A S D</b> ${drvTr('harakat','move','движение')}</span><span><b>${drvTr('Sichqoncha','Mouse','Мышь')}</b> ${drvTr('nishon','aim','прицел')}</span><span><b>LMB</b> ${drvTr('olov','fire','огонь')}</span>${k==='inf'||drvW2(u)?`<span><b>RMB</b> ${drvW2Name(u)}</span>`:''}${k==='inf'?`<span><b>C</b> ${drvAbName(u)}</span>`:''}<span><b>Q</b> ${drvAbName(u)}</span>${air?`<span><b>Space/Shift</b> ${drvTr('balandlik','altitude','высота')}</span>`:''}<span><b>Z</b> ${drvTr('nishon (zoom)','aim (zoom)','прицел (зум)')}</span><span><b>V</b> ${drvTr('ko\'rinish','view','вид')}</span><span><b>${drvTr('G\'ildirak','Wheel','Колесо')}</b> ${drvTr('kamera','camera','камера')}</span></div>
 <button class="dbtn dx dxd" data-x="1">✕ ${drvTr('Xarita','Map','Карта')}</button>`}`;
  $('view').appendChild(L);DRV.cl=L;
  const stop=e=>e.stopPropagation();for(const ev of['pointerdown','pointerup','pointermove','mousedown','mouseup','click','touchstart','touchend','touchmove','wheel','contextmenu','dblclick'])L.addEventListener(ev,stop);
@@ -4942,7 +5006,7 @@ ${air?`<div class="dalt"><button class="dsq" data-up="1"><span class="di">${DRV_
  L.addEventListener('wheel',e=>{e.preventDefault();DRV.zoom=Math.max(.6,Math.min(2.4,DRV.zoom*Math.pow(1.0015,e.deltaY)))},{passive:false})}
 function drvPD(e){const b=e.target.closest('button');const L=DRV.cl;if(!L)return;e.preventDefault();
  if(b){try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.add('on');b._pid=e.pointerId;
-  if(b.dataset.x){drvExit();return}if(b.dataset.f==='1')DRV.f1=1;if(b.dataset.f==='2')DRV.f2=1;if(b.dataset.up)DRV.up=1;if(b.dataset.dn)DRV.dn=1;if(b.dataset.ab){if(drvKind(DRV.e)==='inf')DRV.pr^=1;else DRV.ab++}return}
+  if(b.dataset.x){drvExit();return}if(b.dataset.v){drvView();return}if(b.dataset.z){drvAds();return}if(b.dataset.f==='1')DRV.f1=1;if(b.dataset.f==='2')DRV.f2=1;if(b.dataset.up)DRV.up=1;if(b.dataset.dn)DRV.dn=1;if(b.dataset.ab){if(drvKind(DRV.e)==='inf')DRV.pr^=1;else DRV.ab++}return}
  const r={width:L.offsetWidth,height:L.offsetHeight},[x,y]=drvLoc(e);
  if(DRV_MOB||e.pointerType==='touch'){try{L.setPointerCapture(e.pointerId)}catch(_){}
   if(x<r.width*.42&&!DRV.joy){DRV.joy={id:e.pointerId,ox:x,oy:y,x:0,y:0};const J=$('dvJoy');if(J){J.style.left=(x-64)+'px';J.style.top=(y-64)+'px';J.style.bottom='auto';J.classList.add('on')}}
@@ -4950,9 +5014,9 @@ function drvPD(e){const b=e.target.closest('button');const L=DRV.cl;if(!L)return
  /* desktop mouse */
  if(!document.pointerLockElement){try{L.requestPointerLock()}catch(_){}}
  if(e.button===0)DRV.f1=1;if(e.button===2)DRV.f2=1;DRV.look={id:e.pointerId,x:e.clientX,y:e.clientY,m:1}}
-function drvPM(e){if(document.pointerLockElement===DRV.cl){DRV.yaw+=e.movementX*.0026;DRV.pitch=Math.max(-.45,Math.min(.75,DRV.pitch+e.movementY*.0018));return}
+function drvPM(e){const zs=DRV.ads?CAM.fov/60:1;if(document.pointerLockElement===DRV.cl){DRV.yaw+=e.movementX*.0026*zs;DRV.pitch=Math.max(-.45,Math.min(.75,DRV.pitch+e.movementY*.0018*zs));return}
  if(DRV.joy&&e.pointerId===DRV.joy.id){const[jx,jy]=drvLoc(e);let dx=jx-DRV.joy.ox,dy=jy-DRV.joy.oy;const m=Math.hypot(dx,dy),R=52;if(m>R){dx*=R/m;dy*=R/m}DRV.joy.x=dx/R;DRV.joy.y=-dy/R;const K=$('dvJk');if(K)K.style.transform=`translate(${dx}px,${dy}px)`;return}
- if(DRV.look&&e.pointerId===DRV.look.id){const[lx,ly]=drvLoc(e),dx=lx-DRV.look.x,dy=ly-DRV.look.y;DRV.look.x=lx;DRV.look.y=ly;DRV.yaw+=dx*(DRV.look.m?.0035:.0062);DRV.pitch=Math.max(-.45,Math.min(.75,DRV.pitch+dy*(DRV.look.m?.0025:.004)))}}
+ if(DRV.look&&e.pointerId===DRV.look.id){const[lx,ly]=drvLoc(e),dx=lx-DRV.look.x,dy=ly-DRV.look.y;DRV.look.x=lx;DRV.look.y=ly;DRV.yaw+=dx*(DRV.look.m?.0035:.0062)*zs;DRV.pitch=Math.max(-.45,Math.min(.75,DRV.pitch+dy*(DRV.look.m?.0025:.004)*zs))}}
 function drvPU(e){const b=e.target.closest&&e.target.closest('button');
  for(const q of DRV.cl?DRV.cl.querySelectorAll('button.on'):[])if(q._pid===e.pointerId){q.classList.remove('on');if(q.dataset.f==='1')DRV.f1=0;if(q.dataset.f==='2')DRV.f2=0;if(q.dataset.up)DRV.up=0;if(q.dataset.dn)DRV.dn=0}
  if(DRV.joy&&e.pointerId===DRV.joy.id){DRV.joy=null;const J=$('dvJoy'),K=$('dvJk');if(J){J.classList.remove('on');J.style.left='';J.style.top='';J.style.bottom=''}if(K)K.style.transform=''}
@@ -4962,7 +5026,7 @@ addEventListener('keydown',e=>{const tg=e.target;if(tg&&(tg.tagName==='INPUT'||t
  if(!DRV.on){if(k==='f'&&started&&!over&&sel.length===1&&drvCan(sel[0])){e.preventDefault();e.stopImmediatePropagation();drvEnter(sel[0])}return}
  e.stopImmediatePropagation();if(k!=='f5'&&k!=='f12')e.preventDefault();
  if(k==='escape'||k==='f'){drvExit();return}if(k==='p'&&!MP.on){togglePause();return}
- if(k==='q'){if(drvKind(DRV.e)==='inf')DRV.f2=1;else DRV.ab++}if(k==='c'&&drvKind(DRV.e)==='inf')DRV.pr^=1;DRV.k[k]=1},true);
+ if(k==='q'){if(drvKind(DRV.e)==='inf')DRV.f2=1;else DRV.ab++}if(k==='c'&&drvKind(DRV.e)==='inf')DRV.pr^=1;if(k==='v'&&!e.repeat){drvView();return}if(k==='z'&&!e.repeat){drvAds();return}DRV.k[k]=1},true);
 addEventListener('keyup',e=>{if(!DRV.on)return;const k=e.key.toLowerCase();e.stopImmediatePropagation();DRV.k[k]=0;if(k==='q'&&drvKind(DRV.e)==='inf')DRV.f2=0},true);
 addEventListener('blur',()=>{DRV.k={};DRV.f1=DRV.f2=0});
 document.addEventListener('pointerlockchange',()=>{if(DRV.on&&!document.pointerLockElement){DRV.f1=DRV.f2=0}});
@@ -5024,6 +5088,9 @@ body.drvOn #view>*:not(#gl):not(#cv):not(#toast):not(#drvL){display:none!importa
 #drvBtn{position:absolute;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:12px;border:1px solid #3fd0c9;background:linear-gradient(180deg,rgba(14,22,28,.85),rgba(8,12,16,.75));color:#eaf6f8;font:600 14px 'Chakra Petch',sans-serif;box-shadow:0 0 0 3px rgba(63,208,201,.18),0 6px 18px rgba(0,0,0,.45);cursor:pointer;white-space:nowrap}
 #drvBtn svg{width:22px;height:22px;color:#7fe7ff}#drvBtn small{border:1px solid #ffffff44;border-radius:4px;padding:0 5px;font-size:11px;opacity:.8}
 #drvL{position:absolute;inset:0;z-index:50;color:#eef6f8;font-family:'Chakra Petch',sans-serif;text-shadow:0 1px 2px #0008;user-select:none;-webkit-user-select:none;touch-action:none;cursor:crosshair;--g:linear-gradient(180deg,rgba(14,22,28,.58),rgba(8,12,16,.4))}
+#drvL .dscope{position:absolute;left:0;right:0;top:-8%;height:100%;pointer-events:none;z-index:0}#drvL .dscope svg{width:100%;height:100%;display:block;overflow:visible}#drvL.ads .dcock,#drvL.ads .dret .dring,#drvL.ads .dret i{display:none!important}#drvL.ads .dvig{display:none}
+#drvL .dcock{position:absolute;inset:0;pointer-events:none;display:none;z-index:0}#drvL .dcock svg{width:100%;height:100%;display:block}#drvL.fp .dcock{display:block}#drvL.fp .dvig{background:radial-gradient(ellipse at 50% 45%,transparent 66%,rgba(0,0,0,.3) 100%)}
+#drvL .dvw{margin-right:8px}
 #drvL .dvig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(0,0,0,.42) 100%)}
 #drvL .dcomp{position:absolute;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);width:34%;height:48px;pointer-events:none}
 #drvL .dstrip{position:absolute;inset:0 0 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
